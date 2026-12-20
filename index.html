@@ -725,7 +725,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     function favoritesMessage(message){const el=document.getElementById("favoritesAuthMsg");if(el)el.textContent=message||"";}
     async function sendFavoritesLogin(){
       const email=(document.getElementById("favoritesEmail").value||"").trim().toLowerCase();
-      if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){favoritesMessage("أدخلي بريداً إلكترونياً صحيحاً.");return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){favoritesMessage("أدخلي بريداً إلكترونياً صحيحاً.");return;}
       favoritesMessage("جارٍ إرسال رابط الدخول...");
       const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
       favoritesMessage(error?"تعذر إرسال الرابط: "+error.message:"أرسلنا رابط دخول إلى بريدك. افتحيه من هذا الجهاز لإكمال الدخول.");
