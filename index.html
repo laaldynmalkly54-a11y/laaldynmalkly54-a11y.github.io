@@ -94,6 +94,21 @@
     .contact-strip p{margin:0 0 10px;color:var(--muted);font-size:14px}
     .whatsapp-float{position:fixed;left:16px;bottom:18px;z-index:30;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#20b968;color:#fff;text-decoration:none;font-size:27px;box-shadow:0 6px 18px rgba(0,0,0,.2);border:3px solid #fff}
     .whatsapp-float:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .style-studio{max-width:850px;margin:18px auto;padding:18px}
+    .style-studio-head{text-align:center;background:linear-gradient(135deg,#59263f,#b65c83);color:#fff;border:1px solid #c6a15b;border-radius:18px;padding:20px 14px}
+    .style-studio-head>span{font-size:28px;color:#f5d99e}.style-studio-head h2{color:#fff;margin:4px 0}.style-studio-head p{margin:0;color:#ffedf3;font-size:14px}
+    .style-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+    .style-controls label{display:block;color:#59263f;font-weight:700;font-size:13px}
+    .style-controls select,.style-controls input{width:100%;margin:5px 0;padding:11px 9px}
+    .style-build-btn{display:block;width:100%;max-width:320px;margin:12px auto;background:linear-gradient(120deg,#c6a15b,#a94d72,#59263f)}
+    .style-hint{text-align:center;color:#786873;font-size:12px}.style-empty{text-align:center;color:#786873;padding:20px}
+    .style-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+    .style-item{border:1px solid #ecdbe2;border-radius:15px;background:#fff;padding:9px;min-width:0}
+    .style-item img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:11px;background:#fff4f7}
+    .style-item h3{font-size:14px;color:#59263f;margin:7px 0 2px}.style-item p{font-size:13px;color:#a83e68;font-weight:800;margin:3px 0}
+    .style-item button{width:100%;font-size:12px;padding:8px;margin:3px 0}
+    .style-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}.style-actions button{flex:1;min-width:130px}
+    @media(max-width:600px){.style-controls{grid-template-columns:1fr;gap:3px}.style-studio{margin:12px 9px;padding:12px}.style-results-grid{gap:8px}.style-item{padding:7px}}
     .favorites-float{position:fixed;right:14px;bottom:18px;z-index:31;display:flex;align-items:center;gap:7px;padding:12px 17px;border:2px solid #e7cc91;border-radius:999px;background:linear-gradient(135deg,#c45b83,#59263f);color:#fff;font-size:14px;font-weight:900;box-shadow:0 7px 22px rgba(89,38,63,.28);text-decoration:none}
     .favorites-float:active{transform:scale(.97)}
     @media(max-width:520px){.favorites-float{right:12px;bottom:14px;padding:11px 15px;font-size:13px}}
@@ -249,6 +264,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <button class="cart-nav-button" onclick="page('cartPage')">السلة 🛒</button>
     <button onclick="page('loyaltyPage')">نقاطي ⭐</button>
     <button class="favorites-nav-button" onclick="page('favoritesPage')">مفضلتي ❤️</button>
+    <button type="button" onclick="page('stylePage'); buildStyleLook()">ستايلك ✨</button>
     <button onclick="page('trackPage')">تتبع طلبي 📦</button>
     <button type="button" onclick="location.href='./weekly-challenges.html'">مسابقات وجوائز 🏆</button><button type="button" onclick="location.href='./rewards.html'">المكافآت 🎁</button>
     <button onclick="page('admin')">المدير</button>
@@ -302,6 +318,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <div id="editProductModal" class="modal-backdrop hidden"></div>
 
   <div id="productModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeProductDetails()"><div class="product-modal" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج"><button class="modal-close" onclick="closeProductDetails()">إغلاق ✕</button><div id="productModalContent"></div></div></div>
+
+  <section id="stylePage" class="hidden">
+    <div class="feature-panel style-studio">
+      <div class="style-studio-head"><span>✦</span><h2>ستايلك من عالم المرأة</h2><p>اختاري مناسبتك وميزانيتك، وننسّق ليك إطلالة من المنتجات المتوفرة في متجرنا.</p></div>
+      <div class="style-controls">
+        <label>المناسبة<select id="styleOccasion"><option value="outing">طلعة وخروجة</option><option value="wedding">عرس ومناسبة خاصة</option><option value="work">دوام وجامعة</option><option value="daily">إطلالة يومية</option></select></label>
+        <label>اللون المفضل<select id="styleColor"><option value="">أي لون</option><option value="أسود">أسود</option><option value="أبيض">أبيض</option><option value="وردي">وردي</option><option value="بيج">بيج</option><option value="أزرق">أزرق</option></select></label>
+        <label>ميزانيتك بالجنيه<input id="styleBudget" type="number" min="0" inputmode="numeric" placeholder="مثلاً 100000"></label>
+      </div>
+      <button type="button" class="style-build-btn" onclick="buildStyleLook()">نسّقي إطلالتي ✨</button>
+      <p class="style-hint">الاقتراحات مبنية على المنتجات النشطة والمتوفرة حالياً، والأسعار المعروضة من المتجر.</p>
+      <div id="styleResults" aria-live="polite"><p class="style-empty">اختاري المناسبة واضغطي «نسّقي إطلالتي» 🌷</p></div>
+    </div>
+    <div style="text-align:center;margin:14px"><button type="button" onclick="page('shop')">العودة للمتجر</button></div>
+  </section>
 
   <section id="cartPage" class="hidden">
     <div class="panel">
@@ -614,6 +645,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         .replace(/ى/g, "ي")
         .trim();
     }
+    function buildStyleLook() {
+      const results=document.getElementById("styleResults"); if(!results)return;
+      const occasion=document.getElementById("styleOccasion").value;
+      const color=normalizeSearchText(document.getElementById("styleColor").value);
+      const budget=Number(document.getElementById("styleBudget").value||0);
+      const hints={wedding:["فساتين","عبايات","حقائب","أحذية","إكسسوارات"],work:["عبايات","تونكات","دراعات","فساتين","حقائب","أحذية"],outing:["فساتين","حقائب","أحذية","إكسسوارات","عبايات"],daily:["عبايات","جلبابات","دراعات","فساتين","حقائب"]};
+      const ranked=products.map((p,index)=>({p,index})).filter(x=>x.p.active!==false&&Number(x.p.qty)>0).map(x=>{
+        const words=normalizeSearchText([x.p.name,x.p.cat].join(" "));
+        const rank=(hints[occasion]||[]).findIndex(h=>normalizeSearchText(h)===normalizeSearchText(x.p.cat));
+        let score=rank<0?0:(hints[occasion].length-rank)*3;
+        if(color&&words.includes(color))score+=5;
+        return {...x,score,price:effectivePrice(x.p)};
+      }).sort((a,b)=>b.score-a.score||a.price-b.price);
+      const chosen=[];let total=0;
+      for(const item of ranked){if(chosen.length>=4)break;if(budget>0&&total+item.price>budget)continue;chosen.push(item);total+=item.price;}
+      window.currentStyleLook=chosen.map(x=>x.index);
+      if(!chosen.length){results.innerHTML='<p class="style-empty">ما لقينا منتجات متوفرة تناسب الميزانية المدخلة. زيدي الميزانية أو جرّبي اختياراً آخر.</p>';return;}
+      const names={wedding:"عرس ومناسبة خاصة",work:"دوام وجامعة",outing:"طلعة وخروجة",daily:"إطلالة يومية"};
+      results.innerHTML='<h3 style="text-align:center;color:#59263f">إطلالتك المقترحة: '+names[occasion]+'</h3>'+
+        '<div class="style-results-grid">'+chosen.map(x=>'<article class="style-item"><img loading="lazy" src="'+escapeHtml(x.p.img||placeholder(x.p.name,x.p.cat))+'" alt="'+escapeHtml(x.p.name)+'"><h3>'+escapeHtml(x.p.name)+'</h3><p>'+x.price.toLocaleString("ar")+' جنيه</p><button type="button" onclick="add('+x.index+')">أضيفي للسلة</button><button type="button" class="favorite-btn" onclick="toggleFavorite('+x.index+')">♡ احفظي بالمفضلة</button></article>').join("")+'</div>'+
+        '<p style="text-align:center;font-weight:800;color:#59263f;margin:14px 0">إجمالي الإطلالة: '+total.toLocaleString("ar")+' جنيه</p>'+
+        '<div class="style-actions"><button type="button" onclick="addWholeStyleLook()">🛍️ أضيفي الإطلالة للسلة</button><button type="button" onclick="saveWholeStyleLook()">❤️ احفظي الإطلالة بالمفضلة</button><button type="button" onclick="shareStyleLook()">💬 شاركي عبر واتساب</button></div>';
+    }
+    function addWholeStyleLook(){
+      const indexes=window.currentStyleLook||[];if(!indexes.length)return alert("نسّقي إطلالتك أولاً.");
+      let added=0;
+      indexes.forEach(i=>{const p=products[i];if(!p||p.qty<=0)return;const old=items.find(x=>x.index===i);if(old){if(old.count<p.qty){old.count++;added++;}}else{items.push({index:i,count:1});added++;}});
+      if(added){showCart();page("cartPage");}else alert("المنتجات المحددة موجودة بالسلة أو نفد مخزونها.");
+    }
+    function saveWholeStyleLook(){
+      const indexes=window.currentStyleLook||[];if(!indexes.length)return alert("نسّقي إطلالتك أولاً.");
+      indexes.forEach(i=>{const p=products[i];if(p&&!favorites.includes(favoriteKey(p)))favorites.push(favoriteKey(p));});
+      localStorage.setItem("wm6_favorites",JSON.stringify(favorites));render();renderFavorites();alert("تم حفظ منتجات الإطلالة في مفضلتك ❤️");
+    }
+    function shareStyleLook(){
+      const indexes=window.currentStyleLook||[];if(!indexes.length)return alert("نسّقي إطلالتك أولاً.");
+      const lines=["🌸 إطلالتي من متجر عالم المرأة",...indexes.map(i=>products[i].name+" — "+effectivePrice(products[i]).toLocaleString("ar")+" جنيه"),"","تسوقي أناقتك من عالم المرأة ❤️"];
+      window.open("https://wa.me/?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+    }
+
     function render() {
       const search = document.getElementById("search");
       const q = normalizeSearchText(search ? search.value : "");
