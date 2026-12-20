@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.queen-assistant]
 verify_jwt = false
+
+[functions.queen-push]
+verify_jwt = false
