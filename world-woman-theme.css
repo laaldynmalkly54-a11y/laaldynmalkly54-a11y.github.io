@@ -392,3 +392,32 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
     padding:10px 14px!important;
   }
 }
+
+
+/* Queen Gift Box — royal rose, plum and champagne */
+.queen-box-wrap{max-width:820px;margin:18px auto 34px;padding:0 12px}
+.queen-box-hero{position:relative;overflow:hidden;text-align:center;padding:28px 16px 25px;border:1px solid #d6b56f;border-radius:24px;color:#fff;background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.15),transparent 25%),linear-gradient(135deg,#321426,#6f294b 58%,#b34d79);box-shadow:0 14px 34px rgba(76,27,51,.2)}
+.queen-box-hero:before,.queen-box-hero:after{content:"✧";position:absolute;color:rgba(236,204,139,.48);font-size:65px}.queen-box-hero:before{top:8px;right:16px}.queen-box-hero:after{bottom:2px;left:18px}
+.queen-crown{font-size:43px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.2))}
+.queen-kicker{margin:3px 0;color:#efd9a8;font-size:10px;letter-spacing:2px;font-weight:800}
+.queen-box-hero h2{margin:0;color:#f7dfaa;font-size:34px;letter-spacing:.5px}
+.queen-box-hero>p:not(.queen-kicker){margin:4px 0 12px;color:#fff0f5}
+.queen-seal{display:inline-block;padding:5px 14px;border:1px solid #d8b978;border-radius:30px;color:#f5dfb1;font-size:12px}
+.queen-box-panel{margin:13px 0;padding:17px;border:1px solid #ecd5df;border-radius:19px;background:linear-gradient(155deg,#fff,#fff8fb);box-shadow:0 8px 22px rgba(89,38,63,.08)}
+.queen-box-panel h3{margin:0 0 12px;color:#6a2948}
+.queen-box-panel>label{display:block;margin:10px 2px 3px;color:#71304f;font-weight:800}
+.queen-box-panel input:not([type=checkbox]),.queen-box-panel select,.queen-box-panel textarea{width:100%;margin:4px 0;padding:12px;border:1px solid #e8ceda;border-radius:12px;background:#fff}
+.queen-box-panel textarea{min-height:95px}
+.queen-build-btn,.queen-order-btn{width:100%;min-height:49px;margin:12px 0 4px!important;border:1px solid #d8b978!important;background:linear-gradient(110deg,#c6a15b,#a94d72,#59263f)!important;color:#fff!important;font-weight:900!important}
+.queen-order-btn{background:linear-gradient(110deg,#20a765,#12834f)!important;border-color:#b5dfc6!important}
+.queen-note,.queen-footnote{font-size:12px;line-height:1.8;color:#806f79;text-align:center}
+.queen-empty{text-align:center;padding:18px 8px;color:#806f79;background:#fff2f7;border-radius:13px}
+.queen-selection-head,.queen-total{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#fff0f6;border:1px solid #efd3df;border-radius:12px;color:#6a2948}
+.queen-selection-head span{font-size:12px;color:#9f285d}
+.queen-product-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.queen-product-option{display:flex;align-items:center;gap:8px;min-width:0;padding:10px;border:1px solid #efdae3;border-radius:12px;background:#fff}
+.queen-product-option input{width:18px!important;height:18px;margin:0!important;accent-color:#a93468;flex:0 0 auto}
+.queen-product-option span{min-width:0;color:#4a2938;font-size:12px;font-weight:800}
+.queen-product-option small{display:block;color:#8b7180;font-size:11px;font-weight:500}
+.queen-total{margin-top:10px;background:#fbf4e8;border-color:#e6d2a7}.queen-total strong{color:#9a6b22;font-size:18px}
+@media(max-width:600px){.queen-box-wrap{margin:12px 0 28px;padding:0 9px}.queen-box-hero{padding:23px 12px 20px;border-radius:20px}.queen-box-hero h2{font-size:30px}.queen-box-panel{padding:13px}.queen-product-list{grid-template-columns:1fr}.queen-product-option{min-height:48px}}
