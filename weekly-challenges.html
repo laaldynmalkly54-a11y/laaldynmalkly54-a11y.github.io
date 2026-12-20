@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9f285d"><title>التحديات الأسبوعية - عالم المرأة</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--plum:#71304f;--rose:#b84f7b;--pink:#fff3f7;--line:#f0e3e9;--muted:#806f79}
+*{box-sizing:border-box}body{margin:0;background:#fff8fb;color:#342630;font-family:Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(125deg,#71304f,#a84470,#c16b91);color:white;text-align:center;padding:24px 14px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:#ffeaf2}
+main{max-width:850px;margin:18px auto;padding:0 12px}.panel,.challenge{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 8px 22px rgba(113,48,79,.07)}
+h2,h3{color:var(--plum);margin-top:5px}button{border:0;border-radius:11px;padding:11px 15px;margin:4px;background:linear-gradient(135deg,var(--rose),var(--plum));color:white;font:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+input,textarea,select{width:100%;padding:12px;margin:5px 0 10px;border:1px solid #eadce3;border-radius:10px;font:inherit;background:#fff}textarea{min-height:85px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.muted{color:var(--muted);font-size:13px}.reward{font-weight:bold;color:#a33d6b;background:var(--pink);padding:8px 12px;border-radius:10px;display:inline-block}
+.hidden{display:none!important}.status{padding:10px;border-radius:10px;background:#fff3f7;margin:8px 0}.challenge h3{margin:0 0 5px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1}.danger{background:#777}
+a.back{color:var(--plum);text-decoration:none;font-weight:bold;display:inline-block;margin:8px 0 18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}header h1{font-size:23px}}
+</style>  <link rel="stylesheet" href="./world-woman-theme.css?v=1">
+</head>
+<body>
+<header><h1>🏆 التحديات الأسبوعية</h1><p>شاركي، أجيبي، واجمعي نقاطاً إضافية من عالم المرأة</p></header>
+<main>
+<a class="back" href="./index.html">← العودة إلى المتجر</a>　<a class="back" href="./rewards.html">🎁 مكافآت العميلات</a>
+<section>
+<h2>التحديات المتاحة</h2><p class="muted">اختاري تحدياً، اقرئي شروطه، ثم أرسلي مشاركتك عبر واتساب المتجر. تُضاف النقاط بعد مراجعة الإدارة.</p>
+<div id="publicChallenges"><div class="status">جارٍ تحميل التحديات...</div></div>
+</section>
+<section class="panel">
+<h2>🔐 إدارة التحديات (للمدير فقط)</h2>
+<div id="loginPanel">
+<p class="muted">الدخول محمي بحساب المدير والتحقق بخطوتين.</p>
+<label>البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني للمدير">
+<label>كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="كلمة مرور المدير">
+<button id="loginBtn" type="button" onclick="adminLogin()">دخول المدير</button>
+<div id="mfaPanel" class="hidden"><label>رمز Google Authenticator</label><input id="mfaCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="الرمز المكوّن من 6 أرقام"><button type="button" onclick="verifyMfa()">تأكيد الرمز</button></div>
+<div id="loginMessage" class="muted" role="status" aria-live="polite"></div>
+</div>
+<div id="adminPanel" class="hidden">
+<div class="actions"><button type="button" onclick="loadAdminData()">تحديث البيانات</button><button class="danger" type="button" onclick="adminLogout()">تسجيل الخروج</button></div>
+<h3>إضافة تحدٍ أسبوعي</h3>
+<label>عنوان التحدي</label><input id="challengeTitle" maxlength="120" placeholder="مثال: سؤال المعرفة الأسبوعي">
+<label>وصف التحدي وشروط المشاركة</label><textarea id="challengeDescription" maxlength="1200" placeholder="اكتبي السؤال أو المهمة وطريقة المشاركة بوضوح"></textarea>
+<div class="grid"><div><label>الجائزة بالنقاط</label><input id="challengeReward" type="number" min="1" max="1000" value="50"></div><div><label>بداية التحدي</label><input id="challengeStart" type="date"></div><div><label>نهاية التحدي</label><input id="challengeEnd" type="date"></div></div>
+<button type="button" onclick="createChallenge()">نشر التحدي</button><div id="createMessage" class="muted" role="status"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>اعتماد مشاركة وإضافة النقاط</h3>
+<p class="muted">أدخل رقم الهاتف كما هو مسجل تماماً في طلب سابق للعميل. لا تعتمد المشاركة قبل مراجعتها. لا يمكن تكرار المكافأة لنفس العميل في التحدي نفسه.</p>
+<label>التحدي</label><select id="awardChallenge"></select>
+<label>رقم هاتف العميل</label><input id="awardPhone" inputmode="tel" placeholder="رقم الهاتف المسجل في الطلب">
+<button type="button" onclick="awardChallenge()">اعتماد المشاركة وإضافة النقاط</button><div id="awardMessage" class="muted" role="status"></div>
+<h3>التحديات المنشورة</h3><div id="adminChallenges"></div>
+<h3>سجل المشاركات المعتمدة</h3><div id="completionList"></div>
+</div>
+</section>
+</main>
+<script>
+const SUPABASE_URL="https://xzcsbxvozkdzgdugfisj.supabase.co";
+const SUPABASE_KEY="sb_publishable_fHtPiuZNpu0qfHRikti4Jw_RAsNDLvv";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentFactorId=null, currentChallengeRows=[];
+const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const localDate=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const today=localDate(new Date());
+document.getElementById("challengeStart").value=today;
+const endDefault=new Date();endDefault.setDate(endDefault.getDate()+6);document.getElementById("challengeEnd").value=localDate(endDefault);
+async function loadPublicChallenges(){
+ const box=document.getElementById("publicChallenges");
+ const {data,error}=await db.from("weekly_challenges").select("id,title,description,reward_points,start_date,end_date").eq("active",true).lte("start_date",today).gte("end_date",today).order("end_date");
+ if(error){box.innerHTML='<div class="status">تعذر تحميل التحديات حالياً. حاولي مرة أخرى لاحقاً.</div>';return}
+ currentChallengeRows=data||[];window.publicChallengeCache=currentChallengeRows;
+ if(!data?.length){box.innerHTML='<div class="status">لا توجد تحديات فعّالة حالياً. تابعي القسم قريباً 💗</div>';return}
+ box.innerHTML=data.map(c=>'<article class="challenge"><h3>'+esc(c.title)+'</h3><p>'+esc(c.description).replaceAll("\n","<br>")+'</p><span class="reward">🎁 الجائزة: '+Number(c.reward_points)+' نقطة</span><p class="muted">من '+esc(c.start_date)+' إلى '+esc(c.end_date)+'</p><button type="button" onclick="joinChallenge(\''+esc(c.id)+'\')">أشارك في التحدي عبر واتساب</button></article>').join("");
+}
+function joinChallenge(id){const c=currentChallengeRows.find(x=>x.id===id)||window.publicChallengeCache?.find(x=>x.id===id);if(!c){loadPublicChallenges();return}const message="مرحباً متجر عالم المرأة 🌸\nأرغب بالمشاركة في التحدي الأسبوعي: "+c.title+"\nرقم التحدي: "+c.id+"\nسأرسل إجابتي/إثبات المشاركة للمراجعة.";window.open("https://wa.me/249101783693?text="+encodeURIComponent(message),"_blank","noopener")}
+async function adminLogin(){
+ const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;
+ const msg=document.getElementById("loginMessage");if(!email||!password){msg.textContent="أدخل البريد وكلمة المرور.";return}
+ msg.textContent="جارٍ التحقق من حساب المدير...";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg.textContent="تعذر تسجيل الدخول. راجع بيانات الحساب.";return}
+ const {data:isAdmin,error:adminErr}=await db.rpc("is_admin_account");
+ if(adminErr||isAdmin!==true){await db.auth.signOut();msg.textContent="هذا الحساب ليس ضمن مديري المتجر.";return}
+ const {data:factors,error:factorErr}=await db.auth.mfa.listFactors();
+ if(factorErr){await db.auth.signOut();msg.textContent="تعذر فحص التحقق بخطوتين.";return}
+ const factor=(factors.totp||[]).find(x=>x.status==="verified");
+ if(!factor){await db.auth.signOut();msg.textContent="يجب إعداد Google Authenticator أولاً من لوحة المدير الرئيسية.";return}
+ currentFactorId=factor.id;document.getElementById("mfaPanel").classList.remove("hidden");msg.textContent="أدخل الرمز الحالي من Google Authenticator.";
+}
+async function verifyMfa(){
+ const code=document.getElementById("mfaCode").value.trim(),msg=document.getElementById("loginMessage");
+ if(!currentFactorId||!/^\d{6}$/.test(code)){msg.textContent="أدخل رمزاً صحيحاً من 6 أرقام.";return}
+ const {data:ch,error:chErr}=await db.auth.mfa.challenge({factorId:currentFactorId});
+ if(chErr){msg.textContent="تعذر إنشاء تحدي التحقق.";return}
+ const {error}=await db.auth.mfa.verify({factorId:currentFactorId,challengeId:ch.id,code});
+ if(error){msg.textContent="الرمز غير صحيح أو انتهت صلاحيته.";return}
+ const {data:aal}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+ const {data:isStoreAdmin,error:checkErr}=await db.rpc("is_store_admin");
+ if(checkErr||aal?.currentLevel!=="aal2"||isStoreAdmin!==true){await db.auth.signOut();msg.textContent="لم يكتمل التحقق الإداري الآمن.";return}
+ showAdmin();
+}
+async function restoreAdmin(){
+ const {data:{session}}=await db.auth.getSession();if(!session)return;
+ const {data:aal}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(aal?.currentLevel!=="aal2")return;
+ const {data:isAdmin}=await db.rpc("is_store_admin");if(isAdmin===true)showAdmin();
+}
+function showAdmin(){document.getElementById("loginPanel").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");loadAdminData()}
+async function adminLogout(){await db.auth.signOut();currentFactorId=null;document.getElementById("adminPanel").classList.add("hidden");document.getElementById("loginPanel").classList.remove("hidden");document.getElementById("adminPassword").value="";document.getElementById("mfaCode").value="";document.getElementById("mfaPanel").classList.add("hidden");document.getElementById("loginMessage").textContent="تم تسجيل الخروج."}
+async function loadAdminData(){
+ const {data:challenges,error}=await db.from("weekly_challenges").select("*").order("created_at",{ascending:false});
+ if(error){document.getElementById("adminChallenges").textContent="تعذر تحميل التحديات.";return}
+ currentChallengeRows=challenges||[];window.publicChallengeCache=currentChallengeRows;
+ document.getElementById("awardChallenge").innerHTML=currentChallengeRows.filter(c=>c.active&&c.start_date<=today).map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title)+' — '+Number(c.reward_points)+' نقطة</option>').join("")||'<option value="">لا توجد تحديات نشطة</option>';
+ document.getElementById("adminChallenges").innerHTML=currentChallengeRows.map(c=>'<div class="status"><b>'+esc(c.title)+'</b><br>'+Number(c.reward_points)+' نقطة | '+esc(c.start_date)+' — '+esc(c.end_date)+'<br>الحالة: '+(c.active?"نشط":"متوقف")+(c.active?'<button class="danger" onclick="deactivateChallenge(\''+esc(c.id)+'\')">إيقاف التحدي</button>':"")+'</div>').join("")||"لم تنشر تحديات بعد.";
+ const {data:completions,error:completionError}=await db.from("weekly_challenge_completions").select("challenge_id,phone,points_awarded,awarded_at").order("awarded_at",{ascending:false}).limit(50);
+ if(completionError){document.getElementById("completionList").textContent="تعذر تحميل سجل المشاركات.";return}
+ document.getElementById("completionList").innerHTML=(completions||[]).map(x=>{const c=currentChallengeRows.find(z=>z.id===x.challenge_id);return '<div class="status">'+esc(c?.title||"تحدٍ سابق")+'<br>الهاتف: '+esc(x.phone)+'<br>النقاط: '+Number(x.points_awarded)+'<br><span class="muted">'+new Date(x.awarded_at).toLocaleString("ar")+'</span></div>'}).join("")||"لا توجد مشاركات معتمدة بعد.";
+}
+async function createChallenge(){
+ const title=document.getElementById("challengeTitle").value.trim(),description=document.getElementById("challengeDescription").value.trim(),reward=Number(document.getElementById("challengeReward").value),start=document.getElementById("challengeStart").value,end=document.getElementById("challengeEnd").value,msg=document.getElementById("createMessage");
+ if(title.length<3||!description||!Number.isInteger(reward)||reward<1||reward>1000||!start||!end||end<start){msg.textContent="راجِع البيانات والتواريخ؛ الجائزة من 1 إلى 1,000 نقطة.";return}
+ const {data:{user}}=await db.auth.getUser();
+ const {error}=await db.from("weekly_challenges").insert({title,description,reward_points:reward,start_date:start,end_date:end,active:true,created_by:user.id});
+ if(error){msg.textContent="تعذر نشر التحدي: "+error.message;return}
+ msg.textContent="تم نشر التحدي بنجاح.";document.getElementById("challengeTitle").value="";document.getElementById("challengeDescription").value="";await loadAdminData();await loadPublicChallenges();
+}
+async function deactivateChallenge(id){if(!confirm("إيقاف هذا التحدي؟ لن تظهر مشاركات جديدة، ولن يمكن اعتماد مكافآت إضافية."))return;const {error}=await db.from("weekly_challenges").update({active:false}).eq("id",id);if(error){alert("تعذر إيقاف التحدي: "+error.message);return}await loadAdminData();await loadPublicChallenges()}
+async function awardChallenge(){
+ const challengeId=document.getElementById("awardChallenge").value,phone=document.getElementById("awardPhone").value.trim(),msg=document.getElementById("awardMessage");
+ if(!challengeId||!phone){msg.textContent="اختر التحدي وأدخل رقم الهاتف.";return}
+ if(!confirm("هل تحققت من إجابة العميل؟ ستضاف النقاط فعلياً إلى رصيده ولا يمكن تكرار المكافأة لهذا التحدي."))return;
+ msg.textContent="جارٍ اعتماد المشاركة...";
+ const {data,error}=await db.rpc("award_weekly_challenge",{p_challenge_id:challengeId,p_phone:phone});
+ if(error){msg.textContent="لم تتم إضافة النقاط: "+error.message;return}
+ msg.textContent="تم اعتماد المشاركة وإضافة "+Number(data.points_awarded)+" نقطة. الرصيد الجديد: "+Number(data.new_balance)+" نقطة.";
+ document.getElementById("awardPhone").value="";await loadAdminData();
+}
+loadPublicChallenges();restoreAdmin();
+</script></body></html>
