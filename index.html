@@ -1027,11 +1027,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       const email = document.getElementById("loyaltyLoginEmail").value.trim().toLowerCase();
       const phone = document.getElementById("loyaltyRequestPhone").value.trim();
       const message = document.getElementById("loyaltyMessage");
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         message.textContent = "أدخلي بريدك الإلكتروني أولاً.";
         return;
       }
-      if (!phone || phone.replace(/\\D/g, "").length < 9) {
+      if (!phone || phone.replace(/\D/g, "").length < 9) {
         message.textContent = "أدخلي رقم الهاتف المستخدم في طلب سابق.";
         return;
       }
@@ -1063,7 +1063,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       const message = document.getElementById("loyaltyMessage");
       const email = document.getElementById("loyaltyLoginEmail").value.trim().toLowerCase();
       const token = document.getElementById("loyaltyOtpCode").value.trim();
-      if (!email || !/^\\d{6}$/.test(token)) {
+      if (!email || !/^\d{6}$/.test(token)) {
         message.textContent = "تأكدي من البريد ورمز التحقق المكوّن من 6 أرقام.";
         return;
       }
