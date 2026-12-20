@@ -20,11 +20,11 @@
     header:before{right:7%;top:8px}header:after{left:8%;bottom:4px;font-size:58px}
     header h1{position:relative;margin:0 0 7px;font-size:clamp(28px,6vw,42px);letter-spacing:.3px;text-shadow:0 2px 8px rgba(0,0,0,.12)}
     header p{position:relative;margin:0;color:#ffeaf2;font-size:15px;letter-spacing:.4px}
-    nav{display:flex;gap:7px;padding:10px max(10px,calc((100% - 900px)/2));background:rgba(255,250,247,.94);backdrop-filter:blur(12px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);box-shadow:0 5px 16px rgba(70,35,52,.05)}
+    nav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:10px max(10px,calc((100% - 900px)/2));background:rgba(255,250,247,.94);backdrop-filter:blur(12px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);box-shadow:0 5px 16px rgba(70,35,52,.05)}
     button{background:linear-gradient(135deg,var(--rose),var(--plum));color:#fff;border:0;padding:11px 15px;border-radius:12px;margin:3px;cursor:pointer;font:inherit;font-weight:700;box-shadow:0 4px 10px rgba(113,48,79,.13);transition:transform .18s,filter .18s,box-shadow .18s}
     button:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 7px 15px rgba(113,48,79,.18)}
     button:active{transform:translateY(0)}button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
-    nav button{flex:1;white-space:nowrap;padding:10px 7px;font-size:13px;border-radius:11px}
+    nav button{flex:0 0 auto;min-width:92px;white-space:nowrap;padding:10px 7px;font-size:13px;border-radius:11px}
     h2{text-align:center;color:var(--plum);font-size:23px;margin:25px 0 14px}
     #shop>h2{margin-top:27px}
     #shop>h2:after{content:"";display:block;width:52px;height:3px;margin:9px auto 0;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--rose))}
@@ -276,7 +276,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="hero-promo">
       <h2>أناقتك تبدأ من هنا 🌸</h2>
       <p>اكتشفي اختيارات عالم المرأة من الأزياء والجمال والإكسسوارات، وتسوقي براحة من مكانك.</p>
-      <button type="button" onclick="document.getElementById('allProductsTitle').scrollIntoView({behavior:'smooth'})">تسوقي الآن</button>
+      <button type="button" onclick="document.getElementById('allProductsTitle').scrollIntoView({behavior:'smooth'})">تسوقي الآن</button><button type="button" onclick="page('stylePage'); buildStyleLook()">ستايلك ✨ — نسّقي إطلالتك</button>
     </div>
     <h3 class="shelf-title">وصل حديثاً ✨</h3>
     <div class="shelf" id="newArrivals"></div>
