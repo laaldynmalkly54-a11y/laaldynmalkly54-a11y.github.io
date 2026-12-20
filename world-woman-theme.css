@@ -63,3 +63,70 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
  .form-grid{display:grid;grid-template-columns:1fr;gap:9px}
  .contact-strip{padding:12px}
 }
+
+
+/* Reference-inspired mobile storefront layout — presentation only */
+@media(max-width:600px){
+  body{padding-bottom:78px;background:#fff5fa}
+  header{
+    min-height:116px;padding:15px 14px 18px!important;border:0!important;border-radius:0 0 22px 22px!important;
+    background:linear-gradient(115deg,#df1680 0%,#ed3997 55%,#c91670 100%)!important;
+    box-shadow:0 5px 16px rgba(190,20,110,.18)!important
+  }
+  header:before{content:"👑";right:calc(50% - 25px);top:3px;font-size:30px;color:#ffd36b;opacity:1}
+  header:after{content:"🔔";left:18px;top:24px;bottom:auto;font-size:25px;color:#fff;opacity:1}
+  header h1{padding-top:27px;font-size:32px!important;line-height:1.25;color:#fff}
+  header p{font-size:14px!important;color:#fff!important}
+  nav{
+    position:fixed!important;top:auto!important;bottom:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-around;gap:2px;padding:7px 4px max(7px,env(safe-area-inset-bottom))!important;
+    background:linear-gradient(110deg,#df1680,#c91670)!important;border:0!important;border-radius:18px 18px 0 0;
+    box-shadow:0 -5px 20px rgba(160,20,90,.18)!important;overflow:visible!important
+  }
+  nav button{display:none;flex:1 1 20%!important;min-width:0!important;margin:0!important;padding:5px 2px!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;border-radius:10px!important;
+    color:#fff!important;font-size:11px!important;white-space:normal!important}
+  nav button:nth-child(1),nav button:nth-child(2),nav button:nth-child(3),nav button:nth-child(6),nav button:nth-child(8){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  nav button:nth-child(1):before{content:"⌂";font-size:24px;line-height:1}
+  nav button:nth-child(2):before{content:"▦";font-size:22px;line-height:1}
+  nav button:nth-child(3):before{content:"★";font-size:23px;line-height:1}
+  nav button:nth-child(6):before{content:"🏆";font-size:21px;line-height:1}
+  nav button:nth-child(8):before{content:"🏬";font-size:21px;line-height:1}
+  #shop{display:flex;flex-direction:column}
+  #shop>#search{order:1;width:calc(100% - 30px);max-width:none;margin:12px 15px 8px;padding:13px 15px 13px 44px;
+    min-height:54px;border:2px solid #e72b91;border-radius:30px;background-color:#fff0f8;font-size:17px}
+  #shop>.hero-promo{order:2;min-height:210px;margin:8px 12px 12px;padding:22px 18px!important;
+    align-items:flex-start!important;justify-content:center;border:0!important;border-radius:22px!important;
+    background:linear-gradient(110deg,#f9c5df,#ffe5f1 55%,#f6b6d6)!important;color:#8f124f;
+    box-shadow:0 5px 16px rgba(190,20,110,.13)!important}
+  .hero-promo h2{color:#8f124f!important;font-size:29px!important;text-align:right!important}
+  .hero-promo p{color:#24151d!important;font-size:16px!important;font-weight:800;max-width:65%}
+  .hero-promo button{align-self:flex-start!important;background:#e51b88!important;color:#fff!important;border:0!important;border-radius:30px!important}
+  #shop>.shelf-title,#shop>.shelf{display:none!important}
+  #shop>#allProductsTitle{order:4;margin:14px 16px 8px;text-align:right;font-size:21px}
+  #shop>#allProductsTitle:after{content:" 🔥";font-size:22px}
+  #shop>.categories{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    overflow:visible;padding:6px 12px 12px}
+  .categories button{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    white-space:normal;padding:7px 4px!important;border:0!important;border-radius:19px!important;
+    background:#fbe0ef!important;color:#24151d!important;font-size:13px!important;font-weight:800;
+    box-shadow:0 3px 8px rgba(190,20,110,.08)!important}
+  .categories button:nth-child(n+7){display:none}
+  .categories button:nth-child(1):before{content:"👗";font-size:28px}
+  .categories button:nth-child(2):before{content:"👜";font-size:28px}
+  .categories button:nth-child(3):before{content:"👠";font-size:28px}
+  .categories button:nth-child(4):before{content:"💄";font-size:28px}
+  .categories button:nth-child(5):before{content:"🎀";font-size:28px}
+  .categories button:nth-child(6):before{content:"✨";font-size:28px}
+  #shop>#productCount{order:5;padding:0 14px}
+  #shop>#products{order:6;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:8px;margin-bottom:20px}
+  .product{padding:7px!important;border-radius:18px!important;box-shadow:0 4px 13px rgba(190,20,110,.09)!important}
+  .product img{aspect-ratio:1/1!important;max-height:190px!important;border-radius:13px!important}
+  .product h3{font-size:14px!important;color:#171016!important;text-align:center}
+  .product .price-sale{color:#b71d2e!important;font-size:16px!important}
+  .product .product-actions{display:block!important}
+  .product .product-actions button{width:100%!important;min-height:40px!important;border-radius:24px!important;
+    background:linear-gradient(100deg,#e51b88,#c91670)!important;color:#fff!important;font-size:12px!important}
+  .product .favorite-btn,.product .details-btn{display:none!important}
+  .contact-strip{margin:12px!important}
+}
