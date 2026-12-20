@@ -50,7 +50,7 @@ async function askQueen(){
   if(btn){btn.disabled=true;btn.textContent="الملكة بتفكر...";}
   try{
     if(!loaded)await loadProducts();
-    const {data,error}=await db.functions.invoke("queen-ai",{body:{message:q,budget,history:conversationHistory}});
+    const {data,error}=await db.functions.invoke("queen-assistant",{body:{question:q,budget,history:conversationHistory}});
     if(error)throw error;
     if(data?.error)throw new Error(data.error);
     const reply=String(data?.reply||"أنا معاكِ ❤️ وضحي لي طلبك شوية.");
