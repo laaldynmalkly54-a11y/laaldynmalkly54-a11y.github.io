@@ -56,10 +56,12 @@ if(!Array.isArray(known)){
 }else{
  const knownSet=new Set(known);
  const fresh=products.filter(p=>!knownSet.has(p.id));
+ const notified=[];
  for(const p of fresh){
-  await notify("وصل منتج جديد 🆕👑",p.name+" وصل حديثاً إلى عالم المرأة");
+  const sent=await notify("وصل منتج جديد 🆕👑",p.name+" وصل حديثاً إلى عالم المرأة");
+  if(sent)notified.push(p.id);
  }
- if(fresh.length){localStorage.setItem(knownKey,JSON.stringify([...known,...fresh.map(p=>p.id)]))}
+ if(notified.length){localStorage.setItem(knownKey,JSON.stringify([...known,...notified]))}
 }
 const list=readWatch();let changed=false;for(const w of list){const p=products.find(p=>p.id===w.id);if(p){const qty=Number(p.quantity||0),lastQty=Number(w.lastQty||0);if(lastQty<=0&&qty>0){const sent=await notify("رجع للمخزون 👑",p.name+" متوفر الآن في عالم المرأة");if(sent){w.lastQty=qty;changed=true}}else if(qty!==lastQty){w.lastQty=qty;changed=true}}}if(changed)saveWatch(list);renderAll()}catch(e){document.getElementById("allProducts").innerHTML='<p class="empty">تعذر تحميل المنتجات من المتجر. تحققي من اتصال الإنترنت ثم أعيدي المحاولة.</p>';console.error(e)}}
 document.getElementById("search").addEventListener("input",renderAll);
