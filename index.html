@@ -402,14 +402,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <section id="loyaltyPage" class="hidden">
     <div class="panel" style="max-width:620px;margin:18px auto;text-align:center">
       <h2>⭐ نقاطي – عالم المرأة</h2>
-      <p>لمعرفة رصيد نقاطك أو استبدالها، تواصلي مع خدمة عملاء متجر عالم المرأة عبر واتساب.</p>
+      <p>ادخلي ببريدك الإلكتروني الموثّق، ثم أرسلي طلب ربط رقم هاتفك عبر واتساب. تفعيل الحساب يتم بعد مطابقة الرقم مع طلب سابق.</p>
       <div style="background:#fff3f7;border:1px solid #f2c5da;border-radius:12px;padding:14px;margin:12px 0">
         <h3 style="color:#9f285d;margin-top:0">كيف تجمعين النقاط؟</h3>
         <p>كل 1,000 جنيه من مشترياتك المؤهلة تمنحك 10 نقاط، وتُضاف بعد تسليم الطلب.</p>
-        <p style="margin-bottom:0">يمكنك اختيار فئة استبدال واحدة، وتبقى النقاط غير المستبدلة في رصيدك.</p>
+        <p style="margin-bottom:0">كل 100 نقطة تمنحك خصماً قدره 10 جنيهات.</p>
       </div>
-      <a href="https://wa.me/249101783693?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%B1%D8%B5%D9%8A%D8%AF%20%D9%86%D9%82%D8%A7%D8%B7%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B9%D8%A7%D9%84%D9%85%20%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9." target="_blank" rel="noopener" style="display:inline-block;background:#25a45a;color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:bold;margin:8px">تواصلي معنا عبر واتساب</a>
-      <p style="font-size:13px;color:#806f79">للحفاظ على رصيدك، قد نطلب منك تأكيد رقم الهاتف المستخدم في طلب سابق قبل مشاركة تفاصيل النقاط.</p>
+      <div id="loyaltyLoginBox">
+        <label for="loyaltyLoginEmail">البريد الإلكتروني</label>
+        <input id="loyaltyLoginEmail" type="email" autocomplete="email" placeholder="البريد الذي ستستخدمينه لحساب نقاطي">
+        <button type="button" onclick="sendLoyaltyOtp()">إرسال رمز التحقق للبريد</button>
+        <div id="loyaltyOtpBox" class="hidden">
+          <label for="loyaltyOtpCode">رمز التحقق المرسل إلى البريد</label>
+          <input id="loyaltyOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="أدخلي الرمز المكوّن من 6 أرقام">
+          <button type="button" onclick="verifyLoyaltyOtp()">تأكيد الرمز والدخول</button>
+        </div>
+        <hr style="border:0;border-top:1px solid #f0e3e9;margin:16px 0">
+        <label for="loyaltyRequestPhone">رقم الهاتف المسجل في طلب سابق</label>
+        <input id="loyaltyRequestPhone" inputmode="tel" autocomplete="tel" placeholder="مثال: 09xxxxxxxx">
+        <button type="button" onclick="requestLoyaltyActivation()" style="background:#25a45a">💬 إرسال طلب تفعيل الحساب عبر واتساب</button>
+      </div>
+      <div id="loyaltyAccountBox" class="hidden"></div>
+      <p id="loyaltyMessage" role="status" aria-live="polite" style="color:#806f79"></p>
+      <p style="font-size:13px;color:#806f79">واتساب لا يرسل كوداً تلقائياً؛ هو فقط لإرسال طلبك للإدارة. لن يتم ربط الحساب إلا بعد التحقق من البريد ومطابقة رقم الهاتف مع طلب سابق.</p>
       <button type="button" onclick="page('shop')">العودة إلى المتجر</button>
     </div>
   </section>
@@ -514,11 +529,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         <p style="font-size:13px;color:#777">ابحثي عن العميل برقم الهاتف المسجل في طلب سابق، وتأكدي من هويته قبل مشاركة رصيده أو تنفيذ أي استبدال.</p>
       </div>
       <div class="panel">
-        <h3>🔗 ربط حساب مكافآت العميلة</h3>
-        <p style="font-size:13px;color:#777">بعد أن تنشئ العميلة حسابها بالبريد وتتحقق منه في صفحة المكافآت، اربطي البريد برقم هاتفها المسجل في طلب سابق.</p>
+        <h3>🔗 تفعيل حساب نقاطي للعميلة</h3>
+        <p style="font-size:13px;color:#777">راجعي طلب واتساب، ثم طابقي رقم الهاتف مع طلب سابق في المتجر. تأكدي أن العميلة تحققت من بريدها الإلكتروني قبل الضغط على التفعيل.</p>
         <input id="loyaltyLinkEmail" type="email" placeholder="البريد الإلكتروني الموثّق للعميلة">
-        <input id="loyaltyLinkPhone" inputmode="tel" placeholder="رقم الهاتف كما هو مسجل في الطلب">
-        <button type="button" onclick="adminLinkLoyaltyEmail()">ربط البريد برقم الهاتف</button>
+        <input id="loyaltyLinkPhone" inputmode="tel" placeholder="رقم الهاتف المطابق للطلب السابق">
+        <button type="button" onclick="adminLinkLoyaltyEmail()">تفعيل الحساب وربط الهاتف</button>
         <div id="loyaltyLinkResult" role="status" aria-live="polite"></div>
       </div>
       <div class="panel">
@@ -1005,6 +1020,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     async function refreshLoyaltyAuthState() {
       // Customer loyalty inquiries are handled through the verified store WhatsApp channel.
       return;
+    }
+    function requestLoyaltyActivation() {
+      const email = document.getElementById("loyaltyLoginEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("loyaltyRequestPhone").value.trim();
+      const message = document.getElementById("loyaltyMessage");
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        message.textContent = "أدخلي بريدك الإلكتروني أولاً.";
+        return;
+      }
+      if (!phone || phone.replace(/\\D/g, "").length < 9) {
+        message.textContent = "أدخلي رقم الهاتف المستخدم في طلب سابق.";
+        return;
+      }
+      const text = "مرحباً، أريد تفعيل حساب نقاطي في متجر عالم المرأة.\nالبريد الإلكتروني: " + email + "\nرقم الهاتف المسجل في الطلب: " + phone + "\nأرجو مطابقة الرقم وتفعيل الحساب بعد التحقق.";
+      window.open("https://wa.me/249101783693?text=" + encodeURIComponent(text), "_blank", "noopener");
+      message.textContent = "أرسلي الرسالة في واتساب، وبعدها تنتظرين تأكيد الإدارة. تأكدي من فتح رابط التحقق المرسل إلى بريدك أيضاً.";
     }
     async function sendLoyaltyOtp() {
       const message = document.getElementById("loyaltyMessage");
