@@ -1,2 +1,5 @@
 [functions.queen-ai]
 verify_jwt = false
+
+[functions.queen-assistant]
+verify_jwt = false
