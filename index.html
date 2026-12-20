@@ -278,11 +278,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     .payment-card{display:flex;align-items:center;gap:11px;position:relative;margin:10px 0;padding:12px;border:1.5px solid #ead9e1;border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s;min-width:0}
     .payment-card:has(input:checked){border-color:#b84f7b;background:#fff5f9;box-shadow:0 4px 14px rgba(184,79,123,.10)}
     .payment-card>input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#a83e68}
-    .payment-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.10)}
-    .bankak-icon{background:linear-gradient(145deg,#1d9c61,#087044)}
-    .ocash-icon{background:linear-gradient(145deg,#f2a72d,#c86c12)}
-    .mycashi-icon{background:linear-gradient(145deg,#537bd5,#394b9d)}
-    .cod-icon{background:linear-gradient(145deg,#c45b83,#71304f)}
+    .payment-icon{width:52px;height:52px;flex:0 0 52px;display:block;object-fit:contain;border-radius:13px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.10)}
+    .cod-icon{display:grid;place-items:center;color:#fff;font-size:22px;font-weight:900;background:linear-gradient(145deg,#c45b83,#71304f)}
     .payment-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;color:#59263f}
     .payment-copy strong{font-size:14px}.payment-copy small{font-size:11px;color:#786873;overflow-wrap:anywhere}
     .payment-number{font-size:19px;letter-spacing:1px;color:#a83e68;direction:ltr;text-align:right;font-weight:900}
@@ -452,19 +449,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       </label>
       <label class="payment-card">
         <input type="radio" name="paymentMethod" value="bankak">
-        <span class="payment-icon bankak-icon" aria-hidden="true">ب</span>
+        <img class="payment-icon" src="https://play-lh.googleusercontent.com/Mf7EtInCk8siRRlkB3S70LdHX4ZDL2sAiUKPnCYRqttnMma9qy3A_NciPESHo9yOlToKzhvZ2yQ-_ov9UivQm34=w240-h480" alt="شعار تطبيق بنكك الرسمي" loading="lazy">
         <span class="payment-copy"><strong>بنكك – Bankak</strong><small>تحويل عبر تطبيق بنكك</small><b class="payment-number">5094703</b><small>علاء الدين مالك ميرغني محجوب</small></span>
         <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'5094703')">نسخ الرقم</button>
       </label>
       <label class="payment-card">
         <input type="radio" name="paymentMethod" value="ocash">
-        <span class="payment-icon ocash-icon" aria-hidden="true">O</span>
+        <img class="payment-icon" src="https://play-lh.googleusercontent.com/PVCMex_FKNtDRizOxO3_FkKM9ksTh614Y9k4_ctgaawFw7-xXZUgAZI6Fg8UAUTYh4WDkbxTq9dlggIPC_NF=w240-h480" alt="شعار تطبيق أوو كاش الرسمي" loading="lazy">
         <span class="payment-copy"><strong>أوكاش – OCash</strong><small>تحويل عبر أوكاش</small><b class="payment-number">2180774</b><small>علاء الدين مالك ميرغني محجوب</small></span>
         <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'2180774')">نسخ الرقم</button>
       </label>
       <label class="payment-card">
         <input type="radio" name="paymentMethod" value="mycashi">
-        <span class="payment-icon mycashi-icon" aria-hidden="true">M</span>
+        <img class="payment-icon" src="https://play-lh.googleusercontent.com/fWJyaS3suGgVA6QiRJpiURBuqQjkV9tW26IJ002iFL-iXNk68fpefzblCWshh6_us4dyKSY4Na9jhfjSewuctQ=w240-h480" alt="شعار تطبيق ماي كاشي الرسمي" loading="lazy">
         <span class="payment-copy"><strong>ماي كاشي – MyCashi</strong><small>تحويل عبر ماي كاشي</small><b class="payment-number">300462115</b><small>علاء الدين مالك ميرغني محجوب</small></span>
         <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'300462115')">نسخ الرقم</button>
       </label>
