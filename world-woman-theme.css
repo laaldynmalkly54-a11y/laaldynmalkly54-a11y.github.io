@@ -331,3 +331,39 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
   nav button:nth-child(5):before{content:"✨";display:block;font-size:21px;line-height:1}
   nav button:nth-child(9):before{content:"⚙️";display:block;font-size:21px;line-height:1}
 }
+
+
+/* Mobile touch targets: easier tapping without enlarging the visual design */
+@media(max-width:600px){
+  nav button:nth-child(1),
+  nav button:nth-child(2),
+  nav button:nth-child(3),
+  nav button:nth-child(5),
+  nav button:nth-child(6),
+  nav button:nth-child(8),
+  nav button:nth-child(9){
+    min-height:52px!important;
+    padding:7px 2px!important;
+    font-size:11px!important;
+    line-height:1.3!important;
+    touch-action:manipulation;
+  }
+  nav button:nth-child(1):before,
+  nav button:nth-child(2):before,
+  nav button:nth-child(3):before,
+  nav button:nth-child(5):before,
+  nav button:nth-child(6):before,
+  nav button:nth-child(8):before,
+  nav button:nth-child(9):before{
+    min-height:23px;
+    display:flex!important;
+    align-items:center;
+    justify-content:center;
+  }
+  #shop .product .product-actions button{
+    min-height:44px!important;
+    padding:9px 6px!important;
+    font-size:11px!important;
+    touch-action:manipulation;
+  }
+}
