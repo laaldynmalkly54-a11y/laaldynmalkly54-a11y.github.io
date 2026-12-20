@@ -402,27 +402,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <section id="loyaltyPage" class="hidden">
     <div class="panel" style="max-width:620px;margin:18px auto;text-align:center">
       <h2>⭐ نقاطي – عالم المرأة</h2>
-      <p>ادخلي ببريدك الإلكتروني الموثّق، ثم أرسلي طلب ربط رقم هاتفك عبر واتساب. تفعيل الحساب يتم بعد مطابقة الرقم مع طلب سابق.</p>
+      <p>فعّلي حساب نقاطك بخطوة واحدة: اكتبي بريدك ورقم الهاتف المستخدم في طلب سابق، ثم اضغطي الزر.</p>
       <div style="background:#fff3f7;border:1px solid #f2c5da;border-radius:12px;padding:14px;margin:12px 0">
         <h3 style="color:#9f285d;margin-top:0">كيف تجمعين النقاط؟</h3>
         <p>كل 1,000 جنيه من مشترياتك المؤهلة تمنحك 10 نقاط، وتُضاف بعد تسليم الطلب.</p>
         <p style="margin-bottom:0">كل 100 نقطة تمنحك خصماً قدره 10 جنيهات.</p>
       </div>
-      <div id="loyaltyLoginBox">
+      <div id="loyaltyLoginBox" class="panel" style="margin:14px 0;background:#fffafd">
         <label for="loyaltyLoginEmail">البريد الإلكتروني</label>
-        <input id="loyaltyLoginEmail" type="email" autocomplete="email" placeholder="البريد الذي ستستخدمينه لحساب نقاطي">
-        <button type="button" onclick="sendLoyaltyOtp()">إرسال رمز التحقق للبريد</button>
+        <input id="loyaltyLoginEmail" type="email" autocomplete="email" placeholder="اكتبي بريدك الإلكتروني">
+        <label for="loyaltyRequestPhone">رقم الهاتف المستخدم في طلب سابق</label>
+        <input id="loyaltyRequestPhone" inputmode="tel" autocomplete="tel" placeholder="مثال: 09xxxxxxxx">
+        <button type="button" onclick="requestLoyaltyActivation()" style="background:#25a45a">💬 ابدئي تفعيل نقاطي</button>
         <div id="loyaltyOtpBox" class="hidden">
-          <label for="loyaltyOtpCode">رمز التحقق المرسل إلى البريد</label>
+          <label for="loyaltyOtpCode">رمز التحقق المرسل إلى بريدك</label>
           <input id="loyaltyOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="أدخلي الرمز المكوّن من 6 أرقام">
           <button type="button" onclick="verifyLoyaltyOtp()">تأكيد الرمز والدخول</button>
         </div>
-      </div>
-      <div class="panel" style="margin:14px 0;background:#fffafd">
-        <h3 style="margin-top:0">تأكيد رقم الهاتف وتفعيل الحساب</h3>
-        <label for="loyaltyRequestPhone">رقم الهاتف المسجل في طلب سابق</label>
-        <input id="loyaltyRequestPhone" inputmode="tel" autocomplete="tel" placeholder="مثال: 09xxxxxxxx">
-        <button type="button" onclick="requestLoyaltyActivation()" style="background:#25a45a">💬 إرسال طلب التفعيل عبر واتساب</button>
       </div>
       <div id="loyaltyAccountBox" class="hidden"></div>
       <p id="loyaltyMessage" role="status" aria-live="polite" style="color:#806f79"></p>
@@ -1023,21 +1019,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       // Customer loyalty inquiries are handled through the verified store WhatsApp channel.
       return;
     }
-    function requestLoyaltyActivation() {
+    async function requestLoyaltyActivation() {
       const email = document.getElementById("loyaltyLoginEmail").value.trim().toLowerCase();
       const phone = document.getElementById("loyaltyRequestPhone").value.trim();
       const message = document.getElementById("loyaltyMessage");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        message.textContent = "أدخلي بريدك الإلكتروني أولاً.";
+        message.textContent = "أدخلي بريداً إلكترونياً صحيحاً.";
         return;
       }
       if (!phone || phone.replace(/\D/g, "").length < 9) {
         message.textContent = "أدخلي رقم الهاتف المستخدم في طلب سابق.";
         return;
       }
-      const text = "مرحباً، أريد تفعيل حساب نقاطي في متجر عالم المرأة.\nالبريد الإلكتروني: " + email + "\nرقم الهاتف المسجل في الطلب: " + phone + "\nأرجو مطابقة الرقم وتفعيل الحساب بعد التحقق.";
-      window.open("https://wa.me/249101783693?text=" + encodeURIComponent(text), "_blank", "noopener");
-      message.textContent = "أرسلي الرسالة في واتساب، وبعدها تنتظرين تأكيد الإدارة. تأكدي من فتح رابط التحقق المرسل إلى بريدك أيضاً.";
+      const wa = window.open("about:blank", "_blank");
+      message.textContent = "جارٍ إرسال رمز التحقق إلى بريدك وتجهيز رسالة واتساب...";
+      const { error } = await db.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+      if (error) {
+        if (wa) wa.close();
+        message.textContent = "تعذر إرسال رمز التحقق. " + error.message;
+        return;
+      }
+      const text = "مرحباً، أريد تفعيل حساب نقاطي في متجر عالم المرأة.\nالبريد الإلكتروني: " + email + "\nرقم الهاتف المستخدم في طلب سابق: " + phone + "\nأرجو مطابقة الرقم مع الطلب وتفعيل الحساب بعد التحقق من البريد.";
+      const url = "https://wa.me/249101783693?text=" + encodeURIComponent(text);
+      if (wa) wa.location.href = url;
+      else window.location.href = url;
+      document.getElementById("loyaltyLoginEmail").value = email;
+      document.getElementById("loyaltyOtpBox").classList.remove("hidden");
+      message.textContent = "أرسلنا رمز التحقق إلى بريدك وجهزنا رسالة واتساب. أرسلي رسالة واتساب، ثم أدخلي الرمز هنا لتأكيد بريدك.";
     }
     async function sendLoyaltyOtp() {
       const message = document.getElementById("loyaltyMessage");
