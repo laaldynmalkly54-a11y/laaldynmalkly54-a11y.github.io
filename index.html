@@ -256,10 +256,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;overflow:visible!important;justify-content:stretch;padding:9px!important}
       nav button{display:block;min-width:0!important;width:100%;flex:none!important;white-space:normal!important;overflow-wrap:anywhere;min-height:44px;margin:0!important;padding:9px 4px!important;font-size:12px!important;line-height:1.35;border-radius:10px}
     }
+
+/* First-visit welcome moment */
+#welcomeGreeting{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:20px;background:rgba(48,20,36,.58);backdrop-filter:blur(7px)}
+#welcomeGreeting.is-visible{display:grid;animation:wwFadeIn .35s ease both}
+#welcomeGreeting .welcome-card{position:relative;width:min(100%,390px);overflow:hidden;text-align:center;padding:34px 22px 26px;border:1px solid #e4c58c;border-radius:26px;color:#71304f;background:radial-gradient(circle at 50% 0%,#fff0f6,transparent 58%),linear-gradient(145deg,#fff,#fff8fb);box-shadow:0 22px 70px rgba(36,10,24,.28);animation:wwWelcomePop .55s cubic-bezier(.2,.8,.2,1) both}
+#welcomeGreeting .welcome-crown{font-size:38px;display:block;margin-bottom:5px;filter:drop-shadow(0 3px 5px rgba(196,154,85,.22))}
+#welcomeGreeting h2{margin:0 0 9px;color:#9f285d;font-size:26px}
+#welcomeGreeting p{margin:0 auto 18px;max-width:290px;color:#765968;line-height:1.9;font-size:15px}
+#welcomeGreeting .welcome-close{min-width:155px;padding:11px 22px;border:0;border-radius:999px;color:#fff;background:linear-gradient(120deg,#9f285d,#d94f91);box-shadow:0 7px 18px rgba(159,40,93,.2)}
+#welcomeGreeting .welcome-spark{position:absolute;color:#c49a55;opacity:.65;font-size:22px;animation:wwSparkle 2.4s ease-in-out infinite}
+#welcomeGreeting .spark-one{top:17px;right:22px}#welcomeGreeting .spark-two{bottom:24px;left:24px;animation-delay:.8s}
+@keyframes wwFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes wwWelcomePop{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wwSparkle{0%,100%{transform:scale(.8) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(18deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){#welcomeGreeting.is-visible,#welcomeGreeting .welcome-card,#welcomeGreeting .welcome-spark{animation:none!important}}
 </style>
   <link rel="stylesheet" href="./world-woman-theme.css?v=12">
 </head>
 <body>
+  <div id="welcomeGreeting" role="dialog" aria-modal="true" aria-labelledby="welcomeGreetingTitle" aria-describedby="welcomeGreetingText" aria-hidden="true">
+    <div class="welcome-card">
+      <span class="welcome-spark spark-one" aria-hidden="true">✧</span>
+      <span class="welcome-crown" aria-hidden="true">👑</span>
+      <h2 id="welcomeGreetingTitle">أهلاً بيكِ في عالم المرأة</h2>
+      <p id="welcomeGreetingText">سعداء بوجودك معانا 💗 اختاري جمالك وأناقتك، وخلي كل يوم أجمل.</p>
+      <button class="welcome-close" type="button" onclick="closeWelcomeGreeting()">يلا نبدأ التسوّق</button>
+      <span class="welcome-spark spark-two" aria-hidden="true">✧</span>
+    </div>
+  </div>
   <header>
     <h1>🌸 عالم المرأة 🌸</h1>
     <p>أناقتك تبدأ من هنا</p>
@@ -1808,7 +1833,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     loadProducts().catch(error => console.error("تعذر تحميل المنتجات من قاعدة البيانات:", error));
   </script>
   <script>
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
+    function closeWelcomeGreeting() {
+      const greeting = document.getElementById("welcomeGreeting");
+      if (!greeting) return;
+      greeting.classList.remove("is-visible");
+      greeting.setAttribute("aria-hidden", "true");
+      try { sessionStorage.setItem("wwWelcomeSeen", "1"); } catch (_) {}
+    }
+    window.addEventListener("DOMContentLoaded", () => {
+      let seen = false;
+      try { seen = sessionStorage.getItem("wwWelcomeSeen") === "1"; } catch (_) {}
+      const greeting = document.getElementById("welcomeGreeting");
+      if (!seen && greeting) {
+        greeting.classList.add("is-visible");
+        greeting.setAttribute("aria-hidden", "false");
+      }
+    });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
     }
   </script>
