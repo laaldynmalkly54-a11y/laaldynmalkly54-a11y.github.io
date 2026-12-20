@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#59263f">
+<title>صندوق الملكة | عالم المرأة</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--plum:#59263f;--rose:#c45b83;--gold:#c6a15b;--ink:#30232b;--muted:#786873;--line:#efdee5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff5fa,#fffaf5 55%,#fff);font-family:Arial,sans-serif;color:var(--ink);line-height:1.7}
+header{text-align:center;padding:30px 16px 27px;color:#fff;background:radial-gradient(circle at 15% 15%,#ffffff30,transparent 25%),linear-gradient(125deg,#512238,#873b5e 60%,#c06b8c);border-bottom:3px solid var(--gold);border-radius:0 0 28px 28px}
+.crown{font-size:38px}header h1{font-size:30px;margin:2px 0;color:#fff}header p{margin:0;color:#ffedf3}
+.wrap{max-width:900px;margin:18px auto;padding:0 12px}.intro,.controls,.summary{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:13px 0;box-shadow:0 9px 24px #59263f10}
+.intro{text-align:center;background:linear-gradient(135deg,#fff,#fff5f9)}.intro strong{color:var(--plum)}
+h2{font-size:19px;color:var(--plum);margin:3px 0 12px}label{display:block;font-weight:700;color:var(--plum);margin:9px 0 4px}
+select,input,textarea{width:100%;padding:12px;border:1px solid #ead9df;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product{border:1px solid var(--line);border-radius:15px;padding:9px;background:#fff;min-width:0}.product img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;background:#fff0f6}
+.product h3{font-size:14px;color:var(--plum);margin:5px 0 0;line-height:1.5}.price{font-weight:900;color:#a83e68;font-size:14px}
+.pick{display:flex;align-items:center;gap:7px;margin:7px 0 0;color:var(--plum);font-size:13px}.pick input{width:20px;height:20px;margin:0;accent-color:#a83e68}
+.summary{position:sticky;bottom:8px;z-index:3;background:#fffafc;border:1px solid #e6c58a}.total{font-size:23px;font-weight:900;color:var(--plum)}.hint{font-size:13px;color:var(--muted)}
+button{width:100%;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(110deg,#c6a15b,#a94d72,#59263f);color:#fff;font:inherit;font-weight:900;cursor:pointer;margin-top:10px;min-height:48px}
+button:disabled{opacity:.45;cursor:not-allowed}.back{display:block;text-align:center;color:var(--plum);text-decoration:none;font-weight:700;padding:12px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="crown">👑</div><h1>صندوق الملكة</h1><p>هدية على ذوقك… بتفاصيل ملكية من عالم المرأة</p></header>
+<main class="wrap">
+<section class="intro"><div style="font-size:30px">🎁 ✨ 🎀</div><strong>اصنعي صندوق هديتك بنفسك</strong><div>اختاري المناسبة والميزانية، وانتقي المنتجات، واكتبي رسالتك الخاصة.</div></section>
+<section class="controls"><h2>1. تفاصيل الهدية</h2>
+<div class="grid"><div><label for="occasion">المناسبة</label><select id="occasion"><option>عيد ميلاد</option><option>زواج</option><option>تخرج</option><option>هدية لصديقة</option><option>دلع النفس</option><option>مناسبة خاصة</option></select></div>
+<div><label for="budget">ميزانيتك (جنيه)</label><select id="budget"><option value="10000">حتى 10,000</option><option value="25000" selected>حتى 25,000</option><option value="50000">حتى 50,000</option><option value="100000">حتى 100,000</option><option value="0">بدون حد</option></select></div></div>
+<label for="recipient">اسم الشخص المُهدى إليه (اختياري)</label><input id="recipient" maxlength="60" placeholder="مثلاً: إلى أمي الغالية">
+<label for="note">رسالتك الخاصة</label><textarea id="note" maxlength="350" placeholder="اكتبي كلماتك الجميلة هنا…"></textarea></section>
+<section class="controls"><h2>2. اختاري منتجات صندوقك</h2><p class="hint">المنتجات المعروضة تُحمّل من متجر عالم المرأة. اختاري المنتجات المتوفرة ضمن ميزانيتك.</p><div id="products" class="products"><div class="empty">جاري تحميل منتجات المتجر…</div></div></section>
+<section class="summary"><div>صندوقك الملكي 👑</div><div class="total" id="total">0 جنيه</div><div class="hint" id="count">لم تختاري أي منتج بعد.</div><div class="hint" id="budgetStatus">حددي المنتجات المناسبة لميزانيتك.</div>
+<button id="send" disabled>اطلبي صندوق الملكة عبر واتساب 💬</button></section>
+<a class="back" href="./index.html">← العودة إلى متجر عالم المرأة</a></main>
+<script>
+const SUPABASE_URL="https://xzcsbxvozkdzgdugfisj.supabase.co";
+const SUPABASE_KEY="sb_publishable_fHtPiuZNpu0qfHRikti4Jw_RAsNDLvv";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const money=n=>new Intl.NumberFormat("ar").format(n)+" جنيه";
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let products=[],selected=new Set();
+const budget=()=>Number(document.getElementById("budget").value)||0;
+const chosen=()=>products.filter(p=>selected.has(String(p.id)));
+function refresh(){
+ const items=chosen(),sum=items.reduce((a,p)=>a+Number(p.price||0),0),limit=budget();
+ document.getElementById("total").textContent=money(sum);
+ document.getElementById("count").textContent=items.length?items.length+" منتج مختار":"لم تختاري أي منتج بعد.";
+ const over=limit>0&&sum>limit;
+ document.getElementById("budgetStatus").textContent=over?"المجموع تجاوز الميزانية المحددة؛ أزيلي منتجاً أو زيدي الميزانية.":limit?"متبقي من الميزانية: "+money(limit-sum):"ميزانية مفتوحة.";
+ document.getElementById("send").disabled=!items.length||over;
+}
+function render(){
+ const root=document.getElementById("products");
+ if(!products.length){root.innerHTML='<div class="empty">ما في منتجات متاحة حالياً. جربي لاحقاً أو تواصلي معنا عبر واتساب.</div>';return}
+ root.innerHTML=products.map(p=>'<article class="product"><img loading="lazy" src="'+safe(p.image_url||"")+'" alt="'+safe(p.name)+'" onerror="this.style.display=\\'none\\'"><h3>'+safe(p.name)+'</h3><div class="price">'+money(Number(p.price||0))+'</div><label class="pick"><input type="checkbox" data-id="'+safe(p.id)+'" '+(selected.has(String(p.id))?"checked":"")+'> أضيفيه للصندوق</label></article>').join("");
+ root.querySelectorAll('input[type="checkbox"]').forEach(el=>el.addEventListener("change",()=>{const id=String(el.dataset.id);if(el.checked)selected.add(id);else selected.delete(id);refresh()}));
+ refresh();
+}
+async function load(){
+ try{
+  const {data,error}=await db.from("products").select("id,name,price,quantity,category,image_url,active,created_at").eq("active",true).gt("quantity",0).order("created_at",{ascending:false});
+  if(error)throw error;
+  products=(data||[]).filter(p=>Number(p.price)>=0);render();
+ }catch(e){document.getElementById("products").innerHTML='<div class="empty">تعذر تحميل المنتجات الآن. تأكدي من اتصال الإنترنت ثم أعيدي فتح الصفحة.</div>';}
+}
+document.getElementById("budget").addEventListener("change",refresh);
+document.getElementById("send").addEventListener("click",()=>{
+ const items=chosen(),sum=items.reduce((a,p)=>a+Number(p.price||0),0),limit=budget();
+ if(!items.length||(limit&&sum>limit))return;
+ const occasion=document.getElementById("occasion").value,recipient=document.getElementById("recipient").value.trim(),note=document.getElementById("note").value.trim();
+ const lines=["مرحباً عالم المرأة 🌸","أرغب في طلب صندوق الملكة 👑","المناسبة: "+occasion,recipient?"إلى: "+recipient:"","المنتجات:",...items.map((p,i)=>(i+1)+". "+p.name+" — "+money(Number(p.price||0))),"الإجمالي: "+money(sum),"الميزانية: "+(limit?money(limit):"بدون حد"),note?"الرسالة الخاصة: "+note:"","أرجو تأكيد توفر المنتجات وتكلفة التغليف والتوصيل."].filter(Boolean);
+ location.href="https://wa.me/249101783693?text="+encodeURIComponent(lines.join("\\n"));
+});
+load();
+</script></body></html>
