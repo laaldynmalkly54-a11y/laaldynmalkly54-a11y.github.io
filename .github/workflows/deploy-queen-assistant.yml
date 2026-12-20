@@ -1,9 +1,10 @@
-name: Deploy Queen Assistant
+name: Deploy Queen Functions
 on:
   push:
     branches: [main]
     paths:
       - 'supabase/functions/queen-assistant/**'
+      - 'supabase/functions/queen-push/**'
       - 'supabase/config.toml'
       - '.github/workflows/deploy-queen-assistant.yml'
   workflow_dispatch:
@@ -19,7 +20,11 @@ jobs:
         uses: supabase/setup-cli@v1
         with:
           version: latest
-      - name: Deploy queen-assistant
+      - name: Deploy Queen Assistant
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy queen-assistant --project-ref xzcsbxvozkdzgdugfisj --no-verify-jwt --yes
+      - name: Deploy Queen Push
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy queen-push --project-ref xzcsbxvozkdzgdugfisj --no-verify-jwt --yes
