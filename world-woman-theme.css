@@ -218,3 +218,33 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
     flex:0 0 auto!important;
   }
 }
+
+
+/* Fix: keep the fire icon beside the product heading on one line */
+@media(max-width:600px){
+  #shop>#allProductsTitle{
+    display:block!important;
+    position:relative!important;
+    width:calc(100% - 28px)!important;
+    min-height:58px!important;
+    padding:12px 14px 12px 52px!important;
+    margin:12px 14px 7px!important;
+    text-align:right!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    line-height:1.5!important;
+  }
+  #shop>#allProductsTitle:after{
+    content:"🔥"!important;
+    position:absolute!important;
+    left:14px!important;
+    right:auto!important;
+    top:50%!important;
+    transform:translateY(-50%)!important;
+    display:block!important;
+    margin:0!important;
+    padding:0!important;
+    font-size:22px!important;
+    line-height:1!important;
+  }
+}
