@@ -206,6 +206,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       nav button,.categories button{transition:none!important}
     }
 
+
+    /* Category shortcuts: clear, tappable cards on mobile */
+    .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px;margin:8px 0 16px}
+    .categories button{min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #efd2df;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fff0f6 100%);color:#8f2858;font-weight:700;box-shadow:0 4px 12px rgba(145,48,91,.08);white-space:normal}
+    .categories button:before{font-size:25px;line-height:1.2}
+    .categories button:nth-child(1):before{content:"✨"}
+    .categories button:nth-child(2):before{content:"👗"}
+    .categories button:nth-child(3):before{content:"🧕"}
+    .categories button:nth-child(4):before{content:"👜"}
+    .categories button:nth-child(5):before{content:"👠"}
+    .categories button:nth-child(6):before{content:"💍"}
+    .categories button:nth-child(7):before{content:"💄"}
+    .categories button:nth-child(8):before{content:"🌷"}
+    .categories button:nth-child(9):before{content:"👘"}
+    .categories button:nth-child(10):before{content:"🧒"}
+    .categories button:nth-child(11):before{content:"👧"}
+    .categories button:nth-child(12):before{content:"🪔"}
+    .categories button:nth-child(13):before{content:"🧴"}
+    .categories button:nth-child(14):before{content:"👚"}
+    .categories button:nth-child(15):before{content:"🩱"}
+    .categories button:nth-child(16):before{content:"🧵"}
+    .categories button:nth-child(17):before{content:"💝"}
+    .categories button:active{transform:scale(.97)}
+    @media(max-width:520px){.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:9px}.categories button{min-height:78px;font-size:12px;padding:8px 4px}}
+
 </style>
   <link rel="stylesheet" href="./world-woman-theme.css?v=6">
 </head>
@@ -239,6 +264,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="shelf" id="offersShelf"></div>
     <h2 id="allProductsTitle">تصفحي منتجاتنا</h2>
     <input id="search" type="search" aria-label="البحث عن منتج أو قسم" placeholder="ابحثي عن منتج أو قسم… مثل عباية أو فستان" oninput="render()">
+    <h3 class="shelf-title" id="categoriesTitle">تسوقي حسب القسم 🌸</h3>
     <div class="categories">
       <button onclick="category('الكل')">الكل</button>
       <button onclick="category('فساتين')">فساتين</button>
