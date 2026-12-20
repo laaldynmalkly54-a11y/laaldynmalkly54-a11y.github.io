@@ -296,3 +296,38 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
 
 /* Explicit cart visibility fix for mobile navigation */
 @media(max-width:600px){nav button.cart-nav-button{display:flex!important;flex:1 1 20%!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;color:#fff!important;background:transparent!important;box-shadow:none!important;border:0!important;padding:5px 1px!important;font-size:11px!important;white-space:normal!important}nav button.cart-nav-button:before{content:"🛒";display:block;font-size:23px;line-height:1}}
+
+
+/* Mobile bottom navigation: restore Style Studio and Admin shortcuts */
+@media(max-width:600px){
+  nav{
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:1px!important;
+    padding:6px 3px max(6px,env(safe-area-inset-bottom))!important;
+  }
+  nav button:nth-child(1),
+  nav button:nth-child(2),
+  nav button:nth-child(3),
+  nav button:nth-child(5),
+  nav button:nth-child(6),
+  nav button:nth-child(8),
+  nav button:nth-child(9){
+    display:flex!important;
+    min-width:0!important;
+    width:100%!important;
+    flex:none!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:2px!important;
+    padding:5px 1px!important;
+    margin:0!important;
+    font-size:10px!important;
+    line-height:1.25!important;
+    white-space:normal!important;
+  }
+  nav button:nth-child(5):before{content:"✨";display:block;font-size:21px;line-height:1}
+  nav button:nth-child(9):before{content:"⚙️";display:block;font-size:21px;line-height:1}
+}
