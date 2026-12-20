@@ -271,6 +271,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes wwWelcomePop{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes wwSparkle{0%,100%{transform:scale(.8) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(18deg);opacity:.9}}
 @media(prefers-reduced-motion:reduce){#welcomeGreeting.is-visible,#welcomeGreeting .welcome-card,#welcomeGreeting .welcome-spark{animation:none!important}}
+
+    .payment-panel{max-width:760px;margin:18px auto;padding:16px;background:linear-gradient(145deg,#fff,#fff8fb);border:1px solid #e8cfda;border-radius:20px;box-shadow:0 10px 26px rgba(89,38,63,.08)}
+    .payment-panel h3{text-align:center;color:#59263f;margin:2px 0 5px;font-size:20px}
+    .payment-intro,.payment-note{text-align:center;color:#786873;font-size:13px;line-height:1.8}
+    .payment-card{display:flex;align-items:center;gap:11px;position:relative;margin:10px 0;padding:12px;border:1.5px solid #ead9e1;border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s;min-width:0}
+    .payment-card:has(input:checked){border-color:#b84f7b;background:#fff5f9;box-shadow:0 4px 14px rgba(184,79,123,.10)}
+    .payment-card>input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#a83e68}
+    .payment-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.10)}
+    .bankak-icon{background:linear-gradient(145deg,#1d9c61,#087044)}
+    .ocash-icon{background:linear-gradient(145deg,#f2a72d,#c86c12)}
+    .mycashi-icon{background:linear-gradient(145deg,#537bd5,#394b9d)}
+    .cod-icon{background:linear-gradient(145deg,#c45b83,#71304f)}
+    .payment-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;color:#59263f}
+    .payment-copy strong{font-size:14px}.payment-copy small{font-size:11px;color:#786873;overflow-wrap:anywhere}
+    .payment-number{font-size:19px;letter-spacing:1px;color:#a83e68;direction:ltr;text-align:right;font-weight:900}
+    .payment-check{display:none;color:#a83e68;font-weight:900;font-size:20px}
+    .payment-card:has(input:checked) .payment-check{display:block}
+    .copy-payment{flex:0 0 auto;margin:0;padding:8px 10px;border-radius:10px;font-size:11px;white-space:nowrap;background:#f8eaf0;color:#71304f;border:1px solid #e9cbd8;box-shadow:none}
+    .payment-note{background:#fff8e9;border:1px solid #f0dfb6;border-radius:12px;padding:10px;margin-bottom:0;color:#72582a}
+    @media(max-width:420px){.payment-panel{padding:11px;margin-inline:8px}.payment-card{gap:8px;padding:10px}.payment-icon{width:42px;height:42px;flex-basis:42px}.payment-copy strong{font-size:12px}.payment-number{font-size:17px}.copy-payment{padding:7px 8px;font-size:10px}}
 </style>
   <link rel="stylesheet" href="./world-woman-theme.css?v=12">
 </head>
@@ -421,7 +441,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <input id="phone" placeholder="رقم الهاتف" inputmode="tel">
     <input id="city" placeholder="الولاية والمدينة">
     <textarea id="address" placeholder="العنوان بالتفصيل"></textarea>
-    <p style="text-align:center">طريقة الدفع: الدفع عند الاستلام</p>
+    <section class="payment-panel" aria-labelledby="paymentHeading">
+      <h3 id="paymentHeading">💳 اختاري طريقة الدفع</h3>
+      <p class="payment-intro">اختاري الطريقة المناسبة ليك. في حالة التحويل، حتظهر بيانات الحساب ويمكنك نسخ الرقم وإرسال الإيصال عبر واتساب.</p>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="cod" checked>
+        <span class="payment-icon cod-icon" aria-hidden="true">🚚</span>
+        <span class="payment-copy"><strong>الدفع عند الاستلام</strong><small>ادفعي عند وصول طلبك</small></span>
+        <span class="payment-check">✓</span>
+      </label>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="bankak">
+        <span class="payment-icon bankak-icon" aria-hidden="true">ب</span>
+        <span class="payment-copy"><strong>بنكك – Bankak</strong><small>تحويل عبر تطبيق بنكك</small><b class="payment-number">5094703</b><small>علاء الدين مالك ميرغني محجوب</small></span>
+        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'5094703')">نسخ الرقم</button>
+      </label>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="ocash">
+        <span class="payment-icon ocash-icon" aria-hidden="true">O</span>
+        <span class="payment-copy"><strong>أوكاش – OCash</strong><small>تحويل عبر أوكاش</small><b class="payment-number">2180774</b><small>علاء الدين مالك ميرغني محجوب</small></span>
+        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'2180774')">نسخ الرقم</button>
+      </label>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="mycashi">
+        <span class="payment-icon mycashi-icon" aria-hidden="true">M</span>
+        <span class="payment-copy"><strong>ماي كاشي – MyCashi</strong><small>تحويل عبر ماي كاشي</small><b class="payment-number">300462115</b><small>علاء الدين مالك ميرغني محجوب</small></span>
+        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'300462115')">نسخ الرقم</button>
+      </label>
+      <p class="payment-note">بعد التحويل، أرسلي صورة الإيصال في محادثة واتساب التي ستفتح بعد تأكيد الطلب. التحويل لا يُعتمد إلا بعد مراجعته من المتجر.</p>
+    </section>
     <div style="text-align:center"><button id="submitOrderButton" onclick="order()">تأكيد الطلب</button></div>
   </section>
 
@@ -1485,6 +1533,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       showCart();
       alert("تم حذف المنتج");
     }
+    async function copyPaymentAccount(event, account) {
+      event.preventDefault();
+      event.stopPropagation();
+      try {
+        await navigator.clipboard.writeText(account);
+        alert("تم نسخ رقم الحساب: " + account);
+      } catch (_) {
+        const field = document.createElement("textarea");
+        field.value = account;
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        alert(copied ? "تم نسخ رقم الحساب: " + account : "انسخي الرقم يدوياً: " + account);
+      }
+    }
+    function getPaymentDetails() {
+      const selected = document.querySelector('input[name="paymentMethod"]:checked')?.value || "cod";
+      const methods = {
+        cod: { label: "الدفع عند الاستلام", account: "" },
+        bankak: { label: "بنكك (Bankak)", account: "5094703", owner: "علاء الدين مالك ميرغني محجوب" },
+        ocash: { label: "أوكاش (OCash)", account: "2180774", owner: "علاء الدين مالك ميرغني محجوب" },
+        mycashi: { label: "ماي كاشي (MyCashi)", account: "300462115", owner: "علاء الدين مالك ميرغني محجوب" }
+      };
+      return methods[selected] || methods.cod;
+    }
     let orderInProgress = false;
     async function order() {
       if (orderInProgress) return;
@@ -1507,10 +1581,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         const total = items.reduce((sum, x) => sum + effectivePrice(products[x.index]) * x.count, 0);
         const lines = items.map(x => products[x.index].name + " × " + x.count + " — " + effectivePrice(products[x.index]) + " جنيه");
         const payload = items.map(x => ({ product_id: products[x.index].id, quantity: x.count }));
+        const payment = getPaymentDetails();
+        const paymentLines = payment.account
+          ? "\\nطريقة الدفع: " + payment.label + "\\nرقم الحساب: " + payment.account +
+            "\\nاسم صاحب الحساب: " + payment.owner +
+            "\\nبعد التحويل سأرسل صورة الإيصال في هذه المحادثة."
+          : "\\nطريقة الدفع: " + payment.label;
         const whatsappUrl = "https://wa.me/249101783693?text=" + encodeURIComponent(
           "طلب عالم المرأة\\nالاسم: " + name + "\\nالهاتف: " + phone +
           "\\nالمدينة: " + city + "\\nالعنوان: " + address + "\\n" +
-          lines.join("\\n") + "\\nالمجموع: " + total + " جنيه\\nالدفع عند الاستلام"
+          lines.join("\\n") + "\\nالمجموع: " + total + " جنيه" + paymentLines
         );
         whatsappWindow = window.open("about:blank", "_blank");
         const { data: orderId, error } = await db.rpc("create_store_order", {
