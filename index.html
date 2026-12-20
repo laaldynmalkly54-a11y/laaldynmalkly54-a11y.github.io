@@ -283,6 +283,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <h2>أناقتك تبدأ من هنا 🌸</h2>
       <p>اكتشفي اختيارات عالم المرأة من الأزياء والجمال والإكسسوارات، وتسوقي براحة من مكانك.</p>
       <button type="button" onclick="document.getElementById('allProductsTitle').scrollIntoView({behavior:'smooth'})">تسوقي الآن</button>
+      <button type="button" onclick="page('queenBoxPage'); buildQueenGiftBox()">👑 اكتشفي صندوق الملكة</button>
       <button type="button" onclick="location.href='./queen-box.html'">صندوق الملكة 👑🎁</button>
     </div>
     <h3 class="shelf-title">وصل حديثاً ✨</h3>
@@ -339,6 +340,49 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <div id="styleResults" aria-live="polite"><p class="style-empty">اختاري المناسبة واضغطي «نسّقي إطلالتي» 🌷</p></div>
     </div>
     <div style="text-align:center;margin:14px"><button type="button" onclick="page('shop')">العودة للمتجر</button></div>
+  </section>
+
+  <section id="queenBoxPage" class="hidden">
+    <div class="queen-box-wrap">
+      <div class="queen-box-hero">
+        <div class="queen-crown">👑</div>
+        <p class="queen-kicker">WORLD WOMAN · ROYAL GIFT EXPERIENCE</p>
+        <h2>صندوق الملكة</h2>
+        <p>هدية على ذوقك… وتفاصيلها تحكي محبتك 💗</p>
+        <span class="queen-seal">صُنِعَ بحب من عالم المرأة</span>
+      </div>
+      <div class="queen-box-panel">
+        <h3>🎀 صمّمي صندوق هديتك</h3>
+        <label for="queenOccasion">المناسبة</label>
+        <select id="queenOccasion">
+          <option value="birthday">عيد ميلاد</option><option value="wedding">زواج أو خطوبة</option>
+          <option value="graduation">تخرج ونجاح</option><option value="newborn">مولود جديد</option>
+          <option value="self">دلع النفس</option><option value="other">مناسبة خاصة</option>
+        </select>
+        <label for="queenBudget">ميزانيتك بالجنيه السوداني</label>
+        <input id="queenBudget" type="number" min="1" inputmode="numeric" placeholder="اكتبي الميزانية المناسبة ليك">
+        <label for="queenPreference">نوع المنتجات المفضلة</label>
+        <select id="queenPreference">
+          <option value="all">تشكيلة متنوعة من المتجر</option><option value="fashion">أزياء وملابس</option>
+          <option value="bags">حقائب وإكسسوارات</option><option value="beauty">جمال وعطور</option>
+          <option value="shoes">أحذية</option>
+        </select>
+        <button type="button" class="queen-build-btn" onclick="buildQueenGiftBox()">✨ جهّزي صندوقي الملكي</button>
+        <p class="queen-note">نختار من المنتجات النشطة والمتوفرة فقط، والأسعار حسب المتجر. اختاري ميزانيتك أولاً.</p>
+        <div id="queenGiftResults" aria-live="polite"><p class="queen-empty">صندوقك الملكي في انتظار لمستك 👑</p></div>
+      </div>
+      <div class="queen-box-panel">
+        <h3>💌 لمسة شخصية</h3>
+        <label for="queenRecipient">اسم الشخص المستلم</label>
+        <input id="queenRecipient" maxlength="60" placeholder="مثلاً: إلى سارة">
+        <label for="queenMessage">رسالة الإهداء</label>
+        <textarea id="queenMessage" maxlength="350" placeholder="اكتبي كلماتك الجميلة هنا…"></textarea>
+        <p class="queen-note">سيتم إرسال تفاصيل الصندوق والرسالة إلى المتجر عبر واتساب لتأكيد التوفر والتجهيز.</p>
+        <button type="button" class="queen-order-btn" onclick="orderQueenGiftBox()">💗 أرسلي صندوق الملكة عبر واتساب</button>
+      </div>
+      <p class="queen-footnote">التغليف والتنسيق النهائي والتكلفة الإضافية — إن وجدت — يتم تأكيدها مع خدمة العملاء قبل اعتماد الطلب.</p>
+      <div style="text-align:center"><button type="button" onclick="page('shop')">العودة للتسوق</button></div>
+    </div>
   </section>
 
   <section id="cartPage" class="hidden">
@@ -633,7 +677,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       localStorage.setItem("wm6_orders", JSON.stringify(orders));
     }
     function page(id) {
-      ["shop", "cartPage", "loyaltyPage", "favoritesPage", "trackPage", "stylePage", "admin"].forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle("hidden",x!==id); });
+      ["shop", "cartPage", "loyaltyPage", "favoritesPage", "trackPage", "stylePage", "queenBoxPage", "admin"].forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle("hidden",x!==id); });
       if (id === "cartPage") showCart();
       if (id === "favoritesPage") renderFavorites();
       if (id === "loyaltyPage") refreshLoyaltyAuthState();
@@ -652,6 +696,83 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         .replace(/ى/g, "ي")
         .trim();
     }
+    let currentQueenGiftIndexes = [];
+    function queenPreferenceCategories(value) {
+      const groups = {
+        fashion:["فساتين","عبايات","دراعات","جلبابات","تونكات","ثياب"],
+        bags:["حقائب","إكسسوارات"], beauty:["مكياج وعطور","بخور","كريمات"],
+        shoes:["أحذية"], all:[]
+      };
+      return groups[value] || [];
+    }
+    function buildQueenGiftBox() {
+      const box = document.getElementById("queenGiftResults");
+      if (!box) return;
+      const budget = Number(document.getElementById("queenBudget").value || 0);
+      const preference = document.getElementById("queenPreference").value;
+      if (!budget || budget <= 0) {
+        box.innerHTML = '<p class="queen-empty">اكتبي ميزانيتك أولاً عشان نجهز ليك صندوق مناسب 💗</p>';
+        document.getElementById("queenBudget").focus();
+        return;
+      }
+      const cats = queenPreferenceCategories(preference);
+      const available = products.map((p,index)=>({p,index,price:effectivePrice(p)}))
+        .filter(x=>x.p.active!==false&&Number(x.p.qty)>0&&x.price<=budget)
+        .map(x=>({...x,score:cats.length?(cats.includes(x.p.cat)?4:0):1}))
+        .filter(x=>x.score>0)
+        .sort((a,b)=>b.score-a.score||a.price-b.price);
+      const chosen=[];let total=0;
+      for(const item of available){
+        if(chosen.length>=5)break;
+        if(total+item.price<=budget){chosen.push(item);total+=item.price;}
+      }
+      currentQueenGiftIndexes=chosen.map(x=>x.index);
+      renderQueenGiftSelection();
+      if(!chosen.length) box.innerHTML='<p class="queen-empty">ما لقينا منتجات متوفرة ضمن الميزانية والاختيار الحالي. زيدي الميزانية أو اختاري تشكيلة متنوعة.</p>';
+    }
+    function renderQueenGiftSelection() {
+      const box=document.getElementById("queenGiftResults");
+      if(!box)return;
+      const selectedItems=currentQueenGiftIndexes.map(i=>({p:products[i],i})).filter(x=>x.p);
+      const total=selectedItems.reduce((sum,x)=>sum+effectivePrice(x.p),0);
+      const budget=Number(document.getElementById("queenBudget").value||0);
+      const available=products.map((p,i)=>({p,i,price:effectivePrice(p)}))
+        .filter(x=>x.p.active!==false&&Number(x.p.qty)>0&&x.price<=budget);
+      box.innerHTML='<div class="queen-selection-head"><b>اختيارات صندوقك الملكي</b><span>'+selectedItems.length+' منتجات</span></div>'+
+        '<div class="queen-product-list">'+available.map(x=>{
+          const checked=currentQueenGiftIndexes.includes(x.i);
+          return '<label class="queen-product-option"><input type="checkbox" '+(checked?'checked':'')+
+            ' onchange="toggleQueenGiftProduct('+x.i+',this.checked)" '+(!checked&&selectedItems.length>=6?'disabled':'')+'>'+
+            '<span>'+escapeHtml(x.p.name)+'<small>'+escapeHtml(x.p.cat)+' · '+x.price.toLocaleString("ar")+' جنيه</small></span></label>';
+        }).join("")+'</div>'+
+        '<div class="queen-total"><span>إجمالي المنتجات</span><strong>'+total.toLocaleString("ar")+' جنيه</strong></div>'+
+        '<p class="queen-note">يمكنك اختيار حتى 6 منتجات. السعر لا يشمل التغليف أو التوصيل، وسيتم تأكيدهما مع المتجر.</p>';
+    }
+    function toggleQueenGiftProduct(index,checked) {
+      if(checked){
+        if(currentQueenGiftIndexes.length>=6){alert("الصندوق يستوعب 6 منتجات كحد أقصى.");renderQueenGiftSelection();return;}
+        if(!currentQueenGiftIndexes.includes(index))currentQueenGiftIndexes.push(index);
+      }else currentQueenGiftIndexes=currentQueenGiftIndexes.filter(i=>i!==index);
+      renderQueenGiftSelection();
+    }
+    function orderQueenGiftBox() {
+      const selected=currentQueenGiftIndexes.map(i=>products[i]).filter(p=>p&&p.active!==false&&Number(p.qty)>0);
+      if(!selected.length)return alert("جهّزي الصندوق واختاري المنتجات أولاً.");
+      const recipient=document.getElementById("queenRecipient").value.trim();
+      const message=document.getElementById("queenMessage").value.trim();
+      if(!recipient)return alert("اكتبي اسم الشخص المستلم أولاً.");
+      const occasions={birthday:"عيد ميلاد",wedding:"زواج أو خطوبة",graduation:"تخرج ونجاح",newborn:"مولود جديد",self:"دلع النفس",other:"مناسبة خاصة"};
+      const total=selected.reduce((sum,p)=>sum+effectivePrice(p),0);
+      const lines=["👑 صندوق الملكة — متجر عالم المرأة","اسم المستلم: "+recipient,
+        "المناسبة: "+(occasions[document.getElementById("queenOccasion").value]||"مناسبة خاصة"),
+        "المنتجات المختارة:",...selected.map((p,i)=>(i+1)+". "+p.name+" — "+effectivePrice(p).toLocaleString("ar")+" جنيه"),
+        "إجمالي المنتجات: "+total.toLocaleString("ar")+" جنيه",
+        "الميزانية: "+Number(document.getElementById("queenBudget").value||0).toLocaleString("ar")+" جنيه",
+        "رسالة الإهداء: "+(message||"يرجى اقتراح رسالة إهداء مناسبة"),
+        "يرجى تأكيد توفر المنتجات وخيارات التغليف والتكلفة النهائية قبل اعتماد الطلب."];
+      window.open("https://wa.me/249101783693?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+    }
+
     function buildStyleLook() {
       const results=document.getElementById("styleResults"); if(!results)return;
       const occasion=document.getElementById("styleOccasion").value;
