@@ -1082,6 +1082,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       const phone = document.getElementById("loyaltyLinkPhone").value.trim();
       const result = document.getElementById("loyaltyLinkResult");
       if (!email || !phone) { result.textContent = "أدخلي البريد ورقم الهاتف."; return; }
+      if (!confirm("تأكدي أنك راجعتِ رسالة واتساب، وطابقتِ رقم الهاتف مع طلب سابق، وأن البريد الإلكتروني موثّق. هل تريدين تفعيل الحساب وربطه الآن؟")) return;
       result.textContent = "جارٍ حفظ الربط...";
       const { data, error } = await db.rpc("admin_link_loyalty_email", {
         p_email: email, p_phone: phone
