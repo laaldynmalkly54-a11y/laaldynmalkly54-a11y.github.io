@@ -22,4 +22,4 @@ jobs:
       - name: Deploy queen-assistant
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: supabase functions deploy queen-assistant --project-ref xzcsbxvozkdzgdugfisj --no-verify-jwt
+        run: supabase functions deploy queen-assistant --project-ref xzcsbxvozkdzgdugfisj --no-verify-jwt --yes
