@@ -328,7 +328,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     </div>
   </section>
 
-  <section id="favoritesPage" class="hidden"><div class="feature-panel"><h2>❤️ منتجاتك المفضلة</h2><p style="text-align:center;color:#806f79">احفظي المنتجات التي أعجبتك وارجعي إليها من نفس الهاتف.</p><div class="products" id="favoritesList"></div><div style="text-align:center"><button onclick="page('shop')">مواصلة التسوق</button></div></div></section>
+  <section id="favoritesPage" class="hidden"><div class="feature-panel"><h2>❤️ منتجاتك المفضلة</h2><p style="text-align:center;color:#806f79">سجّلي الدخول ببريدك الإلكتروني لتحفظي مفضلتك وتفتحيها من أي جهاز.</p><div class="panel" id="favoritesAuthBox"><label for="favoritesEmail">البريد الإلكتروني</label><input id="favoritesEmail" type="email" autocomplete="email" placeholder="أدخلي بريدك الإلكتروني"><button type="button" onclick="sendFavoritesLogin()">إرسال رابط الدخول</button><button type="button" id="favoritesLogoutBtn" class="hidden" onclick="logoutFavorites()">تسجيل الخروج</button><p id="favoritesAuthMsg" role="status" style="color:#806f79"></p></div><div class="products" id="favoritesList"></div><div style="text-align:center"><button onclick="page('shop')">مواصلة التسوق</button></div></div></section>
   <section id="trackPage" class="hidden"><div class="feature-panel" style="max-width:650px"><h2>📦 تتبع طلبك</h2><p style="text-align:center;color:#806f79">أدخلي رقم الطلب الذي ظهر لك بعد التأكيد، ورقم الهاتف المستخدم في الطلب.</p><input id="trackOrderId" placeholder="رقم الطلب" autocomplete="off"><input id="trackPhone" placeholder="رقم الهاتف" inputmode="tel" autocomplete="tel"><div style="text-align:center"><button onclick="trackOrder()">تحقق من حالة الطلب</button></div><div id="trackResult" aria-live="polite"></div></div></section>
   <section id="admin" class="hidden">
     <h2>لوحة المدير</h2>
@@ -721,8 +721,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
                   : '<span class="low-stock-tag">قيد التجهيز</span> ') + `<button onclick='delivered("${o.id}")'>تم التسليم</button>`
         }</p>`).join("") || '<p style="text-align:center;color:#806f79">لا توجد طلبات مطابقة للبحث أو الحالة المختارة.</p>';
     }
-    function toggleFavorite(i){const p=products[i];if(!p)return;const key=favoriteKey(p);favorites=favorites.includes(key)?favorites.filter(x=>x!==key):favorites.concat([key]);localStorage.setItem("wm6_favorites",JSON.stringify(favorites));render();if(!document.getElementById("favoritesPage").classList.contains("hidden"))renderFavorites();}
+    let favoritesUser = null;
+    function favoritesMessage(message){const el=document.getElementById("favoritesAuthMsg");if(el)el.textContent=message||"";}
+    async function sendFavoritesLogin(){
+      const email=(document.getElementById("favoritesEmail").value||"").trim().toLowerCase();
+      if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){favoritesMessage("أدخلي بريداً إلكترونياً صحيحاً.");return;}
+      favoritesMessage("جارٍ إرسال رابط الدخول...");
+      const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+      favoritesMessage(error?"تعذر إرسال الرابط: "+error.message:"أرسلنا رابط دخول إلى بريدك. افتحيه من هذا الجهاز لإكمال الدخول.");
+    }
+    async function loadCloudFavorites(mergeLocal=true){
+      const {data:{user},error:authError}=await db.auth.getUser();
+      if(authError||!user){favoritesUser=null;document.getElementById("favoritesLogoutBtn").classList.add("hidden");return;}
+      favoritesUser=user;document.getElementById("favoritesLogoutBtn").classList.remove("hidden");
+      const {data,error}=await db.from("customer_favorites").select("product_id").eq("user_id",user.id);
+      if(error){favoritesMessage("تعذر تحميل المفضلة السحابية. تأكدي من تشغيل إعداد المفضلة في Supabase: "+error.message);return;}
+      const cloud=(data||[]).map(x=>String(x.product_id));
+      const local=mergeLocal?favorites.filter(x=>products.some(p=>favoriteKey(p)===String(x)&&p.id)): [];
+      const merged=Array.from(new Set(cloud.concat(local)));
+      if(mergeLocal&&local.length){
+        const rows=local.map(id=>({user_id:user.id,product_id:id}));
+        const saved=await db.from("customer_favorites").upsert(rows,{onConflict:"user_id,product_id"});
+        if(saved.error){favoritesMessage("تم تسجيل الدخول لكن تعذر مزامنة المفضلة: "+saved.error.message);return;}
+      }
+      favorites=merged;localStorage.setItem("wm6_favorites",JSON.stringify(favorites));
+      favoritesMessage("مفضلتك محفوظة في حسابك ويمكنك فتحها من أي جهاز.");
+      render();renderFavorites();
+    }
+    async function logoutFavorites(){await db.auth.signOut();favoritesUser=null;favoritesMessage("تم تسجيل الخروج. المفضلة السحابية لن تظهر حتى تسجلي الدخول.");document.getElementById("favoritesLogoutBtn").classList.add("hidden");}
+    async function toggleFavorite(i){
+      const p=products[i];if(!p)return;const key=favoriteKey(p);const removing=favorites.includes(key);
+      favorites=removing?favorites.filter(x=>x!==key):favorites.concat([key]);
+      localStorage.setItem("wm6_favorites",JSON.stringify(favorites));render();if(!document.getElementById("favoritesPage").classList.contains("hidden"))renderFavorites();
+      if(favoritesUser&&p.id){
+        const result=removing?await db.from("customer_favorites").delete().eq("user_id",favoritesUser.id).eq("product_id",p.id):await db.from("customer_favorites").upsert({user_id:favoritesUser.id,product_id:p.id},{onConflict:"user_id,product_id"});
+        if(result.error){favoritesMessage("تعذر حفظ التغيير في الحساب: "+result.error.message);return;}
+        favoritesMessage("تم تحديث مفضلتك وحفظها في حسابك.");
+      }else{favoritesMessage("حُفظت على هذا الهاتف مؤقتاً. سجّلي الدخول أعلاه لمزامنتها بين أجهزتك.");}
+    }
     function renderFavorites(){const box=document.getElementById("favoritesList");if(!box)return;const list=products.filter(p=>favorites.includes(favoriteKey(p))&&p.active!==false);box.innerHTML=list.map(p=>{const i=products.indexOf(p);return '<div class="product"><img src="'+escapeHtml(p.img||placeholder(p.name,p.cat))+'" alt="'+escapeHtml(p.name)+'" onclick="showProductDetails('+i+')"><h3>'+escapeHtml(p.name)+'</h3><p>'+escapeHtml(p.cat)+'</p><p>'+effectivePrice(p).toLocaleString("ar")+' جنيه</p><button onclick="add('+i+')" '+(p.qty<=0?"disabled":"")+ '>أضيفي للسلة</button><button class="favorite-btn" onclick="toggleFavorite('+i+')">إزالة من المفضلة</button></div>';}).join("")||'<p style="grid-column:1/-1;text-align:center">لم تحفظي منتجات بعد. اضغطي ♡ على أي منتج لإضافته هنا.</p>';}
+    db.auth.getSession().then(({data})=>{if(data&&data.session){loadCloudFavorites(true);}});
     function showProductDetails(i){const p=products[i];if(!p)return;const onSale=p.salePrice&&p.salePrice<p.price;const priceHtml=onSale?'<span class="price-sale">'+effectivePrice(p).toLocaleString("ar")+' جنيه</span> <span class="price-old">'+p.price.toLocaleString("ar")+' جنيه</span>':p.price.toLocaleString("ar")+' جنيه';document.getElementById("productModalContent").innerHTML='<img src="'+escapeHtml(p.img||placeholder(p.name,p.cat))+'" alt="'+escapeHtml(p.name)+'"><h2>'+escapeHtml(p.name)+'</h2><p style="text-align:center;color:#806f79">'+escapeHtml(p.cat)+'</p><p style="text-align:center;font-size:20px;font-weight:bold;color:#9d3e6a">'+priceHtml+'</p><p style="text-align:center">'+(p.qty>0?"متوفر حالياً":"نفد المخزون")+'</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button onclick="add('+i+');closeProductDetails()" '+(p.qty<=0?"disabled":"")+ '>أضيفي للسلة</button><button class="favorite-btn" onclick="toggleFavorite('+i+')">❤️ المفضلة</button></div>';document.getElementById("productModal").classList.remove("hidden");}
     function closeProductDetails(){document.getElementById("productModal").classList.add("hidden");}
     async function trackOrder(){
