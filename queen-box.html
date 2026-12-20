@@ -55,7 +55,7 @@ function refresh(){
 function render(){
  const root=document.getElementById("products");
  if(!products.length){root.innerHTML='<div class="empty">ما في منتجات متاحة حالياً. جربي لاحقاً أو تواصلي معنا عبر واتساب.</div>';return}
- root.innerHTML=products.map(p=>'<article class="product"><img loading="lazy" src="'+safe(p.image_url||"")+'" alt="'+safe(p.name)+'" onerror="this.style.display=\\'none\\'"><h3>'+safe(p.name)+'</h3><div class="price">'+money(Number(p.price||0))+'</div><label class="pick"><input type="checkbox" data-id="'+safe(p.id)+'" '+(selected.has(String(p.id))?"checked":"")+'> أضيفيه للصندوق</label></article>').join("");
+ root.innerHTML=products.map(p=>'<article class="product"><img loading="lazy" src="'+safe(p.image_url||"")+'" alt="'+safe(p.name)+'"><h3>'+safe(p.name)+'</h3><div class="price">'+money(Number(p.price||0))+'</div><label class="pick"><input type="checkbox" data-id="'+safe(p.id)+'" '+(selected.has(String(p.id))?"checked":"")+'> أضيفيه للصندوق</label></article>').join("");
  root.querySelectorAll('input[type="checkbox"]').forEach(el=>el.addEventListener("change",()=>{const id=String(el.dataset.id);if(el.checked)selected.add(id);else selected.delete(id);refresh()}));
  refresh();
 }
@@ -72,7 +72,7 @@ document.getElementById("send").addEventListener("click",()=>{
  if(!items.length||(limit&&sum>limit))return;
  const occasion=document.getElementById("occasion").value,recipient=document.getElementById("recipient").value.trim(),note=document.getElementById("note").value.trim();
  const lines=["مرحباً عالم المرأة 🌸","أرغب في طلب صندوق الملكة 👑","المناسبة: "+occasion,recipient?"إلى: "+recipient:"","المنتجات:",...items.map((p,i)=>(i+1)+". "+p.name+" — "+money(Number(p.price||0))),"الإجمالي: "+money(sum),"الميزانية: "+(limit?money(limit):"بدون حد"),note?"الرسالة الخاصة: "+note:"","أرجو تأكيد توفر المنتجات وتكلفة التغليف والتوصيل."].filter(Boolean);
- location.href="https://wa.me/249101783693?text="+encodeURIComponent(lines.join("\\n"));
+ location.href="https://wa.me/249101783693?text="+encodeURIComponent(lines.join("\n"));
 });
 load();
 </script></body></html>
