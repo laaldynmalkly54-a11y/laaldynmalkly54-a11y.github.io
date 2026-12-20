@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#71304f"><title>الملكة الذكية | عالم المرأة</title>
+<style>
+:root{--plum:#71304f;--rose:#b84f7b;--gold:#c49a55;--ink:#342630;--muted:#806f79;--line:#f0e3e9}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff7fb,#fffaf7);font-family:Arial,sans-serif;color:var(--ink);line-height:1.7}
+header{padding:30px 16px;text-align:center;color:white;background:radial-gradient(circle at 15% 15%,#ffffff30,transparent 25%),linear-gradient(125deg,#59263f,#a84470,#c16b91);border-radius:0 0 28px 28px}
+header h1{margin:4px;font-size:30px}header p{margin:4px;color:#ffedf4}
+main{max-width:850px;margin:18px auto;padding:0 12px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 9px 24px #71304f12}
+h2{color:var(--plum);font-size:20px;margin:4px 0 12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #eadce3;border-radius:12px;font:inherit;margin:6px 0;background:#fff}
+button,.linkbtn{display:inline-block;border:0;border-radius:12px;padding:10px 14px;margin:4px;background:linear-gradient(120deg,var(--rose),var(--plum));color:#fff;font-weight:bold;font-size:14px;text-decoration:none;cursor:pointer}
+button.secondary,.linkbtn.secondary{background:#fff;color:var(--plum);border:1px solid #ead5df}
+.quick{display:flex;flex-wrap:wrap;gap:5px}.quick button{background:#fff;color:var(--plum);border:1px solid var(--line);box-shadow:none}
+.chat{display:flex;flex-direction:column;gap:9px}.bubble{max-width:92%;padding:11px 13px;border-radius:15px;background:#fff3f8;border:1px solid #f0dce6}.bubble.user{align-self:flex-start;background:#71304f;color:#fff;border-color:#71304f}.bubble.bot{align-self:flex-end}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.card{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;min-width:0}.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#fff2f7}.card h3{font-size:14px;color:var(--plum);margin:6px 0 2px}.price{font-weight:800;color:#a52e63}.muted,.note{color:var(--muted);font-size:12px}.note{background:#fff8fb;border-radius:12px;padding:10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div style="font-size:40px">👑💬</div><h1>الملكة الذكية</h1><p>مساعدتك الخاصة في التسوق من عالم المرأة</p></header>
+<main>
+<section class="panel"><h2>أهلاً بيكِ يا ملكة ❤️</h2><p>قولي لينا محتاجة شنو، وحنساعدك نلقى منتجات مناسبة من المتجر الحقيقي.</p><div class="quick"><button type="button" onclick="quick('دايرة هدية')">🎁 دايرة هدية</button><button type="button" onclick="quick('دايرة عطر')">🌸 دايرة عطر</button><button type="button" onclick="quick('دايرة فستان')">👗 دايرة فستان</button><button type="button" onclick="quick('وريني العروض')">💝 وريني العروض</button></div>
+<label for="need">شنو بتفتشي عنو؟</label><input id="need" placeholder="مثلاً: عباية أنيقة أو هدية لأختي">
+<label for="budget">ميزانيتك بالجنيه (اختياري)</label><input id="budget" type="number" min="0" placeholder="مثلاً 30000">
+<button type="button" onclick="askQueen()">اسألي الملكة ✨</button>
+<div class="note">المساعدة دي بتعتمد على أسماء وأسعار ومخزون المنتجات المسجلة في المتجر. ما بتخترع منتجات أو أسعار، وما بتؤكد توفر المنتج إلا حسب آخر تحديث وصلها.</div></section>
+<section class="panel"><h2>💬 محادثتك مع الملكة</h2><div id="chat" class="chat"><div class="bubble bot">أنا معاكِ ❤️ قولي لي المناسبة أو المنتج العايزاه وميزانيتك، وأنا أفتش ليك في منتجات عالم المرأة.</div></div><div id="results" class="grid"></div></section>
+<section class="panel"><h2>❓ أسئلة سريعة</h2><div class="quick"><button type="button" onclick="faq('كيف أطلب؟')">كيف أطلب؟</button><button type="button" onclick="faq('طرق الدفع')">طرق الدفع</button><button type="button" onclick="faq('تتبع الطلب')">تتبع الطلب</button><button type="button" onclick="faq('نقاط الولاء')">نقاط الولاء</button></div><div id="faqAnswer" class="note" style="margin-top:10px">اختاري سؤالاً عشان أساعدك.</div></section>
+<p style="text-align:center"><a class="linkbtn secondary" href="./index.html">الرجوع للمتجر</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://xzcsbxvozkdzgdugfisj.supabase.co",SUPABASE_KEY="sb_publishable_fHtPiuZNpu0qfHRikti4Jw_RAsNDLvv";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const money=n=>Number(n||0).toLocaleString("ar")+" جنيه";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").trim();
+let products=[],loaded=false;
+async function loadProducts(){try{const {data,error}=await db.from("products").select("id,name,price,sale_price,quantity,category,image_url,active").eq("active",true).order("created_at",{ascending:false});if(error)throw error;products=data||[];loaded=true}catch(e){console.error(e);say("ما قدرت أتصل بكتالوج المتجر حالياً. اتأكدي من الإنترنت وحاولي تاني.")}}
+function say(text,user=false){const b=document.createElement("div");b.className="bubble "+(user?"user":"bot");b.textContent=text;document.getElementById("chat").appendChild(b)}
+function quick(v){document.getElementById("need").value=v;askQueen()}
+function card(p){const price=p.sale_price??p.price;const msg="السلام عليكم، مهتمة بمنتج "+p.name+" بسعر "+money(price)+". هل متوفر؟";const wa="https://wa.me/249101783693?text="+encodeURIComponent(msg);return '<article class="card"><img loading="lazy" src="'+esc(p.image_url||"https://placehold.co/400x500/fff2f7/71304f?text=World+Woman")+'" alt="'+esc(p.name)+'"><h3>'+esc(p.name)+'</h3><div class="price">'+money(price)+'</div><div class="muted">'+esc(p.category||"")+' · '+(Number(p.quantity)>0?"متوفر حسب آخر تحديث":"غير متوفر حالياً")+'</div><a class="linkbtn" style="display:block;text-align:center" target="_blank" rel="noopener" href="'+wa+'">اسألي عن المنتج عبر واتساب</a></article>'}
+async function askQueen(){const q=document.getElementById("need").value.trim(),budget=Number(document.getElementById("budget").value||0);if(!q)return alert("اكتبي شنو محتاجة عشان أساعدك.");say(q,true);if(!loaded)await loadProducts();if(!loaded)return;const qn=norm(q);const tokens=qn.split(/\s+/).filter(x=>x.length>2);let matches=products.filter(p=>Number(p.quantity)>0);const offer=/عرض|خصم|تخفيض|عروض/.test(qn);if(offer)matches=matches.filter(p=>p.sale_price!=null&&Number(p.sale_price)<Number(p.price));const scored=matches.map(p=>{const hay=norm(p.name+" "+p.category);let score=tokens.reduce((n,t)=>n+(hay.includes(t)?3:0),0);if(/عطر|بخور|مكياج|كريم/.test(qn)&&/عطر|بخور|مكياج|كريم/.test(hay))score+=2;if(/فستان|عبايه|عباية|ملابس/.test(qn)&&/فستان|عبايه|عباية|دراعه|جلباب|تونك/.test(hay))score+=2;if(/شنطه|حقيبه|حقيبة|حقيبه/.test(qn)&&/حقيبه|شنطه|اكسسوار/.test(hay))score+=2;return{p,score,price:Number(p.sale_price??p.price)}}).filter(x=>(!budget||x.price<=budget)).sort((a,b)=>b.score-a.score||a.price-b.price).slice(0,6).map(x=>x.p);const out=document.getElementById("results");if(!scored.length){say(budget?"ما لقيت منتج متوفر ضمن الميزانية دي حالياً. ممكن توسّعي الميزانية أو تجربي وصف تاني.":"ما لقيت تطابق واضح في المنتجات المتاحة حالياً. جرّبي اسم قسم أو منتج تاني.");out.innerHTML="";return}say("لقيت ليك "+scored.length+" اختيارات من منتجات المتجر المتاحة حالياً. شوفيها تحت، ولو عجبك منتج اسألي عنه عبر واتساب.");out.innerHTML=scored.map(card).join("")}
+function faq(type){const answers={"كيف أطلب؟":"اختاري المنتج واضيفيه للسلة، وبعدها أكملي بيانات الطلب واضغطي تأكيد الطلب لفتح واتساب.","طرق الدفع":"المتجر يوفر الدفع عند الاستلام، وبنكك، وأوكاش، وماي كاشي. التحويل الإلكتروني يحتاج إرسال الإيصال ومراجعته يدوياً من المتجر.","تتبع الطلب":"افتحي المتجر واختاري «تتبع طلبي»، ثم أدخلي البيانات المطلوبة لمتابعة حالة الطلب.","نقاط الولاء":"يمكنك تفعيل حساب النقاط من صفحة «نقاطي» بالبريد الإلكتروني ورقم الهاتف، وبعد مطابقة الطلب مع الإدارة."};document.getElementById("faqAnswer").textContent=answers[type]||"اختاري سؤالاً."}
+loadProducts();
+</script></body></html>
