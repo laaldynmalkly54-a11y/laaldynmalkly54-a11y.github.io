@@ -248,3 +248,23 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
     line-height:1!important;
   }
 }
+
+/* Product cards polish — visual only */
+#shop>#products{align-items:stretch}
+#shop .product{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px!important;border:1px solid #f0cbdc!important;border-radius:20px!important;background:linear-gradient(180deg,#fff,#fff8fb)!important;box-shadow:0 6px 18px rgba(159,40,93,.09)!important;overflow:hidden}
+#shop .product img{display:block;width:100%;aspect-ratio:4/5!important;height:auto!important;max-height:230px!important;object-fit:cover!important;border-radius:15px!important;background:#fff0f6}
+#shop .product h3{min-height:2.7em;margin:5px 2px 0!important;color:#742747!important;font-size:14px!important;font-weight:850!important;line-height:1.45!important;text-align:right}
+#shop .product .product-category{align-self:flex-start;margin:0 2px!important;padding:2px 9px;border-radius:20px;background:#fff0f6;color:#9f285d;font-size:11px!important;font-weight:700}
+#shop .product .product-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin:2px 2px!important;color:#9f285d;font-size:15px!important;font-weight:900;line-height:1.5}
+#shop .product .price-sale{color:#b51e61!important;font-size:17px!important;font-weight:900}
+#shop .product .price-old{color:#9a8790!important;font-size:11px!important}
+#shop .product .stock,#shop .product .out{width:max-content;margin:0 2px 3px!important;padding:3px 9px;border-radius:20px;background:#edf8f0;color:#287747;font-size:11px!important;font-weight:800}
+#shop .product .out{background:#fff0f1;color:#b4233c}
+#shop .product .product-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto!important;padding-top:5px}
+#shop .product .product-actions button{min-height:38px!important;margin:0!important;padding:7px 5px!important;border-radius:22px!important;font-size:11px!important;font-weight:800}
+#shop .product .product-actions button:first-child{grid-column:1/-1;background:linear-gradient(100deg,#df3986,#9f285d)!important;color:#fff!important;box-shadow:0 4px 10px rgba(159,40,93,.16)!important}
+#shop .product .product-actions .favorite-btn{display:block!important;background:#fff!important;color:#9f285d!important;border:1px solid #edc8d9!important;box-shadow:none!important}
+#shop .product .product-actions .details-btn{display:block!important;grid-column:1/-1;background:#fff5f9!important;color:#8f315b!important;border:1px solid #f0d7e2!important;box-shadow:none!important}
+#shop .product .offer-tag{z-index:2;top:15px;right:15px;padding:4px 10px;border:1px solid #f6d88e;border-radius:20px;background:linear-gradient(120deg,#c49a55,#a9782c);color:#fff;font-size:11px;font-weight:900}
+@media(max-width:600px){#shop>#products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:9px!important}#shop .product{padding:7px!important;border-radius:17px!important}#shop .product img{max-height:185px!important;border-radius:13px!important}#shop .product h3{font-size:13px!important;min-height:2.8em!important}#shop .product .product-price{font-size:13px!important}#shop .product .price-sale{font-size:15px!important}#shop .product .product-actions button{font-size:10px!important;min-height:36px!important}}
+@media(hover:hover){#shop .product:hover{transform:translateY(-2px);border-color:#dba7bf!important;box-shadow:0 12px 25px rgba(159,40,93,.14)!important}}
