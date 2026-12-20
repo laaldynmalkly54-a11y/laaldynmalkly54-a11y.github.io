@@ -716,9 +716,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         return;
       }
       const cats = queenPreferenceCategories(preference);
+      const occasionHints = {
+        birthday:["فساتين","حقائب","إكسسوارات","مكياج وعطور"],
+        wedding:["فساتين","عبايات","حقائب","أحذية","إكسسوارات"],
+        graduation:["فساتين","عبايات","حقائب","أحذية"],
+        newborn:["أطفالي بنات","أطفالي أولاد","بخور","كريمات"],
+        self:["عبايات","جلبابات","دراعات","مكياج وعطور","بخور"],
+        other:[]
+      };
+      const occasionCats = occasionHints[document.getElementById("queenOccasion").value] || [];
       const available = products.map((p,index)=>({p,index,price:effectivePrice(p)}))
         .filter(x=>x.p.active!==false&&Number(x.p.qty)>0&&x.price<=budget)
-        .map(x=>({...x,score:cats.length?(cats.includes(x.p.cat)?4:0):1}))
+        .map(x=>({...x,score:(occasionCats.length&&occasionCats.includes(x.p.cat)?5:0)+(cats.length?(cats.includes(x.p.cat)?4:0):1)}))
         .filter(x=>x.score>0)
         .sort((a,b)=>b.score-a.score||a.price-b.price);
       const chosen=[];let total=0;
