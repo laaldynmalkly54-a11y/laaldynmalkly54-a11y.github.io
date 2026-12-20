@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9f285d">
+<title>عالمي الخاص – عالم المرأة</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg?v=2">
+<style>
+:root{--plum:#59263f;--rose:#c45b83;--pink:#fff0f6;--gold:#c6a15b;--ink:#30232b;--muted:#786873;--line:#efdee5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff6fa,#fffaf5 55%,#fff);font-family:Arial,sans-serif;color:var(--ink);line-height:1.75}
+header{padding:24px 16px;text-align:center;color:#fff;background:linear-gradient(120deg,#512238,#9f285d,#d16e99);border-bottom:3px solid var(--gold)}
+header h1{margin:0;font-size:27px}header p{margin:4px 0 0;color:#ffeaf2}
+main{width:min(760px,100%);margin:auto;padding:14px}
+.intro,.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px;margin:13px 0;box-shadow:0 8px 22px rgba(89,38,63,.07)}
+.intro{background:linear-gradient(125deg,#fff0f6,#fffaf5);text-align:center}.intro h2{color:var(--plum);margin:0 0 4px}.intro p{margin:0;color:var(--muted)}
+h2.section{font-size:19px;color:var(--plum);margin:0 0 10px}
+label{display:block;color:var(--plum);font-weight:700;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ead9e2;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+button,.link{display:inline-block;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(120deg,var(--rose),var(--plum));color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+button.secondary,.link.secondary{background:#fff4f8;color:var(--plum);border:1px solid #efd5e1}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f2e5eb}.item:last-child{border:0}.item small{display:block;color:var(--muted)}
+.item button{padding:7px 10px;background:#fff0f4;color:#a12c5e;border:1px solid #f0d4df}
+.empty{color:var(--muted);text-align:center;padding:14px}
+.note{font-size:12px;color:var(--muted);margin:8px 2px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}main{padding:10px}.intro,.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1>💗 عالمي الخاص</h1><p>مساحتكِ الشخصية من عالم المرأة 👑</p></header>
+<main>
+<section class="intro"><h2>ذوقك محفوظ… واختياراتك أقرب</h2><p>احفظي تفضيلاتك وقائمة مشترياتك ومناسباتك في مكان واحد على جهازك.</p></section>
+<section class="panel">
+<h2 class="section">🌸 ذوقي وتفضيلاتي</h2>
+<div class="grid">
+<div><label for="favColor">ألواني المفضلة</label><select id="favColor"><option value="">اختاري اللون</option><option>وردي</option><option>بنفسجي</option><option>أسود</option><option>أبيض</option><option>ذهبي</option><option>أزرق</option><option>ألوان هادئة</option></select></div>
+<div><label for="budget">ميزانيتي المعتادة</label><select id="budget"><option value="">اختاري الميزانية</option><option>أقل من 10,000 جنيه</option><option>10,000 – 25,000 جنيه</option><option>25,000 – 50,000 جنيه</option><option>أكثر من 50,000 جنيه</option><option>حسب المنتج</option></select></div>
+</div>
+<label for="interests">الحاجات البحبها</label><input id="interests" placeholder="مثلاً: عطور، عبايات، شنط…">
+<div class="actions"><button id="saveProfile" type="button">احفظي ذوقي</button></div>
+<p class="note" id="profileStatus" aria-live="polite">تفضيلاتك محفوظة على هذا الجهاز فقط، ولا تُرسل للمتجر.</p>
+</section>
+<section class="panel">
+<h2 class="section">🛍️ قائمتي للمشتريات</h2>
+<label for="wishName">شنو الحاجة الدايرة تشتريها؟</label><input id="wishName" maxlength="90" placeholder="اكتبي اسم المنتج أو الحاجة">
+<label for="wishNote">ملاحظة (اختياري)</label><input id="wishNote" maxlength="140" placeholder="اللون أو المقاس أو تفاصيل تهمك">
+<div class="actions"><button id="addWish" type="button">أضيفي للقائمة</button></div>
+<div id="wishList" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2 class="section">🎀 مناسباتي المهمة</h2>
+<label for="occasionName">اسم المناسبة</label><input id="occasionName" maxlength="70" placeholder="مثلاً: عيد ميلاد أمي">
+<label for="occasionDate">تاريخ المناسبة</label><input id="occasionDate" type="date">
+<div class="actions"><button id="addOccasion" type="button">احفظي المناسبة</button></div>
+<div id="occasionList" aria-live="polite"></div>
+<p class="note">المناسبات تذكير محفوظ داخل الصفحة؛ لا نرسل تنبيهات تلقائية حالياً.</p>
+</section>
+<section class="panel">
+<h2 class="section">✨ كمّلي تجربتك</h2>
+<div class="actions">
+<a class="link" href="./index.html">تسوّقي الآن</a>
+<a class="link secondary" href="./index.html#favoritesPage">مفضلتي ❤️</a>
+<a class="link secondary" href="./index.html#stylePage">ستايلك ✨</a>
+<a class="link secondary" href="./queen-box.html">صندوق الملكة 👑</a>
+</div>
+</section>
+</main>
+<footer>خصوصيتك مهمة 💗 البيانات في هذه الصفحة محفوظة محلياً على جهازك.</footer>
+<script>
+const KEY="ww_my_world_v1";
+const $=id=>document.getElementById(id);
+function read(){try{return JSON.parse(localStorage.getItem(KEY))||{profile:{},wishes:[],occasions:[]}}catch(e){return{profile:{},wishes:[],occasions:[]}}}
+function write(data){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){alert("تعذر الحفظ على هذا الجهاز. تحققي من مساحة المتصفح.");return false}}
+let data=read();
+$("favColor").value=data.profile.color||"";
+$("budget").value=data.profile.budget||"";
+$("interests").value=data.profile.interests||"";
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("saveProfile").addEventListener("click",()=>{data.profile={color:$("favColor").value,budget:$("budget").value,interests:$("interests").value.trim()};if(write(data))$("profileStatus").textContent="اتحفظ ذوقك بنجاح على جهازك 💗"});
+function drawWishes(){$("wishList").innerHTML=data.wishes.length?data.wishes.map((x,i)=>'<div class="item"><div><strong>'+safe(x.name)+'</strong><small>'+safe(x.note||"بدون ملاحظات")+'</small></div><button type="button" data-wish="'+i+'">حذف</button></div>').join(""):'<p class="empty">قائمتك لسه فاضية. أضيفي أول حاجة نفسك فيها 💕</p>'}
+$("addWish").addEventListener("click",()=>{const name=$("wishName").value.trim();if(!name){$("wishName").focus();return}data.wishes.push({name,note:$("wishNote").value.trim()});if(write(data)){$("wishName").value="";$("wishNote").value="";drawWishes()}});
+$("wishList").addEventListener("click",e=>{const b=e.target.closest("[data-wish]");if(!b)return;data.wishes.splice(Number(b.dataset.wish),1);write(data);drawWishes()});
+function drawOccasions(){$("occasionList").innerHTML=data.occasions.length?data.occasions.map((x,i)=>'<div class="item"><div><strong>'+safe(x.name)+'</strong><small>'+safe(x.date||"بدون تاريخ")+'</small></div><button type="button" data-occ="'+i+'">حذف</button></div>').join(""):'<p class="empty">ما حفظتي مناسبات لسه 🎀</p>'}
+$("addOccasion").addEventListener("click",()=>{const name=$("occasionName").value.trim();if(!name){$("occasionName").focus();return}data.occasions.push({name,date:$("occasionDate").value});if(write(data)){$("occasionName").value="";$("occasionDate").value="";drawOccasions()}});
+$("occasionList").addEventListener("click",e=>{const b=e.target.closest("[data-occ]");if(!b)return;data.occasions.splice(Number(b.dataset.occ),1);write(data);drawOccasions()});
+drawWishes();drawOccasions();
+</script>
+</body></html>
