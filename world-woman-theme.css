@@ -293,3 +293,6 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
  .product .product-actions button{font-size:10px!important;padding:7px 3px!important}
  .product .product-actions .details-btn{min-height:33px!important}
 }
+
+/* Explicit cart visibility fix for mobile navigation */
+@media(max-width:600px){nav button.cart-nav-button{display:flex!important;flex:1 1 20%!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;color:#fff!important;background:transparent!important;box-shadow:none!important;border:0!important;padding:5px 1px!important;font-size:11px!important;white-space:normal!important}nav button.cart-nav-button:before{content:"🛒";display:block;font-size:23px;line-height:1}}
