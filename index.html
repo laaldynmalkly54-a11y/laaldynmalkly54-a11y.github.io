@@ -632,7 +632,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       localStorage.setItem("wm6_orders", JSON.stringify(orders));
     }
     function page(id) {
-      ["shop", "cartPage", "loyaltyPage", "favoritesPage", "trackPage", "admin"].forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle("hidden",x!==id); });
+      ["shop", "cartPage", "loyaltyPage", "favoritesPage", "trackPage", "stylePage", "admin"].forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle("hidden",x!==id); });
       if (id === "cartPage") showCart();
       if (id === "favoritesPage") renderFavorites();
       if (id === "loyaltyPage") refreshLoyaltyAuthState();
