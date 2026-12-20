@@ -367,3 +367,28 @@ footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background
     touch-action:manipulation;
   }
 }
+
+
+/* Comfortable touch areas for category and style controls on phones */
+@media(max-width:600px){
+  .categories button{
+    min-height:54px!important;
+    padding:10px 7px!important;
+    line-height:1.35!important;
+    touch-action:manipulation;
+  }
+  #shop>#search{
+    min-height:48px!important;
+    padding:11px 14px!important;
+    font-size:16px!important;
+  }
+  #stylePage button,
+  #stylePage select,
+  #stylePage input{
+    min-height:46px!important;
+    touch-action:manipulation;
+  }
+  #stylePage button{
+    padding:10px 14px!important;
+  }
+}
