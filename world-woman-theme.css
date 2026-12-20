@@ -1,21 +1,21 @@
-/* World Woman Store — shared rose, plum & champagne identity */
-:root{--ww-plum:#59263f;--ww-rose:#c45b83;--ww-pink:#f8e5ed;--ww-cream:#fffaf5;--ww-gold:#c6a15b;--ww-ink:#30232b;--ww-muted:#786873;--ww-line:#efdee5}
+/* World Woman Store — classic pink & gold identity */
+:root{--ww-plum:#9f285d;--ww-rose:#d94f91;--ww-pink:#fff0f6;--ww-cream:#fffaf7;--ww-gold:#c49a55;--ww-ink:#342630;--ww-muted:#806f79;--ww-line:#f0dce6}
 html{scroll-behavior:smooth}
 body{color:var(--ww-ink);background:linear-gradient(180deg,#fff7fa 0%,#fffaf5 54%,#fff 100%)}
-header{color:#fff;background:radial-gradient(circle at 12% 18%,rgba(224,194,129,.22),transparent 24%),radial-gradient(circle at 88% 80%,rgba(255,255,255,.13),transparent 25%),linear-gradient(125deg,#512238 0%,#873b5e 55%,#c06b8c 100%);border-bottom:3px solid var(--ww-gold);box-shadow:0 10px 28px rgba(89,38,63,.16)}
+header{color:#fff;background:radial-gradient(circle at 12% 18%,rgba(224,194,129,.22),transparent 24%),radial-gradient(circle at 88% 80%,rgba(255,255,255,.13),transparent 25%),linear-gradient(125deg,#9f285d 0%,#c83f7d 55%,#e58bb0 100%);border-bottom:3px solid var(--ww-gold);box-shadow:0 10px 28px rgba(159,40,93,.16)}
 header h1{font-weight:900;letter-spacing:.2px;text-shadow:0 3px 12px rgba(25,8,17,.18)}
 header p{color:#ffedf3}
-button{background:linear-gradient(130deg,#c16a89 0%,#8d3e61 58%,#59263f 100%);border:1px solid rgba(255,255,255,.12);border-radius:13px;box-shadow:0 5px 13px rgba(89,38,63,.14);font-weight:800;transition:transform .18s,box-shadow .18s,filter .18s}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(198,161,91,.7);outline-offset:2px}
+button{background:linear-gradient(130deg,#e36a9e 0%,#c83f7d 58%,#9f285d 100%);border:1px solid rgba(255,255,255,.12);border-radius:13px;box-shadow:0 5px 13px rgba(159,40,93,.14);font-weight:800;transition:transform .18s,box-shadow .18s,filter .18s}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(196,154,85,.75);outline-offset:2px}
 input,textarea,select{border-color:#ead9df;border-radius:12px;color:var(--ww-ink)}
-input:focus,textarea:focus,select:focus{border-color:var(--ww-rose);box-shadow:0 0 0 3px rgba(196,91,131,.12)}
-.panel,.card,.challenge,article{border-color:#ecdbe2;border-radius:18px;box-shadow:0 9px 24px rgba(89,38,63,.075)}
+input:focus,textarea:focus,select:focus{border-color:var(--ww-rose);box-shadow:0 0 0 3px rgba(217,79,145,.12)}
+.panel,.card,.challenge,article{border-color:#ecdbe2;border-radius:18px;box-shadow:0 9px 24px rgba(159,40,93,.075)}
 h2,h3{color:var(--ww-plum)}
 a{color:#9d4168}
 .status,.reward{background:#fff3f7;border-color:#efd8e2;color:#71334f}
 .back,a.back{color:var(--ww-plum);background:#f8eaf1;border-radius:12px;padding:9px 14px;text-decoration:none}
 table th{color:var(--ww-plum)}
-@media(hover:hover){button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 8px 18px rgba(89,38,63,.17)}}
+@media(hover:hover){button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 8px 18px rgba(159,40,93,.17)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
 
@@ -27,12 +27,12 @@ header nav a,header nav button{color:#fff;text-decoration:none;border:1px solid 
 main{width:min(1180px,100%);margin-inline:auto;padding:18px}
 section{margin-block:18px}
 section>h2,.shelf-title{padding:10px 14px;border-inline-start:4px solid var(--ww-gold);background:linear-gradient(90deg,#f9e8ef,rgba(255,250,245,.35));border-radius:12px}
-.hero-promo,.contact-strip,.feature-panel{border:1px solid var(--ww-line);border-radius:20px;background:linear-gradient(135deg,#fff,#f8e7ee);box-shadow:0 8px 24px rgba(89,38,63,.08);padding:16px}
+.hero-promo,.contact-strip,.feature-panel{border:1px solid var(--ww-line);border-radius:20px;background:linear-gradient(135deg,#fff,#f8e7ee);box-shadow:0 8px 24px rgba(159,40,93,.08);padding:16px}
 .categories{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .categories button,.shelf button,.product-actions button{border-radius:999px}
 .shelf{margin-block:20px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
-.product,.admin-product-row,.receipt,.low-stock-alert{background:#fff;border:1px solid var(--ww-line);border-radius:17px;box-shadow:0 7px 20px rgba(89,38,63,.07);padding:12px;min-width:0}
+.product,.admin-product-row,.receipt,.low-stock-alert{background:#fff;border:1px solid var(--ww-line);border-radius:17px;box-shadow:0 7px 20px rgba(159,40,93,.07);padding:12px;min-width:0}
 .product img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;border-radius:13px;background:#fff7fa}
 .product-category,.offer-tag,.out-stock-tag,.low-stock-tag{display:inline-block;border-radius:999px;padding:3px 10px;background:#f8e7ee;color:var(--ww-plum);font-size:.85em}
 .product-price,.price-sale{color:var(--ww-plum);font-weight:900}
@@ -46,8 +46,8 @@ button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.2)}
 .modal-backdrop{background:rgba(39,18,30,.62);backdrop-filter:blur(4px);padding:14px}
 .product-modal,.modal-backdrop .panel{background:#fffafc;border:1px solid #e9ccd8;border-radius:20px;box-shadow:0 18px 50px rgba(35,12,24,.25)}
 .modal-close{background:#f7e5ed;color:var(--ww-plum);border:0;border-radius:50%;min-width:38px;min-height:38px}
-footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(125deg,#512238,#873b5e);border-top:3px solid var(--ww-gold)}
-.whatsapp-float{border:2px solid #fff;box-shadow:0 7px 20px rgba(89,38,63,.22)}
+footer{margin-top:28px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(125deg,#9f285d,#c83f7d);border-top:3px solid var(--ww-gold)}
+.whatsapp-float{border:2px solid #fff;box-shadow:0 7px 20px rgba(159,40,93,.22)}
 .status,.form-help{border-radius:12px;padding:9px 12px}
 #cartPage,#loyaltyPage,#favoritesPage,#trackPage,#admin{scroll-margin-top:16px}
 #cart,#orders,#favoritesList,#trackResult,#manage{display:grid;gap:10px}
