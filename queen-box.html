@@ -40,12 +40,13 @@ const SUPABASE_URL="https://xzcsbxvozkdzgdugfisj.supabase.co";
 const SUPABASE_KEY="sb_publishable_fHtPiuZNpu0qfHRikti4Jw_RAsNDLvv";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const money=n=>new Intl.NumberFormat("ar").format(n)+" جنيه";
+const priceOf=p=>Number(p.sale_price??p.price??0);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let products=[],selected=new Set();
 const budget=()=>Number(document.getElementById("budget").value)||0;
 const chosen=()=>products.filter(p=>selected.has(String(p.id)));
 function refresh(){
- const items=chosen(),sum=items.reduce((a,p)=>a+Number(p.price||0),0),limit=budget();
+ const items=chosen(),sum=items.reduce((a,p)=>a+priceOf(p),0),limit=budget();
  document.getElementById("total").textContent=money(sum);
  document.getElementById("count").textContent=items.length?items.length+" منتج مختار":"لم تختاري أي منتج بعد.";
  const over=limit>0&&sum>limit;
@@ -55,23 +56,23 @@ function refresh(){
 function render(){
  const root=document.getElementById("products");
  if(!products.length){root.innerHTML='<div class="empty">ما في منتجات متاحة حالياً. جربي لاحقاً أو تواصلي معنا عبر واتساب.</div>';return}
- root.innerHTML=products.map(p=>'<article class="product"><img loading="lazy" src="'+safe(p.image_url||"")+'" alt="'+safe(p.name)+'"><h3>'+safe(p.name)+'</h3><div class="price">'+money(Number(p.price||0))+'</div><label class="pick"><input type="checkbox" data-id="'+safe(p.id)+'" '+(selected.has(String(p.id))?"checked":"")+'> أضيفيه للصندوق</label></article>').join("");
+ root.innerHTML=products.map(p=>'<article class="product"><img loading="lazy" src="'+safe(p.image_url||"")+'" alt="'+safe(p.name)+'"><h3>'+safe(p.name)+'</h3><div class="price">'+money(priceOf(p))+'</div><label class="pick"><input type="checkbox" data-id="'+safe(p.id)+'" '+(selected.has(String(p.id))?"checked":"")+'> أضيفيه للصندوق</label></article>').join("");
  root.querySelectorAll('input[type="checkbox"]').forEach(el=>el.addEventListener("change",()=>{const id=String(el.dataset.id);if(el.checked)selected.add(id);else selected.delete(id);refresh()}));
  refresh();
 }
 async function load(){
  try{
-  const {data,error}=await db.from("products").select("id,name,price,quantity,category,image_url,active,created_at").eq("active",true).gt("quantity",0).order("created_at",{ascending:false});
+  const {data,error}=await db.from("products").select("id,name,price,sale_price,quantity,category,image_url,active,created_at").eq("active",true).gt("quantity",0).order("created_at",{ascending:false});
   if(error)throw error;
-  products=(data||[]).filter(p=>Number(p.price)>=0);render();
+  products=(data||[]).filter(p=>priceOf(p)>=0);render();
  }catch(e){document.getElementById("products").innerHTML='<div class="empty">تعذر تحميل المنتجات الآن. تأكدي من اتصال الإنترنت ثم أعيدي فتح الصفحة.</div>';}
 }
 document.getElementById("budget").addEventListener("change",refresh);
 document.getElementById("send").addEventListener("click",()=>{
- const items=chosen(),sum=items.reduce((a,p)=>a+Number(p.price||0),0),limit=budget();
+ const items=chosen(),sum=items.reduce((a,p)=>a+priceOf(p),0),limit=budget();
  if(!items.length||(limit&&sum>limit))return;
  const occasion=document.getElementById("occasion").value,recipient=document.getElementById("recipient").value.trim(),note=document.getElementById("note").value.trim();
- const lines=["مرحباً عالم المرأة 🌸","أرغب في طلب صندوق الملكة 👑","المناسبة: "+occasion,recipient?"إلى: "+recipient:"","المنتجات:",...items.map((p,i)=>(i+1)+". "+p.name+" — "+money(Number(p.price||0))),"الإجمالي: "+money(sum),"الميزانية: "+(limit?money(limit):"بدون حد"),note?"الرسالة الخاصة: "+note:"","أرجو تأكيد توفر المنتجات وتكلفة التغليف والتوصيل."].filter(Boolean);
+ const lines=["مرحباً عالم المرأة 🌸","أرغب في طلب صندوق الملكة 👑","المناسبة: "+occasion,recipient?"إلى: "+recipient:"","المنتجات:",...items.map((p,i)=>(i+1)+". "+p.name+" — "+money(priceOf(p))),"الإجمالي: "+money(sum),"الميزانية: "+(limit?money(limit):"بدون حد"),note?"الرسالة الخاصة: "+note:"","أرجو تأكيد توفر المنتجات وتكلفة التغليف والتوصيل."].filter(Boolean);
  location.href="https://wa.me/249101783693?text="+encodeURIComponent(lines.join("\n"));
 });
 load();
