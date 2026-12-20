@@ -417,10 +417,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
           <input id="loyaltyOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="أدخلي الرمز المكوّن من 6 أرقام">
           <button type="button" onclick="verifyLoyaltyOtp()">تأكيد الرمز والدخول</button>
         </div>
-        <hr style="border:0;border-top:1px solid #f0e3e9;margin:16px 0">
+      </div>
+      <div class="panel" style="margin:14px 0;background:#fffafd">
+        <h3 style="margin-top:0">تأكيد رقم الهاتف وتفعيل الحساب</h3>
         <label for="loyaltyRequestPhone">رقم الهاتف المسجل في طلب سابق</label>
         <input id="loyaltyRequestPhone" inputmode="tel" autocomplete="tel" placeholder="مثال: 09xxxxxxxx">
-        <button type="button" onclick="requestLoyaltyActivation()" style="background:#25a45a">💬 إرسال طلب تفعيل الحساب عبر واتساب</button>
+        <button type="button" onclick="requestLoyaltyActivation()" style="background:#25a45a">💬 إرسال طلب التفعيل عبر واتساب</button>
       </div>
       <div id="loyaltyAccountBox" class="hidden"></div>
       <p id="loyaltyMessage" role="status" aria-live="polite" style="color:#806f79"></p>
