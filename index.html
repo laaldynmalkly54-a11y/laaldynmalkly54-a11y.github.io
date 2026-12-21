@@ -294,6 +294,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     #styleQuizPage label{display:block;margin:12px 2px 5px;color:#59263f;font-weight:700}
     #styleQuizPage select{width:100%;margin:5px 0 10px}
     #queenClubPage .panel{background:#fffafd;border-color:#ecdbe2}
+
+    .special-features{max-width:1000px;margin:18px auto 24px;padding:16px 12px;background:linear-gradient(135deg,#fff4f8,#f7f0ff);border:1px solid #f0dce8;border-radius:20px}
+    .special-features h2{text-align:center;color:#87345f;font-size:18px;margin:2px 0 14px}
+    .special-features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .special-feature-card{min-width:0;min-height:112px;padding:12px 7px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff!important;color:#71304f!important;border:1px solid #ead2df!important;border-radius:15px!important;box-shadow:0 3px 12px rgba(100,40,75,.07)!important;white-space:normal!important;text-align:center}
+    .special-feature-card span{font-size:25px;line-height:1.2}
+    .special-feature-card b{font-size:13px}
+    .special-feature-card small{font-size:11px;color:#806f79;font-weight:400;line-height:1.4}
+    @media(max-width:520px){.special-features{margin:13px 9px 20px;padding:13px 8px}.special-features-grid{gap:7px}.special-feature-card{min-height:105px;padding:9px 4px!important}.special-feature-card b{font-size:12px}.special-feature-card small{font-size:10px}}
 </style>
   <link rel="stylesheet" href="./world-woman-theme.css?v=12">
 </head>
@@ -318,9 +327,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <button class="cart-nav-button" onclick="page('cartPage')">السلة 🛒</button>
     <button onclick="page('loyaltyPage')">نقاطي ⭐</button>
     <button class="favorites-nav-button" onclick="page('favoritesPage')">مفضلتي ❤️</button>
-    <button type="button" onclick="page('wardrobePage');renderWardrobe()">👗 دولاب ملابسي</button>
-    <button type="button" onclick="page('styleQuizPage')">💫 اكتشفي ستايلك</button>
-    <button type="button" onclick="page('queenClubPage');renderQueenClub()">👑 نادي الملكات</button>
     <button type="button" onclick="page('stylePage'); buildStyleLook()">ستايلك ✨</button>
     <button onclick="page('trackPage')">تتبع طلبي 📦</button>
     <button type="button" onclick="location.href='./weekly-challenges.html'">مسابقات وجوائز 🏆</button><button type="button" onclick="location.href='./rewards.html'">المكافآت 🎁</button>
@@ -339,6 +345,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <button type="button" onclick="location.href='./queen-radar.html'">👑 رادار الملكة</button>
       <button type="button" onclick="location.href='./queen-assistant.html'">💎 الملكة الذكية</button>
     </div>
+    <section class="special-features" aria-label="تجارب عالم المرأة">
+      <h2>تجاربك المميزة في عالم المرأة 💗</h2>
+      <div class="special-features-grid">
+        <button type="button" class="special-feature-card" onclick="page('wardrobePage');renderWardrobe()"><span>👗</span><b>دولاب ملابسي</b><small>احفظي القطع البتعجبك</small></button>
+        <button type="button" class="special-feature-card" onclick="page('styleQuizPage')"><span>💫</span><b>اكتشفي ستايلك</b><small>اعرفي شخصيتك في الموضة</small></button>
+        <button type="button" class="special-feature-card" onclick="page('queenClubPage');renderQueenClub()"><span>👑</span><b>نادي الملكات</b><small>تابعي مستوى عضويتك</small></button>
+      </div>
+    </section>
     <h3 class="shelf-title">وصل حديثاً ✨</h3>
     <div class="shelf" id="newArrivals"></div>
     <h3 class="shelf-title">عروض وخصومات 💝</h3>
