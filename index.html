@@ -553,7 +553,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
 }
 
 </style>
-  <link rel="stylesheet" href="./world-woman-theme.css?v=17">
+  <link rel="stylesheet" href="./world-woman-theme.css?v=18">
 </head>
 <body>
   <script>
@@ -1163,6 +1163,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
     }
     function page(id) {
       ["shop", "cartPage", "loyaltyPage", "customerAccountPage", "favoritesPage", "wardrobePage", "styleQuizPage", "queenClubPage", "trackPage", "stylePage", "queenBoxPage", "admin"].forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle("hidden",x!==id); });
+      window.scrollTo(0, 0);
       if (id === "cartPage") showCart();
       if (id === "favoritesPage") renderFavorites();
       if (id === "wardrobePage") renderWardrobe();
