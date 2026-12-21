@@ -731,9 +731,37 @@ footer{color:#827487!important;border-color:#eddfef!important}
     <input id="phone" placeholder="رقم الهاتف" inputmode="tel">
     <input id="city" placeholder="الولاية والمدينة">
     <textarea id="address" placeholder="العنوان بالتفصيل"></textarea>
-    <section class="payment-panel" aria-label="طريقة الدفع">
-      <h3>🚚 الدفع عند الاستلام</h3>
-      <p class="payment-intro">تدفعين عند وصول الطلب. التوصيل داخل السودان.</p>
+    <section class="payment-panel" aria-label="اختاري طريقة الدفع">
+      <h3>💳 اختاري طريقة الدفع</h3>
+      <p class="payment-intro">اختاري الوسيلة المناسبة ليك. في التحويل، أرسلي صورة الإيصال عبر واتساب بعد تأكيد الطلب.</p>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="cod" checked>
+        <span class="payment-icon cod-icon">🚚</span>
+        <span class="payment-copy"><strong>الدفع عند الاستلام</strong><small>ادفعي عند وصول الطلب</small></span>
+        <span class="payment-check">✓</span>
+      </label>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="bankak">
+        <span class="payment-icon cod-icon" style="background:linear-gradient(145deg,#16834a,#075b35)">ب</span>
+        <span class="payment-copy"><strong>بنكك – Bankak</strong><small>علاء الدين مالك ميرغني محجوب</small><span class="payment-number">5094703</span></span>
+        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'5094703')">نسخ الرقم</button>
+        <span class="payment-check">✓</span>
+      </label>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="ocash">
+        <span class="payment-icon cod-icon" style="background:linear-gradient(145deg,#2671c9,#164783)">O</span>
+        <span class="payment-copy"><strong>أوكاش – O-Cash</strong><small>علاء الدين مالك ميرغني محجوب</small><span class="payment-number">2180774</span></span>
+        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'2180774')">نسخ الرقم</button>
+        <span class="payment-check">✓</span>
+      </label>
+      <label class="payment-card">
+        <input type="radio" name="paymentMethod" value="mycashi">
+        <span class="payment-icon cod-icon" style="background:linear-gradient(145deg,#c13b79,#7b214e)">M</span>
+        <span class="payment-copy"><strong>ماي كاشي – MyCashi</strong><small>علاء الدين مالك ميرغني محجوب</small><span class="payment-number">300462115</span></span>
+        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'300462115')">نسخ الرقم</button>
+        <span class="payment-check">✓</span>
+      </label>
+      <p class="payment-note">بعد التحويل، أرسلي صورة الإيصال في محادثة واتساب. يتم تأكيد الدفع بعد مراجعة الإيصال ووصول المبلغ.</p>
     </section>
     <div style="text-align:center"><button id="submitOrderButton" onclick="order()">تأكيد الطلب</button></div>
   </section>
@@ -2208,11 +2236,18 @@ footer{color:#827487!important;border-color:#eddfef!important}
         const total = items.reduce((sum, x) => sum + effectivePrice(products[x.index]) * x.count, 0);
         const lines = items.map(x => products[x.index].name + " × " + x.count + " — " + effectivePrice(products[x.index]) + " جنيه");
         const payload = items.map(x => ({ product_id: products[x.index].id, quantity: x.count }));
-        const paymentLines = "\nطريقة الدفع: الدفع عند الاستلام";
+        const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked')?.value || "cod";
+        const paymentDetails = {
+          cod: "طريقة الدفع: الدفع عند الاستلام",
+          bankak: "طريقة الدفع: بنكك (Bankak)\nرقم الحساب: 5094703\nاسم صاحب الحساب: علاء الدين مالك ميرغني محجوب\nيرجى إرسال صورة إيصال التحويل في واتساب.",
+          ocash: "طريقة الدفع: أوكاش (O-Cash)\nرقم الحساب: 2180774\nاسم صاحب الحساب: علاء الدين مالك ميرغني محجوب\nيرجى إرسال صورة إيصال التحويل في واتساب.",
+          mycashi: "طريقة الدفع: ماي كاشي (MyCashi)\nرقم الحساب: 300462115\nاسم صاحب الحساب: علاء الدين مالك ميرغني محجوب\nيرجى إرسال صورة إيصال التحويل في واتساب."
+        };
+        const paymentLines = "\\n" + (paymentDetails[selectedPayment] || paymentDetails.cod);
         const whatsappUrl = "https://wa.me/249101783693?text=" + encodeURIComponent(
-          "طلب عالم المرأة\nالاسم: " + name + "\nالهاتف: " + phone +
-          "\nالمدينة: " + city + "\nالعنوان: " + address + "\n" +
-          lines.join("\n") + "\nالمجموع: " + total + " جنيه" + paymentLines
+          "طلب عالم المرأة\\nالاسم: " + name + "\\nالهاتف: " + phone +
+          "\\nالمدينة: " + city + "\\nالعنوان: " + address + "\\n" +
+          lines.join("\\n") + "\\nالمجموع: " + total + " جنيه" + paymentLines
         );
         whatsappWindow = window.open("about:blank", "_blank");
         const { data: orderId, error } = await db.rpc("create_store_order", {
