@@ -57,9 +57,15 @@ async function getPushServer() {
   return await serverPromise;
 }
 
+const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+const queenPushSecret = secretKeys["queen_push"];
+if (!queenPushSecret) {
+  throw new Error("Missing queen_push secret API key in Supabase Edge Function environment.");
+}
+
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  queenPushSecret,
   { auth: { persistSession: false, autoRefreshToken: false } },
 );
 
@@ -191,7 +197,7 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "scan") {
-      const expected = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      const expected = queenPushSecret;
       const supplied = req.headers.get("apikey");
       if (!expected || !supplied || supplied !== expected) {
         return Response.json({ error: "Unauthorized" }, { status: 401, headers: corsHeaders });
