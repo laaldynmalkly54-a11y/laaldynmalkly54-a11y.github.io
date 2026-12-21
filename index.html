@@ -303,7 +303,129 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     .special-feature-card b{font-size:13px}
     .special-feature-card small{font-size:11px;color:#806f79;font-weight:400;line-height:1.4}
     @media(max-width:520px){.special-features{margin:13px 9px 20px;padding:13px 8px}.special-features-grid{gap:7px}.special-feature-card{min-height:105px;padding:9px 4px!important}.special-feature-card b{font-size:12px}.special-feature-card small{font-size:10px}}
-</style>
+
+/* ===== World Woman: modern interior UI refresh (visual only) ===== */
+:root{
+  --plum:#713b79;--rose:#d65b9a;--pink:#f8e8f2;--cream:#fffafd;
+  --gold:#c9a6d8;--ink:#34283a;--muted:#827487;--line:#f0e3ef;
+  --shadow:0 12px 30px rgba(113,59,121,.09);
+}
+html{scroll-padding-top:78px}
+body{background:linear-gradient(180deg,#fff8fc 0%,#fffafd 48%,#fff 100%);color:var(--ink);font-family:Arial,sans-serif}
+header{
+  padding:34px 18px 38px;border-radius:0 0 30px 30px;
+  background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.24),transparent 25%),
+  radial-gradient(circle at 90% 80%,rgba(233,191,235,.22),transparent 28%),
+  linear-gradient(125deg,#583365 0%,#8c4b91 52%,#d36a9f 100%);
+  border-bottom:3px solid #d9b8e1;box-shadow:0 12px 30px rgba(91,49,104,.16)
+}
+header h1{font-weight:900;letter-spacing:.2px}
+header p{color:#fff0f8}
+nav{
+  gap:8px;padding:11px 10px;background:rgba(255,250,253,.94);
+  border-bottom:1px solid #efdfed;box-shadow:0 7px 22px rgba(79,48,86,.07);
+  backdrop-filter:blur(16px)
+}
+nav button{
+  min-height:42px;padding:9px 16px;border-radius:14px;
+  color:#75447c;background:#fff;border:1px solid #ecd9ed;
+  box-shadow:0 3px 10px rgba(113,59,121,.06);font-size:13px
+}
+nav button:hover{background:#fbf0fa;color:#62336d;transform:translateY(-2px)}
+button{
+  border:1px solid transparent;border-radius:14px;padding:11px 17px;
+  background:linear-gradient(135deg,#d65b9a,#87509a);color:#fff;
+  box-shadow:0 6px 15px rgba(157,76,145,.17);
+  font-weight:800;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
+}
+button:hover{filter:brightness(1.04);transform:translateY(-2px);box-shadow:0 9px 20px rgba(157,76,145,.2)}
+button:active{transform:scale(.98)}
+button:disabled{transform:none}
+h2{color:#75447c;font-weight:900;letter-spacing:.1px}
+#shop>h2:after,.shelf-title:after{background:linear-gradient(90deg,#d8b7e4,#d65b9a);height:4px;border-radius:10px}
+input,textarea,select{
+  border:1px solid #eadceb;border-radius:14px;background:#fff;
+  color:var(--ink);padding:13px 15px;box-shadow:0 2px 8px rgba(113,59,121,.025)
+}
+input:focus,textarea:focus,select:focus{border-color:#bd79bd;box-shadow:0 0 0 4px rgba(190,121,189,.12)}
+#search{border-radius:999px;min-height:48px;background-color:#fff}
+.categories{gap:9px;padding:12px 12px 16px}
+.categories button{
+  border:1px solid #ead8eb;background:#fff;color:#75447c;
+  border-radius:999px;padding:10px 16px;box-shadow:0 3px 9px rgba(113,59,121,.045);
+  font-weight:700
+}
+.categories button.active{background:linear-gradient(135deg,#87509a,#d65b9a);border-color:transparent;color:#fff;box-shadow:0 7px 16px rgba(157,76,145,.2)}
+.products{gap:14px;padding:12px}
+.product{
+  border:1px solid #f0e2ef;border-radius:21px;padding:10px;
+  background:linear-gradient(180deg,#fff 0%,#fffaff 100%);
+  box-shadow:0 7px 22px rgba(93,54,102,.075)
+}
+.product:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(93,54,102,.13)}
+.product img{border-radius:16px;background:#fbf0fa}
+.product h3{color:#674071;font-weight:900}
+.product p:nth-of-type(2),.product .price-sale{color:#bd4385}
+.product .stock{background:#eaf7ef;color:#28794a;border-radius:999px;padding:4px 9px}
+.product .out{background:#fff0f3;color:#b33b59;border-radius:999px;padding:4px 9px}
+.product .product-actions{gap:7px}
+.product .product-actions button{border-radius:12px;min-height:40px}
+.product .product-actions button:first-child{background:linear-gradient(135deg,#d65b9a,#87509a)}
+.product .product-actions .favorite-btn,.product .product-actions .details-btn{
+  background:#fff7fc;color:#79457f;border:1px solid #ead8eb;box-shadow:none
+}
+.panel,.feature-panel,.contact-strip,.track-card,.product-modal{
+  border:1px solid #efdfef;border-radius:21px;background:#fff;
+  box-shadow:var(--shadow)
+}
+.panel{padding:18px}
+#admin,#cartPage,#loyaltyPage{padding:12px}
+#manage p,#orders p{border:1px solid #efe3ef;border-radius:14px;background:#fff}
+.product-form>label{color:#75447c}
+.product-form input,.product-form select{border-radius:13px}
+.product-form button{min-height:48px}
+.hero-promo{
+  border:1px solid rgba(220,184,228,.55);border-radius:24px;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.2),transparent 26%),
+  linear-gradient(120deg,#583365,#94519a 58%,#d65b9a);
+  box-shadow:0 14px 30px rgba(91,49,104,.16)
+}
+.hero-promo button{border-radius:13px;background:#fff;color:#75447c}
+.special-feature-card{
+  border:1px solid #efdeef!important;border-radius:20px!important;
+  box-shadow:0 8px 22px rgba(113,59,121,.08)!important;background:#fff!important
+}
+.shelf-title{color:#75447c;font-weight:900}
+.shelf .product{box-shadow:0 7px 18px rgba(93,54,102,.07)}
+.modal-backdrop{backdrop-filter:blur(5px)}
+.product-modal{border-radius:24px}
+.modal-close{background:#f8edf7;color:#75447c;border:1px solid #ead8eb}
+.style-studio-head,.queen-box-hero{
+  background:linear-gradient(135deg,#583365,#92519b 58%,#d65b9a);
+  border:1px solid #d8b5df;border-radius:22px
+}
+.style-item,.queen-product-option{
+  border:1px solid #efdfef;border-radius:17px;box-shadow:0 5px 15px rgba(113,59,121,.06)
+}
+.style-build-btn,.queen-build-btn{background:linear-gradient(135deg,#d65b9a,#87509a);border-radius:15px}
+.payment-card{border-radius:17px;border:1px solid #efdfef;box-shadow:0 5px 16px rgba(113,59,121,.06)}
+.track-result{background:#fff7fc;border-color:#efdfef;border-radius:16px}
+.track-note{background:#faf3fa;border-radius:14px}
+footer{border-top:1px solid #f0e3ef}
+@media(max-width:520px){
+  header{padding:27px 14px 31px;border-radius:0 0 24px 24px}
+  nav{gap:6px;padding:8px 7px}
+  nav button{min-height:40px;padding:9px 13px;border-radius:12px;font-size:12px}
+  .products{gap:9px;padding:9px}
+  .product{border-radius:17px;padding:8px}
+  .product img{border-radius:13px}
+  .product .product-actions button{min-height:38px;border-radius:11px}
+  .panel,.feature-panel,.contact-strip{border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){button,.product{transition:none}}
+/* ===== end visual-only refresh ===== */
+
+  </style>
   <link rel="stylesheet" href="./world-woman-theme.css?v=12">
 </head>
 <body>
