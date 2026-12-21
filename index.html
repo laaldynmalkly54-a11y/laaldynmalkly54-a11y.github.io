@@ -1582,14 +1582,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         const payload = items.map(x => ({ product_id: products[x.index].id, quantity: x.count }));
         const payment = getPaymentDetails();
         const paymentLines = payment.account
-          ? "\\nطريقة الدفع: " + payment.label + "\\nرقم الحساب: " + payment.account +
-            "\\nاسم صاحب الحساب: " + payment.owner +
-            "\\nبعد التحويل سأرسل صورة الإيصال في هذه المحادثة."
-          : "\\nطريقة الدفع: " + payment.label;
+          ? "\nطريقة الدفع: " + payment.label + "\nرقم الحساب: " + payment.account +
+            "\nاسم صاحب الحساب: " + payment.owner +
+            "\nبعد التحويل سأرسل صورة الإيصال في هذه المحادثة."
+          : "\nطريقة الدفع: " + payment.label;
         const whatsappUrl = "https://wa.me/249101783693?text=" + encodeURIComponent(
-          "طلب عالم المرأة\\nالاسم: " + name + "\\nالهاتف: " + phone +
-          "\\nالمدينة: " + city + "\\nالعنوان: " + address + "\\n" +
-          lines.join("\\n") + "\\nالمجموع: " + total + " جنيه" + paymentLines
+          "طلب عالم المرأة\nالاسم: " + name + "\nالهاتف: " + phone +
+          "\nالمدينة: " + city + "\nالعنوان: " + address + "\n" +
+          lines.join("\n") + "\nالمجموع: " + total + " جنيه" + paymentLines
         );
         whatsappWindow = window.open("about:blank", "_blank");
         const { data: orderId, error } = await db.rpc("create_store_order", {
@@ -1613,7 +1613,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         document.getElementById("trackOrderId").value = orderId;
         document.getElementById("trackPhone").value = phone;
         page("trackPage");
-        alert("تم تسجيل طلبك بنجاح. رقم الطلب: " + orderId + "\\nاحتفظي بالرقم لتتبع طلبك." + (whatsappWindow ? "" : "\\nيمكنك التواصل معنا عبر زر واتساب إذا لم تفتح نافذة الرسالة."));
+        alert("تم تسجيل طلبك بنجاح. رقم الطلب: " + orderId + "\nاحتفظي بالرقم لتتبع طلبك." + (whatsappWindow ? "" : "\nيمكنك التواصل معنا عبر زر واتساب إذا لم تفتح نافذة الرسالة."));
       } catch (error) {
         if (whatsappWindow) whatsappWindow.close();
         alert("حدث خطأ أثناء تسجيل الطلب. تحققي من اتصال الإنترنت ثم راجعي حالة الطلب قبل إعادة المحاولة حتى لا يتكرر.");
