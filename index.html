@@ -586,6 +586,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
 
   <section id="shop">
     <div class="hero-promo">
+      <div class="hero-art" aria-hidden="true"></div>
       <h2>أناقتك تبدأ من هنا 🌸</h2>
       <p>اكتشفي اختيارات عالم المرأة من الأزياء والجمال والإكسسوارات، وتسوقي براحة من مكانك.</p>
       <button type="button" onclick="document.getElementById('allProductsTitle').scrollIntoView({behavior:'smooth'})">تسوقي الآن</button>
@@ -1305,9 +1306,17 @@ footer{color:#827487!important;border-color:#eddfef!important}
       const productCount = document.getElementById("productCount");
       if (productCount) productCount.textContent = "عرض " + list.length.toLocaleString("ar") + " من المنتجات";
       document.querySelectorAll(".categories button").forEach(btn => {
-        const active = btn.textContent.trim() === selected;
+        const categoryName = btn.dataset.categoryName || btn.textContent.trim();
+        btn.dataset.categoryName = categoryName;
+        const active = categoryName === selected;
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-pressed", active ? "true" : "false");
+        const sample = products.find(p => p.active !== false && p.cat === categoryName && p.img) ||
+          products.find(p => p.active !== false && p.img);
+        const imageSrc = sample ? sample.img : placeholder(categoryName, categoryName);
+        btn.innerHTML = '<img loading="lazy" decoding="async" src="' + escapeHtml(imageSrc) +
+          '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'"><span>' +
+          escapeHtml(categoryName) + '</span>';
       });
       document.getElementById("products").innerHTML = list.map(productCard).join("") || "لا توجد منتجات مطابقة للبحث أو القسم المختار";
       const newest = products.filter(p => p.active !== false).slice(0,4);
