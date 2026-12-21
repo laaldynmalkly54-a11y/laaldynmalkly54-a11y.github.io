@@ -2197,16 +2197,6 @@ footer{color:#827487!important;border-color:#eddfef!important}
         alert(copied ? "تم نسخ رقم الحساب: " + account : "انسخي الرقم يدوياً: " + account);
       }
     }
-    function getPaymentDetails() {
-      const selected = document.querySelector('input[name="paymentMethod"]:checked')?.value || "cod";
-      const methods = {
-        cod: { label: "الدفع عند الاستلام", account: "" },
-        bankak: { label: "بنكك (Bankak)", account: "5094703", owner: "علاء الدين مالك ميرغني محجوب" },
-        ocash: { label: "أوكاش (OCash)", account: "2180774", owner: "علاء الدين مالك ميرغني محجوب" },
-        mycashi: { label: "ماي كاشي (MyCashi)", account: "300462115", owner: "علاء الدين مالك ميرغني محجوب" }
-      };
-      return methods[selected] || methods.cod;
-    }
     let orderInProgress = false;
     async function order() {
       if (orderInProgress) return;
