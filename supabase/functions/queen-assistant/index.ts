@@ -69,7 +69,7 @@ Deno.serve(async (req: Request) => {
     // continuously spend the store's Groq allowance.
     const clientIp =
       req.headers.get("cf-connecting-ip") ??
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ??
       "unknown";
     const digest = await crypto.subtle.digest(
       "SHA-256",
