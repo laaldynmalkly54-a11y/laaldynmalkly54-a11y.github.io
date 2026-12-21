@@ -644,17 +644,6 @@ footer{color:#827487!important;border-color:#eddfef!important}
       <button onclick="category('ثياب')">ثياب</button>
       <button onclick="category('طرح')">طرح</button>
       <button onclick="category('ملابس منزلية وبيجامات')">ملابس منزلية وبيجامات</button>
-      <button onclick="category('ملابس رياضية')">ملابس رياضية</button>
-      <button onclick="category('نظارات وساعات')">نظارات وساعات</button>
-      <button onclick="category('العناية بالشعر')">العناية بالشعر</button>
-      <button onclick="category('محافظ ومحافظ نقود')">محافظ ومحافظ نقود</button>
-      <button onclick="category('مجوهرات وحُلي')">مجوهرات وحُلي</button>
-      <button onclick="category('العناية بالبشرة')">العناية بالبشرة</button>
-      <button onclick="category('شباشب ونعالات')">شباشب ونعالات</button>
-      <button onclick="category('إكسسوارات الشعر')">إكسسوارات الشعر</button>
-      <button onclick="category('هدايا وتوزيعات')">هدايا وتوزيعات</button>
-      <button onclick="category('غيّري إطلالتك')">غيّري إطلالتك</button>
-      <button onclick="category('بصمتك الخاصة')">بصمتك الخاصة</button>
       <button onclick="category('موسمك الجديد')">موسمك الجديد</button>
       <button onclick="category('عروض وخصومات')">عروض وخصومات</button>
     </div>
@@ -1160,7 +1149,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
       const profiles={
         elegant:{name:"الملكة الأنيقة",desc:"ذوقك يميل للفخامة والتفاصيل المرتبة. اختاري قطعاً بقصّات واضحة ولمسات مميزة.",cats:["عبايات","فساتين","حقائب"]},
         classic:{name:"الكلاسيكية الراقية",desc:"تحبي القطع العملية التي تظل جميلة مع الزمن. اختاري ألواناً متناسقة وتنسيقات بسيطة.",cats:["دراعات","جلبابات","أحذية"]},
-        casual:{name:"العملية العصرية",desc:"راحتك أولاً مع لمسة أناقة. القطع اليومية والعملية حتكون قريبة من ذوقك.",cats:["ملابس منزلية وبيجامات","ملابس رياضية","حقائب"]},
+        casual:{name:"العملية العصرية",desc:"راحتك أولاً مع لمسة أناقة. القطع اليومية والعملية حتكون قريبة من ذوقك.",cats:["ملابس منزلية وبيجامات","حقائب"]},
         soft:{name:"الناعمة الحالمة",desc:"تميلين للألوان الهادئة والتفاصيل الرقيقة واللمسات الأنثوية.",cats:["فساتين","طرح","إكسسوارات"]}
       };
       const profile=profiles[style]||profiles.elegant;
@@ -2105,7 +2094,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
       document.getElementById("photoPreview").classList.add("hidden");
       alert("تم حفظ المنتج في قاعدة البيانات وظهر في المتجر");
     }
-    const productCategories = ["فساتين","عبايات","حقائب","أحذية","إكسسوارات","مكياج وعطور","دراعات","جلبابات","أطفالي أولاد","أطفالي بنات","بخور","كريمات","تونكات","ملابس داخلية","ثياب","طرح","ملابس منزلية وبيجامات","ملابس رياضية","نظارات وساعات","العناية بالشعر","محافظ ومحافظ نقود","مجوهرات وحُلي","العناية بالبشرة","شباشب ونعالات","إكسسوارات الشعر","هدايا وتوزيعات","غيّري إطلالتك","بصمتك الخاصة","موسمك الجديد","عروض وخصومات"];
+    const productCategories = ["فساتين","عبايات","حقائب","أحذية","إكسسوارات","مكياج وعطور","دراعات","جلبابات","أطفالي أولاد","أطفالي بنات","بخور","كريمات","تونكات","ملابس داخلية","ثياب","طرح","ملابس منزلية وبيجامات","موسمك الجديد","عروض وخصومات"];
     function closeEditProduct() { document.getElementById("editProductModal")?.classList.add("hidden"); }
     async function edit(i) {
       if (!adminSession || !products[i]?.id) return alert("سجّل دخول المدير أولاً");
