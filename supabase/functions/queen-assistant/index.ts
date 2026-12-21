@@ -32,16 +32,35 @@ Deno.serve(async (req: Request) => {
       return json({ error: "server_configuration_incomplete" }, 500);
     }
 
+    // Bound request size before parsing to reduce abuse and oversized prompts.
+    const rawBody = await req.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 16000) {
+      return json({ error: "request_too_large" }, 413);
+    }
+
     let body: Record<string, unknown>;
     try {
-      body = await req.json();
+      body = JSON.parse(rawBody);
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return json({ error: "invalid_request_body" }, 400);
+      }
     } catch {
       return json({ error: "invalid_json" }, 400);
     }
 
-    const question = String(body?.question ?? "").trim().slice(0, 1000);
-    const budget = Math.max(0, Number(body?.budget ?? 0) || 0);
-    const history = Array.isArray(body?.history) ? body.history.slice(-8) : [];
+    const question = typeof body.question === "string" ? body.question.trim().slice(0, 1000) : "";
+    const rawBudget = Number(body.budget ?? 0);
+    const budget = Number.isFinite(rawBudget) ? Math.min(100000000, Math.max(0, rawBudget)) : 0;
+    // Only retain short, plain-text user/assistant turns. Never forward arbitrary objects.
+    const history = Array.isArray(body.history)
+      ? body.history.slice(-8).flatMap((item: unknown) => {
+          if (!item || typeof item !== "object" || Array.isArray(item)) return [];
+          const turn = item as Record<string, unknown>;
+          if (turn.role !== "user" && turn.role !== "assistant") return [];
+          if (typeof turn.content !== "string") return [];
+          return [{ role: turn.role, content: turn.content.slice(0, 600) }];
+        })
+      : [];
     if (!question) return json({ error: "question_required_max_1000_chars" }, 400);
 
     const productsResponse = await fetch(
