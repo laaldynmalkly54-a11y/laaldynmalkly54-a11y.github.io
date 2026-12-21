@@ -692,3 +692,35 @@ input,select,textarea{border:1px solid #e8c8df!important;border-radius:13px!impo
 
 /* Fix page navigation: the shop layout must yield to the hidden state. */
 #shop.hidden{display:none!important}
+
+
+/* v19 — keep every store image still, natural-sized and fully visible */
+img{
+  height:auto!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  aspect-ratio:auto!important;
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+}
+button img,
+a img,
+.categories img,
+.product img,
+.product-modal img,
+.style-item img,
+#photoPreview{
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+}
+#shop>.hero-promo .hero-art{
+  background-size:contain!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+}
