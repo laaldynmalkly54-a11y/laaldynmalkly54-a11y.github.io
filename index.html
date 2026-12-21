@@ -355,6 +355,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       <button onclick="category('ملابس داخلية')">ملابس داخلية</button>
       <button onclick="category('ثياب')">ثياب</button>
       <button onclick="category('طرح')">طرح</button>
+      <button onclick="category('ملابس منزلية وبيجامات')">ملابس منزلية وبيجامات</button>
+      <button onclick="category('ملابس رياضية')">ملابس رياضية</button>
+      <button onclick="category('نظارات وساعات')">نظارات وساعات</button>
+      <button onclick="category('العناية بالشعر')">العناية بالشعر</button>
       <button onclick="category('عروض وخصومات')">عروض وخصومات</button>
     </div>
     <p id="productCount" aria-live="polite"></p>
@@ -1542,7 +1546,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       document.getElementById("photoPreview").classList.add("hidden");
       alert("تم حفظ المنتج في قاعدة البيانات وظهر في المتجر");
     }
-    const productCategories = ["فساتين","عبايات","حقائب","أحذية","إكسسوارات","مكياج وعطور","دراعات","جلبابات","أطفالي أولاد","أطفالي بنات","بخور","كريمات","تونكات","ملابس داخلية","ثياب","عروض وخصومات"];
+    const productCategories = ["فساتين","عبايات","حقائب","أحذية","إكسسوارات","مكياج وعطور","دراعات","جلبابات","أطفالي أولاد","أطفالي بنات","بخور","كريمات","تونكات","ملابس داخلية","ثياب","طرح","ملابس منزلية وبيجامات","ملابس رياضية","نظارات وساعات","العناية بالشعر","عروض وخصومات"];
     function closeEditProduct() { document.getElementById("editProductModal")?.classList.add("hidden"); }
     async function edit(i) {
       if (!adminSession || !products[i]?.id) return alert("سجّل دخول المدير أولاً");
