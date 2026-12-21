@@ -575,6 +575,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
     <button onclick="page('shop')">المتجر</button>
     <button class="cart-nav-button" onclick="page('cartPage')">السلة 🛒</button>
     <button onclick="page('loyaltyPage')">نقاطي ⭐</button>
+    <button type="button" onclick="page('customerAccountPage')">حسابي 👤</button>
     <button class="favorites-nav-button" onclick="page('favoritesPage')">مفضلتي ❤️</button>
     <button type="button" onclick="page('stylePage'); buildStyleLook()">ستايلك ✨</button>
     <button onclick="page('trackPage')">تتبع طلبي 📦</button>
@@ -783,6 +784,29 @@ footer{color:#827487!important;border-color:#eddfef!important}
       <div id="loyaltyAccountBox" class="hidden"></div>
       <p id="loyaltyMessage" role="status" aria-live="polite" style="color:#806f79"></p>
       <p style="font-size:13px;color:#806f79">واتساب لا يرسل كوداً تلقائياً؛ هو فقط لإرسال طلبك للإدارة. لن يتم ربط الحساب إلا بعد التحقق من البريد ومطابقة رقم الهاتف مع طلب سابق.</p>
+      <button type="button" onclick="page('shop')">العودة إلى المتجر</button>
+    </div>
+  </section>
+
+  <section id="customerAccountPage" class="hidden">
+    <div class="panel" style="max-width:620px;margin:18px auto;text-align:center">
+      <h2>👤 حساب الزبونة – عالم المرأة</h2>
+      <p>ادخلي برقم هاتفك وكلمة المرور، أو جهّزي حسابك الجديد.</p>
+      <div id="customerAccountForm">
+        <label for="customerPhone">رقم الهاتف السوداني</label>
+        <input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx">
+        <label for="customerPassword">كلمة المرور</label>
+        <input id="customerPassword" type="password" autocomplete="current-password" placeholder="اكتبي كلمة المرور">
+        <button type="button" onclick="customerSignIn()">تسجيل الدخول</button>
+        <button type="button" onclick="customerSignUp()" style="background:#fff;color:#71304f;border:1px solid #e8cbd8;box-shadow:none">إنشاء حساب جديد</button>
+      </div>
+      <div id="customerAccountStatus" role="status" aria-live="polite" style="margin:12px 0;color:#806f79"></div>
+      <div id="customerAccountLoggedIn" class="hidden">
+        <p id="customerAccountWelcome"></p>
+        <p style="font-size:13px;color:#806f79">حسابك جاهز. ربط الطلبات والنقاط السابقة سيظهر بعد إكمال التحقق الآمن من ملكية الرقم.</p>
+        <button type="button" onclick="customerSignOut()">تسجيل الخروج</button>
+      </div>
+      <p style="font-size:12px;color:#806f79">لا نطلب بريداً إلكترونياً أو رمز SMS في واجهة الحساب. لا تستخدمي كلمة مرور حساباتك الأخرى.</p>
       <button type="button" onclick="page('shop')">العودة إلى المتجر</button>
     </div>
   </section>
@@ -1107,12 +1131,13 @@ footer{color:#827487!important;border-color:#eddfef!important}
       localStorage.setItem("wm6_orders", JSON.stringify(orders));
     }
     function page(id) {
-      ["shop", "cartPage", "loyaltyPage", "favoritesPage", "wardrobePage", "styleQuizPage", "queenClubPage", "trackPage", "stylePage", "queenBoxPage", "admin"].forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle("hidden",x!==id); });
+      ["shop", "cartPage", "loyaltyPage", "customerAccountPage", "favoritesPage", "wardrobePage", "styleQuizPage", "queenClubPage", "trackPage", "stylePage", "queenBoxPage", "admin"].forEach(x => { const el=document.getElementById(x); if(el) el.classList.toggle("hidden",x!==id); });
       if (id === "cartPage") showCart();
       if (id === "favoritesPage") renderFavorites();
       if (id === "wardrobePage") renderWardrobe();
       if (id === "queenClubPage") renderQueenClub();
       if (id === "loyaltyPage") refreshLoyaltyAuthState();
+      if (id === "customerAccountPage") refreshCustomerAccount();
       if (id === "admin") render();
     }
     function category(c) {
@@ -1520,6 +1545,82 @@ footer{color:#827487!important;border-color:#eddfef!important}
       if (String(raw || "").trim().startsWith("+") && digits.length >= 10) return "+" + digits;
       return null;
     }
+    // Phone/password customer accounts. Signup remains locked until phone ownership policy is explicitly approved.
+    const CUSTOMER_PHONE_SIGNUP_ENABLED = false;
+    function customerAccountMessage(message) {
+      const box = document.getElementById("customerAccountStatus");
+      if (box) box.textContent = message || "";
+    }
+    function customerPhoneValue() {
+      const raw = document.getElementById("customerPhone").value.trim();
+      return normalizeLoyaltyPhone(raw);
+    }
+    async function customerSignUp() {
+      const phone = customerPhoneValue();
+      const password = document.getElementById("customerPassword").value;
+      if (!phone) return customerAccountMessage("أدخلي رقم هاتف سوداني صحيح، مثال 09xxxxxxxx.");
+      if (password.length < 8) return customerAccountMessage("كلمة المرور يجب أن تكون 8 أحرف أو أرقام على الأقل.");
+      if (!CUSTOMER_PHONE_SIGNUP_ENABLED) {
+        return customerAccountMessage("واجهة الحساب جاهزة، لكن إنشاء الحساب متوقف مؤقتاً لحماية أرقام الزبائن. يلزم أولاً اعتماد إعداد تأكيد ملكية الرقم؛ لن نرسل SMS أو نسمح بانتحال رقم زبونة.");
+      }
+      customerAccountMessage("جارٍ إنشاء الحساب...");
+      const { data, error } = await db.auth.signUp({ phone, password });
+      if (error) return customerAccountMessage("تعذر إنشاء الحساب: " + error.message);
+      if (!data.session || !data.user) {
+        return customerAccountMessage("لم يكتمل الدخول لأن إعداد Supabase يطلب تأكيد رقم الهاتف. لم نربط الحساب ببيانات أي زبونة.");
+      }
+      const { error: profileError } = await db.from("customer_accounts").insert({ user_id: data.user.id, phone });
+      if (profileError && !String(profileError.message || "").toLowerCase().includes("duplicate")) {
+        return customerAccountMessage("تم إنشاء بيانات الدخول، لكن تعذر حفظ ملف الحساب. تواصلي مع المتجر قبل إعادة التسجيل.");
+      }
+      document.getElementById("customerPassword").value = "";
+      customerShowSignedIn(phone);
+    }
+    async function customerSignIn() {
+      const phone = customerPhoneValue();
+      const password = document.getElementById("customerPassword").value;
+      if (!phone) return customerAccountMessage("أدخلي رقم هاتف سوداني صحيح، مثال 09xxxxxxxx.");
+      if (!password) return customerAccountMessage("اكتبي كلمة المرور.");
+      customerAccountMessage("جارٍ التحقق من بيانات الدخول...");
+      const { data, error } = await db.auth.signInWithPassword({ phone, password });
+      if (error) return customerAccountMessage("رقم الهاتف أو كلمة المرور غير صحيحة، أو أن تسجيل الهاتف غير مفعّل في إعدادات المتجر.");
+      const { data: profile, error: profileError } = await db.from("customer_accounts").select("phone").eq("user_id", data.user.id).maybeSingle();
+      if (profileError) return customerAccountMessage("تم الدخول، لكن تعذر تحميل ملف الحساب. حاولي لاحقاً.");
+      if (!profile) {
+        const { error: insertError } = await db.from("customer_accounts").insert({ user_id: data.user.id, phone });
+        if (insertError) return customerAccountMessage("تم الدخول لكن لم نتمكن من تجهيز ملف الحساب: " + insertError.message);
+      } else if (profile.phone !== phone) {
+        await db.auth.signOut();
+        return customerAccountMessage("رقم الهاتف لا يطابق الرقم المسجل لهذا الحساب.");
+      }
+      document.getElementById("customerPassword").value = "";
+      customerShowSignedIn(phone);
+    }
+    function customerShowSignedIn(phone) {
+      document.getElementById("customerAccountForm").classList.add("hidden");
+      document.getElementById("customerAccountLoggedIn").classList.remove("hidden");
+      document.getElementById("customerAccountWelcome").textContent = "أهلاً بيكِ 🌸 تم تسجيل الدخول بالرقم " + phone;
+      customerAccountMessage("تم تسجيل الدخول بنجاح.");
+    }
+    async function customerSignOut() {
+      const { error } = await db.auth.signOut();
+      document.getElementById("customerAccountForm").classList.remove("hidden");
+      document.getElementById("customerAccountLoggedIn").classList.add("hidden");
+      customerAccountMessage(error ? "تعذر تسجيل الخروج: " + error.message : "تم تسجيل الخروج.");
+    }
+    async function refreshCustomerAccount() {
+      const { data: { user } } = await db.auth.getUser();
+      if (!user || !user.phone) {
+        document.getElementById("customerAccountForm").classList.remove("hidden");
+        document.getElementById("customerAccountLoggedIn").classList.add("hidden");
+        return;
+      }
+      const phone = user.phone;
+      document.getElementById("customerAccountForm").classList.add("hidden");
+      document.getElementById("customerAccountLoggedIn").classList.remove("hidden");
+      document.getElementById("customerAccountWelcome").textContent = "أهلاً بيكِ 🌸 تم تسجيل الدخول بالرقم " + phone;
+    }
+
     async function refreshLoyaltyAuthState() {
       // Customer loyalty inquiries are handled through the verified store WhatsApp channel.
       return;
