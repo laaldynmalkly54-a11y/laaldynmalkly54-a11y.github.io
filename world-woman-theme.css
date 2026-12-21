@@ -724,3 +724,30 @@ a img,
   background-repeat:no-repeat!important;
   background-position:center!important;
 }
+
+
+/* World Woman — restore royal purple storefront and Queen features */
+:root{--ww-plum:#4b176b;--ww-rose:#a83b83;--ww-pink:#f6d5e8;--ww-cream:#fff8fc;--ww-gold:#d4af37;--ww-ink:#30213a;--ww-muted:#796985;--ww-line:#eadcf0}
+body{color:#30213a!important;background:linear-gradient(180deg,#fff7fc 0%,#fffafd 52%,#fff 100%)!important}
+.ww-header{background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.18),transparent 25%),linear-gradient(125deg,#35104f 0%,#68258b 55%,#a83b83 100%)!important;border-bottom:3px solid #d4af37!important;box-shadow:0 10px 28px rgba(75,23,107,.18)!important}
+.ww-brand h1,.ww-brand p{color:#fff!important}
+.ww-bottom-nav{background:linear-gradient(110deg,#35104f,#68258b,#4b176b)!important;border-top:1px solid #d4af37!important}
+.ww-bottom-nav button{color:#fff!important}
+.ww-bottom-nav button.active,.ww-bottom-nav button:focus{color:#ffe6a6!important}
+.ww-hero{border:1px solid #d4af37!important;background:linear-gradient(90deg,rgba(53,16,79,.94) 0%,rgba(104,37,139,.78) 52%,rgba(168,59,131,.16) 100%),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85') center/cover no-repeat!important}
+.ww-hero h2,.ww-hero p{color:#fff!important}
+.ww-hero-copy button{background:linear-gradient(120deg,#e4c37e,#b98449)!important;color:#32132f!important;border:1px solid #d4af37!important}
+.ww-section-label,.ww-shop .shelf-title,#allProductsTitle{color:#4b176b!important}
+.ww-category-cards button{background:linear-gradient(145deg,#fff,#f3eafa)!important;color:#4b176b!important;border:1px solid #eadcf0!important;box-shadow:0 5px 15px rgba(75,23,107,.08)!important}
+.ww-category-cards span{background:#eee1f6!important;color:#8d318f!important}
+.ww-service-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:8px 12px 20px!important}
+.ww-service-grid>div,.ww-service-link{border:1px solid #eadcf0!important;background:linear-gradient(145deg,#fff,#fbf5ff)!important;border-radius:13px!important}
+.ww-service-link{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;padding:10px 12px!important;text-decoration:none!important;color:#4b176b!important;min-width:0!important}
+.ww-service-link span{font-size:22px!important;color:#8d318f!important}
+.ww-service-link b{font-size:12px!important;color:#4b176b!important}
+.ww-service-link small{display:block!important;font-size:10px!important;color:#796985!important;line-height:1.5!important}
+.ww-shop .categories button{background:#fff!important;color:#4b176b!important;border-color:#eadcf0!important}
+.ww-shop .categories button.active{background:linear-gradient(120deg,#4b176b,#8d318f)!important;color:#fff!important}
+.ww-shop .product .product-actions button:first-child{background:linear-gradient(100deg,#a83b83,#4b176b)!important;color:#fff!important}
+.ww-shop .product .product-price,.ww-shop .product .price-sale{color:#68258b!important}
+@media(max-width:520px){.ww-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ww-service-link{padding:9px 8px!important}}
