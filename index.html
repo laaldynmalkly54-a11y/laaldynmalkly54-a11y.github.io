@@ -553,7 +553,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
 }
 
 </style>
-  <link rel="stylesheet" href="./world-woman-theme.css?v=14">
+  <link rel="stylesheet" href="./world-woman-theme.css?v=15">
 </head>
 <body>
   <div id="welcomeGreeting" role="dialog" aria-modal="true" aria-labelledby="welcomeGreetingTitle" aria-describedby="welcomeGreetingText" aria-hidden="true">
@@ -1311,8 +1311,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
         const active = categoryName === selected;
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-pressed", active ? "true" : "false");
-        const sample = products.find(p => p.active !== false && p.cat === categoryName && p.img) ||
-          products.find(p => p.active !== false && p.img);
+        const sample = products.find(p => p.active !== false && p.cat === categoryName && p.img);
         const imageSrc = sample ? sample.img : placeholder(categoryName, categoryName);
         btn.innerHTML = '<img loading="lazy" decoding="async" src="' + escapeHtml(imageSrc) +
           '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'"><span>' +
