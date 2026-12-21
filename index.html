@@ -1466,8 +1466,8 @@ footer{color:#827487!important;border-color:#eddfef!important}
             : o.status === "ملغي"
               ? '<span class="low-stock-tag" style="background:#eee;color:#666">ملغي</span>'
               : (o.status === "جديد"
-                  ? `<button onclick='markPreparing("${o.id}")'>بدء التجهيز</button> `
-                  : '<span class="low-stock-tag">قيد التجهيز</span> ') + `<button onclick='delivered("${o.id}")'>تم التسليم</button>`
+                  ? `<button onclick='markPreparing("${o.id}")'>بدء التجهيز</button>`
+                  : '<span class="low-stock-tag">قيد التجهيز</span> ' + `<button onclick='delivered("${o.id}")'>تم التسليم</button>`)
         }</p>`).join("") || '<p style="text-align:center;color:#806f79">لا توجد طلبات مطابقة للبحث أو الحالة المختارة.</p>';
     }
     let favoritesUser = null;
