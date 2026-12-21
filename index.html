@@ -867,7 +867,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       };
       const profile=profiles[style]||profiles.elegant;
       const occasionText=occasion==="events"?"المناسبات والأفراح":occasion==="work"?"الدوام والجامعة":"المشاوير اليومية";
-      const buttons=profile.cats.map(cat=>'<button type="button" onclick="page(\'shop\');category('+JSON.stringify(cat)+')">تصفحي '+cat+'</button>').join("");
+      const buttons=profile.cats.map(cat=>'<button type="button" onclick="page(\'shop\');category(\''+cat+'\')">تصفحي '+cat+'</button>').join("");
       document.getElementById("personalityResult").innerHTML='<h3 style="color:#9f285d;text-align:center">✨ شخصيتك: '+profile.name+'</h3><p>'+profile.desc+'</p><p><b>ألوانك المفضلة:</b> '+escapeHtml(color)+'</p><p><b>إطلالتك الأكثر:</b> '+occasionText+'</p><p>ابدئي من الأقسام المقترحة ليك:</p><div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center">'+buttons+'</div>';
     }
     function normalizeSearchText(value) {
