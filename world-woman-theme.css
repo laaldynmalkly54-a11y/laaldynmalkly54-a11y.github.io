@@ -688,3 +688,7 @@ input,select,textarea{border:1px solid #e8c8df!important;border-radius:13px!impo
 .whatsapp-float{bottom:100px!important}
 @media(min-width:650px){#shop>.categories{grid-template-columns:repeat(5,minmax(0,1fr))!important;max-width:1100px;margin:auto!important}#shop>#products{grid-template-columns:repeat(4,minmax(0,1fr))!important}nav{justify-content:center!important;position:sticky!important;top:0!important;bottom:auto!important;border-radius:0 0 18px 18px!important}nav button,nav button:nth-child(n){flex:0 0 auto!important;min-width:76px!important;flex-direction:row!important;min-height:45px!important}nav button:before{font-size:15px}}
 @media(max-width:390px){#shop>.hero-promo{min-height:190px!important}#shop>.hero-promo h2{font-size:21px!important}#shop>.categories button,#shop>.categories button:nth-child(n){min-height:105px!important}#shop>.categories button img{height:68px!important}}
+
+
+/* Fix page navigation: the shop layout must yield to the hidden state. */
+#shop.hidden{display:none!important}
