@@ -1,4 +1,4 @@
-const CACHE_NAME = "world-woman-store-v31";
+const CACHE_NAME = "world-woman-store-v32";
 const APP_FILES = ["./", "./index.html", "./my-world.html", "./queen-radar.html", "./queen-assistant.html", "./weekly-challenges.html", "./rewards.html", "./queen-box.html", "./privacy.html", "./manifest.json", "./world-woman-theme.css?v=19", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./icon.webp", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
