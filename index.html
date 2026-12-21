@@ -2432,6 +2432,58 @@ footer{color:#827487!important;border-color:#eddfef!important}
     <a href="./privacy.html" style="color:#9f285d;text-decoration:none;font-weight:700">سياسة الخصوصية</a>
     <span> · © عالم المرأة</span>
   </footer>
+
+  <script>
+  (function () {
+    function panel() {
+      var p = document.getElementById("wwClickDiagnostic");
+      if (p) return p;
+      p = document.createElement("div");
+      p.id = "wwClickDiagnostic";
+      p.style.cssText = "position:fixed;z-index:2147483646;left:8px;right:8px;bottom:8px;padding:10px 12px;background:#21152b;color:#fff;border:2px solid #d946a6;border-radius:12px;font:13px/1.55 Arial;direction:rtl;max-height:25vh;overflow:auto;white-space:pre-wrap;pointer-events:none;box-shadow:0 3px 16px #0005";
+      p.textContent = "فاحص الضغط جاهز — اضغط أي زر متوقف مرة واحدة.";
+      (document.body || document.documentElement).appendChild(p);
+      return p;
+    }
+    function describe(el) {
+      if (!el) return "غير معروف";
+      var s = (el.tagName || "عنصر").toLowerCase();
+      if (el.id) s += "#" + el.id;
+      if (typeof el.className === "string" && el.className.trim()) s += "." + el.className.trim().replace(/\\s+/g, ".");
+      var t = (el.innerText || el.getAttribute("aria-label") || el.title || "").trim().replace(/\\s+/g, " ").slice(0, 90);
+      return s + (t ? ' — "' + t + '"' : "");
+    }
+    function report(e) {
+      var target = e.target;
+      var clickable = target && target.closest ? target.closest("button,a,[role=button],input,[onclick]") : null;
+      var top = document.elementFromPoint(e.clientX, e.clientY);
+      var visible = ["shop","cartPage","loyaltyPage","customerAccountPage","favoritesPage","wardrobePage","styleQuizPage","queenClubPage","trackPage","stylePage","queenBoxPage","admin"].filter(function(id){
+        var el=document.getElementById(id); return el && !el.classList.contains("hidden") && getComputedStyle(el).display!=="none";
+      });
+      panel().textContent = "فاحص الضغط: تم وصول الضغط إلى الصفحة.\nالعنصر المضغوط: " + describe(target) +
+        "\nأقرب زر/رابط: " + describe(clickable) +
+        "\nالعنصر الموجود أعلى النقطة: " + describe(top) +
+        "\nالصفحة الظاهرة: " + (visible.join("، ") || "لم يتم تحديدها") +
+        "\nالآن جرّب زرّاً آخر؛ ستتحدث هذه الرسالة مع كل ضغطة.";
+    }
+    document.addEventListener("click", report, true);
+    document.addEventListener("pointerdown", function(e) {
+      if (e.pointerType === "touch" || e.pointerType === "mouse") {
+        var p = panel();
+        p.textContent = "تم رصد اللمس/النقر على: " + describe(e.target) + " — أنتظر حدث click...";
+      }
+    }, true);
+    window.addEventListener("error", function(e) {
+      panel().textContent = "خطأ JavaScript: " + (e.message || "غير معروف") + (e.lineno ? " — السطر " + e.lineno : "");
+    });
+    window.addEventListener("unhandledrejection", function(e) {
+      var r=e.reason; panel().textContent = "فشل عملية JavaScript: " + (r && r.message ? r.message : String(r));
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", panel, {once:true});
+    else panel();
+  })();
+  </script>
+
 </body></html>`);
       win.document.close();
     }
