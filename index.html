@@ -742,7 +742,6 @@ footer{background:linear-gradient(125deg,#35104f,#68258b,#a83b83)!important;bord
     <button class="cart-nav-button" onclick="page('cartPage')"><span>🛒</span>السلة</button>
     <button class="favorites-nav-button" onclick="page('favoritesPage')"><span>♥</span>المفضلة</button>
     <button onclick="page('trackPage')"><span>📦</span>تتبع طلبي</button>
-    <button onclick="page('loyaltyPage')"><span>⭐</span>المكافآت</button>
   </nav>
 
   <section id="shop" class="ww-shop">
@@ -2761,46 +2760,3 @@ footer{background:linear-gradient(125deg,#35104f,#68258b,#a83b83)!important;bord
   </script>
 </body>
 </html>
-
-<style id="ww-bottom-nav-seven-items">
-@media(max-width:699px){nav.ww-bottom-nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}nav.ww-bottom-nav button{width:100%!important;min-width:0!important;font-size:9px!important;padding:3px 0!important}nav.ww-bottom-nav button span{font-size:19px!important}}
-@media(min-width:700px){nav.ww-bottom-nav{display:flex!important}nav.ww-bottom-nav button{flex:1 1 0!important}}
-</style>
-
-
-<style id="ww-bottom-nav-clear-layout">
-@media(max-width:699px){
-  body{padding-bottom:124px!important}
-  nav.ww-bottom-nav{
-    position:fixed!important;inset:auto 0 0 0!important;z-index:999!important;
-    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    grid-template-rows:repeat(2,48px)!important;gap:5px!important;
-    padding:8px 10px max(8px,env(safe-area-inset-bottom))!important;
-    background:linear-gradient(125deg,#38205f 0%,#59318b 55%,#7544a8 100%)!important;
-    border-top:2px solid #d8b56e!important;border-radius:17px 17px 0 0!important;
-    box-shadow:0 -5px 22px rgba(35,16,65,.25)!important;
-    overflow:visible!important
-  }
-  nav.ww-bottom-nav button{
-    display:flex!important;visibility:visible!important;opacity:1!important;
-    width:100%!important;min-width:0!important;height:46px!important;
-    flex-direction:row!important;align-items:center!important;justify-content:center!important;
-    gap:6px!important;margin:0!important;padding:5px 3px!important;
-    border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;
-    background:rgba(255,255,255,.09)!important;color:#fff!important;
-    box-shadow:none!important;font-size:12px!important;font-weight:800!important;
-    line-height:1.25!important;white-space:nowrap!important
-  }
-  nav.ww-bottom-nav button:before{content:none!important;display:none!important}
-  nav.ww-bottom-nav button span{display:inline-block!important;font-size:19px!important;line-height:1!important}
-  nav.ww-bottom-nav button.active,
-  nav.ww-bottom-nav button:focus-visible{
-    background:linear-gradient(120deg,#d9b66f,#f0d99f)!important;
-    border-color:#fff0c6!important;color:#38205f!important
-  }
-}
-@media(min-width:700px){
-  nav.ww-bottom-nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
-  nav.ww-bottom-nav button{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;flex:1 1 0!important}
-}
-</style>
