@@ -556,6 +556,20 @@ footer{color:#827487!important;border-color:#eddfef!important}
   <link rel="stylesheet" href="./world-woman-theme.css?v=17">
 </head>
 <body>
+  <script>
+  (function(){
+    function report(message){
+      var box=document.getElementById("wwRuntimeDiagnostic");
+      if(!box){box=document.createElement("div");box.id="wwRuntimeDiagnostic";box.style.cssText="position:fixed;z-index:2147483647;left:8px;right:8px;top:8px;padding:12px;background:#fff0f0;color:#7a1025;border:2px solid #b4233b;border-radius:12px;font:14px/1.6 Arial;direction:rtl;max-height:35vh;overflow:auto;box-shadow:0 4px 20px #0003";document.body.appendChild(box);}
+      box.textContent="تنبيه فني لتشخيص توقف المتجر: "+String(message).slice(0,900);
+    }
+    window.addEventListener("error",function(e){report((e.message||"خطأ JavaScript")+(e.filename?" — "+e.filename.split("/").pop():"")+(e.lineno?":"+e.lineno:""));},true);
+    window.addEventListener("unhandledrejection",function(e){var r=e.reason;report("رفض عملية: "+(r&&r.message?r.message:String(r)));});
+    window.addEventListener("DOMContentLoaded",function(){
+      if(!window.supabase||typeof window.supabase.createClient!=="function") report("مكتبة الاتصال بقاعدة البيانات لم تُحمّل.");
+    });
+  })();
+  </script>
   <div id="welcomeGreeting" role="dialog" aria-modal="true" aria-labelledby="welcomeGreetingTitle" aria-describedby="welcomeGreetingText" aria-hidden="true">
     <div class="welcome-card">
       <span class="welcome-spark spark-one" aria-hidden="true">✧</span>
