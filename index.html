@@ -742,34 +742,9 @@ footer{color:#827487!important;border-color:#eddfef!important}
     <input id="phone" placeholder="رقم الهاتف" inputmode="tel">
     <input id="city" placeholder="الولاية والمدينة">
     <textarea id="address" placeholder="العنوان بالتفصيل"></textarea>
-    <section class="payment-panel" aria-labelledby="paymentHeading">
-      <h3 id="paymentHeading">💳 اختاري طريقة الدفع</h3>
-      <p class="payment-intro">اختاري الطريقة المناسبة ليك. في حالة التحويل، حتظهر بيانات الحساب ويمكنك نسخ الرقم وإرسال الإيصال عبر واتساب.</p>
-      <label class="payment-card">
-        <input type="radio" name="paymentMethod" value="cod" checked>
-        <span class="payment-icon cod-icon" aria-hidden="true">🚚</span>
-        <span class="payment-copy"><strong>الدفع عند الاستلام</strong><small>ادفعي عند وصول طلبك</small></span>
-        <span class="payment-check">✓</span>
-      </label>
-      <label class="payment-card">
-        <input type="radio" name="paymentMethod" value="bankak">
-        <img class="payment-icon" src="https://play-lh.googleusercontent.com/Mf7EtInCk8siRRlkB3S70LdHX4ZDL2sAiUKPnCYRqttnMma9qy3A_NciPESHo9yOlToKzhvZ2yQ-_ov9UivQm34=w240-h480" alt="شعار تطبيق بنكك الرسمي" loading="lazy">
-        <span class="payment-copy"><strong>بنكك – Bankak</strong><small>تحويل عبر تطبيق بنكك</small><b class="payment-number">5094703</b><small>علاء الدين مالك ميرغني محجوب</small></span>
-        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'5094703')">نسخ الرقم</button>
-      </label>
-      <label class="payment-card">
-        <input type="radio" name="paymentMethod" value="ocash">
-        <img class="payment-icon" src="https://play-lh.googleusercontent.com/PVCMex_FKNtDRizOxO3_FkKM9ksTh614Y9k4_ctgaawFw7-xXZUgAZI6Fg8UAUTYh4WDkbxTq9dlggIPC_NF=w240-h480" alt="شعار تطبيق أوو كاش الرسمي" loading="lazy">
-        <span class="payment-copy"><strong>أوكاش – OCash</strong><small>تحويل عبر أوكاش</small><b class="payment-number">2180774</b><small>علاء الدين مالك ميرغني محجوب</small></span>
-        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'2180774')">نسخ الرقم</button>
-      </label>
-      <label class="payment-card">
-        <input type="radio" name="paymentMethod" value="mycashi">
-        <img class="payment-icon" src="https://play-lh.googleusercontent.com/fWJyaS3suGgVA6QiRJpiURBuqQjkV9tW26IJ002iFL-iXNk68fpefzblCWshh6_us4dyKSY4Na9jhfjSewuctQ=w240-h480" alt="شعار تطبيق ماي كاشي الرسمي" loading="lazy">
-        <span class="payment-copy"><strong>ماي كاشي – MyCashi</strong><small>تحويل عبر ماي كاشي</small><b class="payment-number">300462115</b><small>علاء الدين مالك ميرغني محجوب</small></span>
-        <button type="button" class="copy-payment" onclick="copyPaymentAccount(event,'300462115')">نسخ الرقم</button>
-      </label>
-      <p class="payment-note">بعد التحويل، أرسلي صورة الإيصال في محادثة واتساب التي ستفتح بعد تأكيد الطلب. التحويل لا يُعتمد إلا بعد مراجعته من المتجر.</p>
+    <section class="payment-panel" aria-label="طريقة الدفع">
+      <h3>🚚 الدفع عند الاستلام</h3>
+      <p class="payment-intro">تدفعين عند وصول الطلب. التوصيل داخل السودان.</p>
     </section>
     <div style="text-align:center"><button id="submitOrderButton" onclick="order()">تأكيد الطلب</button></div>
   </section>
@@ -1153,6 +1128,8 @@ footer{color:#827487!important;border-color:#eddfef!important}
       { name: "حذاء نسائي", price: 30000, qty: 6, cat: "أحذية", img: "" }
     ]);
     let items = [];
+    let quickOrderActive = false;
+    let savedCartBeforeQuickOrder = null;
     let orders = get("wm6_orders", []);
     let selected = "الكل";
     let adminStockFilter = "all";
@@ -1359,7 +1336,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
           <p class="product-category">${escapeHtml(p.cat)}</p>
           <p class="product-price">${onSale ? `<span class="price-sale">${effectivePrice(p).toLocaleString("ar")} جنيه</span><span class="price-old">${p.price.toLocaleString("ar")} جنيه</span>` : `${p.price.toLocaleString("ar")} جنيه`}</p>
           <p class="${p.qty > 0 ? "stock" : "out"}">${p.qty > 0 ? "متوفر: " + p.qty : "نفد المخزون"}</p>
-          <div class="product-actions"><button ${p.qty <= 0 ? "disabled" : ""} onclick="add(${i})">أضيفي للسلة</button>
+          <div class="product-actions"><button ${p.qty <= 0 ? "disabled" : ""} onclick="buyNow(${i})">اطلبي الآن</button>
             <button class="favorite-btn" onclick="toggleFavorite(${i})">${isFavorite ? "❤️ محفوظ" : "♡ المفضلة"}</button>
             <button class="wardrobe-btn" onclick="toggleWardrobe(${i})">${isInWardrobe ? "👗 في دولابي" : "＋ دولابي"}</button>
             <button class="details-btn" onclick="showProductDetails(${i})" style="grid-column:1/-1">تفاصيل المنتج</button></div>
@@ -1841,6 +1818,14 @@ footer{color:#827487!important;border-color:#eddfef!important}
       document.getElementById("loyaltyOtpCode").value = "";
       document.getElementById("loyaltyMessage").textContent = "تم تسجيل الخروج من حساب النقاط.";
     }
+    function buyNow(i) {
+      if (!products[i] || products[i].qty <= 0) return alert("المنتج غير متوفر");
+      savedCartBeforeQuickOrder = items;
+      items = [{ index: i, count: 1 }];
+      quickOrderActive = true;
+      showCart();
+      page("cartPage");
+    }
     function add(i) {
       if (!products[i] || products[i].qty <= 0) return alert("المنتج غير متوفر");
       let existing = items.find(x => x.index === i);
@@ -2244,12 +2229,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
         const total = items.reduce((sum, x) => sum + effectivePrice(products[x.index]) * x.count, 0);
         const lines = items.map(x => products[x.index].name + " × " + x.count + " — " + effectivePrice(products[x.index]) + " جنيه");
         const payload = items.map(x => ({ product_id: products[x.index].id, quantity: x.count }));
-        const payment = getPaymentDetails();
-        const paymentLines = payment.account
-          ? "\nطريقة الدفع: " + payment.label + "\nرقم الحساب: " + payment.account +
-            "\nاسم صاحب الحساب: " + payment.owner +
-            "\nبعد التحويل سأرسل صورة الإيصال في هذه المحادثة."
-          : "\nطريقة الدفع: " + payment.label;
+        const paymentLines = "\nطريقة الدفع: الدفع عند الاستلام";
         const whatsappUrl = "https://wa.me/249101783693?text=" + encodeURIComponent(
           "طلب عالم المرأة\nالاسم: " + name + "\nالهاتف: " + phone +
           "\nالمدينة: " + city + "\nالعنوان: " + address + "\n" +
@@ -2269,7 +2249,13 @@ footer{color:#827487!important;border-color:#eddfef!important}
           return;
         }
         if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
-        items = [];
+        if (quickOrderActive) {
+          items = savedCartBeforeQuickOrder || [];
+          savedCartBeforeQuickOrder = null;
+          quickOrderActive = false;
+        } else {
+          items = [];
+        }
         await loadProducts();
         if (adminSession) await loadAdminOrders();
         showCart();
