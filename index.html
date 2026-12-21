@@ -1585,7 +1585,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
       const code = document.getElementById("customerActivationCode").value.trim();
       if (!phone) return customerAccountMessage("أدخلي رقم هاتف سوداني صحيح.");
       if (password.length < 8) return customerAccountMessage("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
-      if (!/^\\d{12}$/.test(code)) return customerAccountMessage("أدخلي رمز التفعيل المكوّن من 12 رقماً.");
+      if (!/^\d{12}$/.test(code)) return customerAccountMessage("أدخلي رمز التفعيل المكوّن من 12 رقماً.");
       customerAccountMessage("جارٍ التحقق من الرمز وتجهيز حسابك...");
       const { data, error } = await db.functions.invoke(CUSTOMER_ACCOUNT_FUNCTION, {
         body: { action: "register", phone, password, code }
