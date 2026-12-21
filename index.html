@@ -2243,11 +2243,11 @@ footer{color:#827487!important;border-color:#eddfef!important}
           ocash: "طريقة الدفع: أوكاش (O-Cash)\nرقم الحساب: 2180774\nاسم صاحب الحساب: علاء الدين مالك ميرغني محجوب\nيرجى إرسال صورة إيصال التحويل في واتساب.",
           mycashi: "طريقة الدفع: ماي كاشي (MyCashi)\nرقم الحساب: 300462115\nاسم صاحب الحساب: علاء الدين مالك ميرغني محجوب\nيرجى إرسال صورة إيصال التحويل في واتساب."
         };
-        const paymentLines = "\\n" + (paymentDetails[selectedPayment] || paymentDetails.cod);
+        const paymentLines = "\n" + (paymentDetails[selectedPayment] || paymentDetails.cod);
         const whatsappUrl = "https://wa.me/249101783693?text=" + encodeURIComponent(
-          "طلب عالم المرأة\\nالاسم: " + name + "\\nالهاتف: " + phone +
-          "\\nالمدينة: " + city + "\\nالعنوان: " + address + "\\n" +
-          lines.join("\\n") + "\\nالمجموع: " + total + " جنيه" + paymentLines
+          "طلب عالم المرأة\nالاسم: " + name + "\nالهاتف: " + phone +
+          "\nالمدينة: " + city + "\nالعنوان: " + address + "\n" +
+          lines.join("\n") + "\nالمجموع: " + total + " جنيه" + paymentLines
         );
         whatsappWindow = window.open("about:blank", "_blank");
         const { data: orderId, error } = await db.rpc("create_store_order", {
