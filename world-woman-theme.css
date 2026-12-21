@@ -627,3 +627,14 @@ footer{background:linear-gradient(120deg,#35104f,#702080,#4b176b)!important;bord
   .special-feature-card small{display:none}
   .categories button,.categories button:nth-child(n){min-height:78px!important;font-size:11px!important}
 }
+
+
+/* Ensure every existing category remains visible, including the later-added sections */
+@media(max-width:600px){
+  #shop .categories button:nth-child(n){display:flex!important}
+  #shop .categories button:nth-child(27):before{content:"🌷"}
+  #shop .categories button:nth-child(28):before{content:"🧕"}
+  #shop .categories button:nth-child(29):before{content:"🛍️"}
+  #shop .categories button:nth-child(30):before{content:"💖"}
+  #shop .categories button:nth-child(31):before{content:"👑"}
+}
