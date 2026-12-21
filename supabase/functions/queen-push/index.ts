@@ -176,11 +176,31 @@ Deno.serve(async (req: Request) => {
         return Response.json({ error: "Origin not allowed" }, { status: 403, headers: corsHeaders });
       }
       const sub = body?.subscription;
-      const endpoint = sub?.endpoint;
-      if (!endpoint || !String(endpoint).startsWith("https://") || !sub?.keys?.p256dh || !sub?.keys?.auth) {
+      const endpoint = typeof sub?.endpoint === "string" ? sub.endpoint : "";
+      let endpointUrl: URL | null = null;
+      try { endpointUrl = new URL(endpoint); } catch (_) { endpointUrl = null; }
+      const host = endpointUrl?.hostname.toLowerCase() || "";
+      // Accept known browser push services only; do not let public callers make
+      // the function send Web Push requests to arbitrary HTTPS hosts.
+      const allowedPushHost =
+        host === "fcm.googleapis.com" ||
+        host === "updates.push.services.mozilla.com" ||
+        host === "web.push.apple.com" ||
+        host.endsWith(".notify.windows.com");
+      const p256dh = sub?.keys?.p256dh;
+      const auth = sub?.keys?.auth;
+      const validKey = (value: unknown, min: number, max: number) =>
+        typeof value === "string" && value.length >= min && value.length <= max && /^[A-Za-z0-9_-]+$/.test(value);
+      if (
+        !endpointUrl || endpointUrl.protocol !== "https:" || !allowedPushHost ||
+        endpoint.length > 2048 ||
+        !validKey(p256dh, 80, 100) || !validKey(auth, 16, 32)
+      ) {
         return Response.json({ error: "Invalid push subscription" }, { status: 400, headers: corsHeaders });
       }
-      const watchlist = Array.isArray(body.watchlist) ? body.watchlist.filter((x: unknown) => typeof x === "string").slice(0, 200) : [];
+      const watchlist = Array.isArray(body.watchlist)
+        ? [...new Set(body.watchlist.filter((x: unknown) => typeof x === "string" && x.length <= 128))].slice(0, 200)
+        : [];
       const record = { endpoint, subscription: { pushSubscription: sub, watchlist } };
       const { error } = await supabase.from("queen_push_subscriptions").upsert(record, { onConflict: "endpoint" });
       if (error) throw error;
