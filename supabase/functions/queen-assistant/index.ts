@@ -1,3 +1,4 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const corsHeaders = {
@@ -61,7 +62,36 @@ Deno.serve(async (req: Request) => {
           return [{ role: turn.role, content: turn.content.slice(0, 600) }];
         })
       : [];
+
     if (!question) return json({ error: "question_required_max_1000_chars" }, 400);
+
+    // Enforce a database-backed per-client quota so repeated calls cannot
+    // continuously spend the store's Groq allowance.
+    const clientIp =
+      req.headers.get("cf-connecting-ip") ??
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      "unknown";
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(`${groqKey}:${clientIp}`),
+    );
+    const clientHash = Array.from(new Uint8Array(digest))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+    const rateLimitClient = createClient(supabaseUrl, supabaseKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: allowed, error: rateLimitError } = await rateLimitClient.rpc(
+      "queen_ai_allow_request",
+      { p_client_hash: clientHash },
+    );
+    if (rateLimitError) {
+      console.error("Queen AI rate limit check failed", rateLimitError.message);
+      return json({ error: "service_temporarily_unavailable" }, 503);
+    }
+    if (allowed !== true) {
+      return json({ error: "rate_limit_exceeded", message: "وصلتي الحد المؤقت للأسئلة. جربي بعد 10 دقائق." }, 429);
+    }
 
     const productsResponse = await fetch(
       `${supabaseUrl}/rest/v1/products?select=id,name,price,sale_price,quantity,category,active&active=eq.true&order=created_at.desc&limit=100`,
