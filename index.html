@@ -553,7 +553,7 @@ footer{color:#827487!important;border-color:#eddfef!important}
 }
 
 </style>
-  <link rel="stylesheet" href="./world-woman-theme.css?v=15">
+  <link rel="stylesheet" href="./world-woman-theme.css?v=16">
 </head>
 <body>
   <div id="welcomeGreeting" role="dialog" aria-modal="true" aria-labelledby="welcomeGreetingTitle" aria-describedby="welcomeGreetingText" aria-hidden="true">
@@ -1275,6 +1275,11 @@ footer{color:#827487!important;border-color:#eddfef!important}
     }
 
     function render() {
+      const heroArt = document.querySelector(".hero-art");
+      const heroProduct = products.find(p => p.active !== false && p.img);
+      if (heroArt && heroProduct) {
+        heroArt.innerHTML = '<img src="' + escapeHtml(heroProduct.img) + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">';
+      }
       const search = document.getElementById("search");
       const q = normalizeSearchText(search ? search.value : "");
       const list = products.filter(p => {
