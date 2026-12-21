@@ -556,56 +556,26 @@ footer{color:#827487!important;border-color:#eddfef!important}
   <link rel="stylesheet" href="./world-woman-theme.css?v=19">
 
   <style id="ww-premium-home-refresh">
-  :root{--ww-deep:#79004f;--ww-main:#c51b86;--ww-soft:#fff0f8;--ww-gold:#e2bd69}
-  body{padding-bottom:82px!important;background:linear-gradient(180deg,#fff5fb,#fff 75%)!important}
-  .ww-header{padding:18px 14px 22px!important;border:0!important;border-radius:0 0 24px 24px!important;background:radial-gradient(circle at 10% 10%,#bd4c9d,transparent 32%),linear-gradient(120deg,#610044,#9c006d 58%,#d52b98)!important;min-height:150px}
-  .ww-head-tools{display:flex;justify-content:space-between;max-width:1000px;margin:0 auto 8px}
-  .ww-head-tools button,.ww-admin-link{background:transparent!important;border:1px solid #ffffff55!important;box-shadow:none!important;padding:5px 12px!important;font-size:18px}
-  .ww-brand{display:flex;justify-content:center;align-items:center;gap:14px;text-align:right}
-  .ww-brand h1{font-size:clamp(24px,6vw,36px)!important;margin:0!important;color:#fff}
-  .ww-brand p{font-size:17px!important;font-weight:800;color:#fff!important;margin:0}
-  .ww-brand small{color:#ffe5f5;font-size:13px}
-  .ww-logo{position:relative;font-size:54px;line-height:1.2;filter:drop-shadow(0 3px 5px #42002d66)}
-  .ww-logo span{font-size:40px}.ww-logo i{font-size:27px;font-style:normal}
-  .ww-admin-link{position:absolute;top:12px;left:12px;font-size:11px!important}
-  .ww-bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0;right:0;z-index:1000;display:flex;justify-content:space-around;gap:0!important;padding:7px 4px max(7px,env(safe-area-inset-bottom))!important;background:#fff9fd!important;border-top:1px solid #f0cfe3!important;box-shadow:0 -5px 20px #8b15531c!important;backdrop-filter:blur(12px)}
-  .ww-bottom-nav button{flex:1!important;min-width:0!important;margin:0!important;padding:3px 1px!important;background:transparent!important;color:#751052!important;border:0!important;box-shadow:none!important;font-size:11px!important;display:flex;flex-direction:column;align-items:center;gap:1px}
-  .ww-bottom-nav button span{font-size:23px;line-height:1.2}.ww-bottom-nav button.active{color:#c0187e!important}
-  .ww-shop{max-width:1100px;margin:auto}
-  .ww-search-row{display:flex;gap:7px;padding:12px 14px 4px}
-  .ww-search-row input{width:100%!important;margin:0!important;border-radius:30px!important;background:#fff!important;box-shadow:0 4px 15px #a20d5b12;padding:13px 18px!important}
-  .ww-search-row button{width:54px;flex:0 0 54px;border-radius:28px;margin:0!important}
-  .ww-hero{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:260px;margin:13px 14px 17px;padding:22px 18px;border-radius:25px;overflow:hidden;background:radial-gradient(circle at 25% 40%,#ffb7df,transparent 36%),linear-gradient(120deg,#f33ca7,#fbd4ed 62%,#fff0f8);box-shadow:0 9px 22px #c51b8622;color:#65004d}
-  .ww-hero:before,.ww-hero:after{content:"♥";position:absolute;color:#fff7;font-size:48px}.ww-hero:before{top:18px;left:20px}.ww-hero:after{bottom:26px;left:42%}
-  .ww-hero-copy{position:relative;z-index:2;max-width:58%;text-align:right}
-  .ww-kicker{font-size:12px;font-weight:800;color:#8b075c}
-  .ww-hero h2{margin:5px 0 8px!important;text-align:right!important;color:#79004f!important;font-size:clamp(24px,6vw,34px)!important;line-height:1.35}
-  .ww-hero p{font-size:13px;color:#72034d;font-weight:700}
-  .ww-hero-copy button{background:linear-gradient(110deg,#c4007d,#76004f)!important;border-radius:25px!important;padding:10px 20px}
-  .ww-hero-figure{position:relative;width:40%;height:205px;display:grid;place-items:center}
-  .ww-hero-figure>span{font-size:105px;z-index:1;filter:drop-shadow(0 7px 6px #8b155333)}
-  .ww-hero-figure b{position:absolute;bottom:5px;right:3px;font-size:42px;z-index:2}
-  .ww-hero-figure i{position:absolute;top:10px;right:15px;color:#b47a20;font-size:34px}
-  .ww-orbit{position:absolute;width:175px;height:175px;border-radius:50%;background:#fff8;border:2px solid #fff9}
-  .ww-hero-dots{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font-size:11px}
-  .ww-section-label{margin:18px 14px 7px!important;text-align:right!important;color:#79004f!important;font-size:18px!important}
-  .ww-category-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:7px 12px 12px}
-  .ww-category-cards button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:112px;margin:0;padding:9px 4px;background:#fff5fb!important;color:#690046!important;border:1px solid #f2cde2!important;border-radius:19px!important;box-shadow:0 5px 13px #a20d5b16!important;font-size:13px}
-  .ww-category-cards span{font-size:36px;line-height:1.2}
-  .ww-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px 12px 12px}
-  .ww-service-grid div{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fbe0f1;border-radius:16px;padding:10px 5px;color:#79004f;line-height:1.4}
-  .ww-service-grid span{font-size:24px}.ww-service-grid b{font-size:13px}.ww-service-grid small{font-size:11px}
-  .ww-shop .shelf-title{margin:18px 14px 4px!important;padding:10px 14px!important;border-radius:24px;background:linear-gradient(90deg,#f9d8ed,#fff0f8);color:#8b075c!important;font-size:18px!important}
-  .ww-shop #allProductsTitle{margin-top:22px}
-  .ww-shop .categories{padding:8px 12px 14px}
-  .ww-shop .categories button{border-radius:18px!important;background:#fff5fb!important;color:#7b0754!important;border-color:#f0cde0!important}
-  .ww-shop .categories button.active{background:linear-gradient(120deg,#c51b86,#79004f)!important;color:#fff!important}
-  .ww-shop .products{padding-bottom:20px}
-  .whatsapp-float{bottom:92px!important}
-  .favorites-float{bottom:150px!important}
-  @media(min-width:700px){.ww-hero{min-height:330px;padding:35px 40px}.ww-hero-figure>span{font-size:145px}.ww-category-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.ww-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  @media(max-width:380px){.ww-hero{min-height:230px;padding:14px 12px}.ww-hero-copy{max-width:62%}.ww-hero-figure{width:36%}.ww-hero-figure>span{font-size:82px}.ww-category-cards button{font-size:11px}.ww-category-cards span{font-size:30px}}
-  </style>
+body{padding-bottom:78px!important;background:linear-gradient(180deg,#fff0fa,#fff8fd 55%,#fff)!important;color:#650044}
+.ww-header{min-height:154px;padding:26px 14px 22px!important;border:0!important;border-radius:0 0 22px 22px!important;background:linear-gradient(115deg,#8d005d,#b90078 55%,#71005c)!important}
+.ww-head-tools{position:absolute;inset:15px 14px auto;display:flex;justify-content:space-between}
+.ww-head-tools button{background:transparent!important;border:0!important;box-shadow:none!important;font-size:26px!important}
+.ww-brand{display:flex;justify-content:center;align-items:center;gap:12px;text-align:center;margin-top:8px}
+.ww-brand h1{font-size:clamp(25px,6vw,34px)!important;color:#fff!important;margin:0!important}.ww-brand p{font-size:17px;font-weight:800;color:#fff!important;margin:0}.ww-brand small{display:none}
+.ww-bottom-nav{position:fixed!important;top:auto!important;bottom:0!important;left:0;right:0;z-index:1000;display:flex;justify-content:space-around;gap:0!important;padding:6px 3px max(7px,env(safe-area-inset-bottom))!important;background:#97005f!important;border-top:1px solid #f5b8df!important}
+.ww-bottom-nav button{flex:1!important;min-width:0!important;margin:0!important;padding:3px 1px!important;background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;font-size:11px!important;display:flex;flex-direction:column;align-items:center;gap:0}.ww-bottom-nav button span{font-size:23px;line-height:1.25}
+.ww-search-row{padding:10px 12px 4px}.ww-search-row input{width:100%!important;margin:0!important;border:1px solid #ee70bb!important;border-radius:28px!important;background:#fff0fa!important;padding:12px 17px!important}
+.ww-hero{min-height:230px!important;margin:9px 12px 14px!important;padding:18px 14px!important;border-radius:19px!important;background:linear-gradient(90deg,#f5a6d8dd,#ffe1f5e8),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85') left center/cover no-repeat!important}
+.ww-hero-copy{width:57%;text-align:right}.ww-hero h2{color:#79004f!important;font-size:clamp(23px,6vw,32px)!important;line-height:1.35}.ww-hero p{color:#79004f;font-weight:800}.ww-hero-copy button{background:linear-gradient(110deg,#b60072,#7b0057)!important;border-radius:25px!important}.ww-hero-figure{display:none}
+.ww-section-label{color:#79004f!important;font-size:17px!important}.ww-category-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:5px 9px 12px}
+.ww-category-cards button{min-width:0;min-height:90px;margin:0;padding:6px 2px;background:linear-gradient(145deg,#ffd9f0,#f7b8df)!important;color:#650044!important;border:1px solid #f4b4dc!important;border-radius:17px!important;box-shadow:none!important;font-size:11px}
+.ww-category-cards span{font-size:29px}.ww-service-grid{display:none!important}
+.ww-shop .shelf-title{margin:10px 12px 3px!important;padding:7px 5px!important;color:#79004f!important;font-size:18px!important}.ww-shop .shelf-title:after{display:none}
+.ww-shop .shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px 9px 12px}.ww-shop .shelf .product{padding:5px;border-radius:14px;border:1px solid #f5c4e1;box-shadow:none}.ww-shop .shelf .product img{aspect-ratio:1/1.05;max-height:none;border-radius:10px}.ww-shop .shelf .product h3{font-size:11px;min-height:2.5em}.ww-shop .shelf .product .product-actions{display:none}
+.ww-shop .categories button{background:#ffeafa!important;color:#79004f!important;border-color:#f2b9db!important}.ww-shop .categories button.active{background:linear-gradient(120deg,#bd087a,#79004f)!important;color:#fff!important}
+.whatsapp-float{bottom:88px!important}.favorites-float{bottom:145px!important}
+@media(max-width:390px){.ww-hero{min-height:205px!important}.ww-category-cards{gap:5px}.ww-category-cards button{font-size:10px;min-height:82px}.ww-category-cards span{font-size:25px}}
+</style>
 
 </head>
 <body>
