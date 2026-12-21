@@ -1283,26 +1283,60 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error) return alert("تعذر تسجيل الدخول: " + error.message);
       adminSession = data.session;
+
       const { data: isAdmin, error: adminError } = await db.rpc("is_store_admin");
       if (adminError || isAdmin !== true) {
         await db.auth.signOut();
         adminSession = null;
         return alert("هذا الحساب غير مسجل كمدير للمتجر");
       }
-      const { data: rows, error: productsError } = await db.from("products").select("*").order("created_at", { ascending: false });
-      if (productsError) {
-        await db.auth.signOut(); adminSession = null;
-        return alert("تعذر تحميل المنتجات: " + productsError.message);
+
+      const { data: factors, error: factorsError } = await db.auth.mfa.listFactors();
+      if (factorsError) {
+        await db.auth.signOut();
+        adminSession = null;
+        return alert("تعذر فحص إعدادات التحقق بخطوتين: " + factorsError.message);
       }
-      products = (rows || []).map(productFromDb);
-      try { await loadAdminProductCosts(); } catch (costError) { await db.auth.signOut(); adminSession = null; return alert("تعذر تحميل تكاليف المنتجات: " + costError.message); }
+
+      const verifiedFactor = (factors.totp || []).find(factor => factor.status === "verified");
+      if (verifiedFactor) {
+        pendingMfaFactorId = verifiedFactor.id;
+        pendingMfaMode = "verify";
+        document.getElementById("mfaInstructions").textContent = "أدخل الرمز الحالي من تطبيق Google Authenticator.";
+        document.getElementById("mfaQr").classList.add("hidden");
+        document.getElementById("mfaSecretBox").classList.add("hidden");
+      } else {
+        const pendingFactor = (factors.totp || []).find(factor => factor.status === "unverified");
+        if (pendingFactor) {
+          const { error: removeError } = await db.auth.mfa.unenroll({ factorId: pendingFactor.id });
+          if (removeError) {
+            await db.auth.signOut();
+            adminSession = null;
+            return alert("تعذر إعادة إعداد التحقق بخطوتين. حاول مرة أخرى.");
+          }
+        }
+        const { data: enrolled, error: enrollError } = await db.auth.mfa.enroll({
+          factorType: "totp",
+          friendlyName: "World Woman Store Admin"
+        });
+        if (enrollError || !enrolled?.id || !enrolled?.totp?.qr_code || !enrolled?.totp?.secret) {
+          await db.auth.signOut();
+          adminSession = null;
+          return alert("تعذر إعداد Google Authenticator: " + (enrollError?.message || "استجابة غير مكتملة"));
+        }
+        pendingMfaFactorId = enrolled.id;
+        pendingMfaMode = "enroll";
+        document.getElementById("mfaInstructions").textContent = "امسح رمز QR بتطبيق Google Authenticator، أو أدخل المفتاح يدوياً، ثم اكتب الرمز المكوّن من 6 أرقام.";
+        document.getElementById("mfaQr").src = enrolled.totp.qr_code;
+        document.getElementById("mfaQr").classList.remove("hidden");
+        document.getElementById("mfaSecret").textContent = enrolled.totp.secret;
+        document.getElementById("mfaSecretBox").classList.remove("hidden");
+      }
+
       document.getElementById("loginPanel").classList.add("hidden");
-      document.getElementById("mfaPanel").classList.add("hidden");
-      document.getElementById("controls").classList.remove("hidden");
-      await loadAdminOrders();
-      render();
-      document.getElementById("password").value = "";
-      alert("تم تسجيل دخول المدير بنجاح.");
+      document.getElementById("mfaPanel").classList.remove("hidden");
+      document.getElementById("mfaError").textContent = "";
+      document.getElementById("mfaCode").value = "";
     }
     async function copyMfaSecret() {
       const secret = document.getElementById("mfaSecret").textContent;
@@ -1331,6 +1365,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       document.getElementById("mfaPanel").classList.add("hidden");
       document.getElementById("mfaQr").classList.add("hidden");
       document.getElementById("mfaSecretBox").classList.add("hidden");
+      document.getElementById("loginPanel").classList.add("hidden");
       const { data: rows, error: productsError } = await db.from("products").select("*").order("created_at", { ascending: false });
       if (productsError) {
         await db.auth.signOut(); adminSession = null;
@@ -1338,6 +1373,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
         return alert("تعذر تحميل المنتجات بعد التحقق: " + productsError.message);
       }
       products = (rows || []).map(productFromDb);
+      try {
+        await loadAdminProductCosts();
+      } catch (costError) {
+        await db.auth.signOut(); adminSession = null;
+        document.getElementById("loginPanel").classList.remove("hidden");
+        return alert("تعذر تحميل تكاليف المنتجات بعد التحقق: " + costError.message);
+      }
       document.getElementById("controls").classList.remove("hidden");
       await loadAdminOrders();
       render();
