@@ -1,0 +1,61 @@
+/* World Woman clean layout refresh — review branch */
+:root{--plum:#542078;--rose:#d83f98;--pink:#f9e8f4;--cream:#fffafd;--gold:#c6a15b;--ink:#302238;--muted:#776783;--line:#eee0f0;--shadow:0 8px 24px rgba(84,32,120,.075)}
+body{background:#fffafd!important;color:var(--ink)}
+header{background:linear-gradient(120deg,#542078 0%,#87339c 52%,#dc4b9e 100%)!important;border:0!important;border-radius:0 0 25px 25px!important;box-shadow:0 8px 22px rgba(84,32,120,.14)!important}
+nav{position:sticky!important;top:0!important;bottom:auto!important;left:auto!important;right:auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:7px!important;padding:9px 10px!important;background:rgba(255,250,253,.97)!important;border-bottom:1px solid var(--line)!important;border-radius:0 0 17px 17px!important;box-shadow:0 4px 14px rgba(84,32,120,.055)!important;overflow:visible!important}
+nav button{display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;align-items:center;justify-content:center;min-height:40px!important;padding:8px 13px!important;border-radius:22px!important;margin:0!important;background:#f5eafa!important;color:#64247e!important;border:1px solid #ead9f1!important;box-shadow:none!important;font-size:12px!important}
+nav button:hover{background:#ead7f3!important;transform:none!important}
+.nav-more-button{display:none!important}
+.hero-promo{background:linear-gradient(120deg,#542078 0%,#8c369f 58%,#d94b9c 100%)!important;border:0!important;border-radius:22px!important;color:#fff!important;box-shadow:0 10px 24px rgba(84,32,120,.12)!important}
+.hero-promo h2,.hero-promo p{color:#fff!important}
+.hero-promo button{background:#fff!important;color:#64247e!important;border-radius:22px!important}
+.special-features,.feature-panel,.panel,.contact-strip{border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 6px 20px rgba(84,32,120,.055)!important}
+.special-features-grid{gap:10px!important}
+.special-feature-card{border-radius:16px!important;border:1px solid #ead9f1!important;background:#fff!important}
+.shelf-title,#shop>h2{color:#542078!important;background:transparent!important;border-inline-start:0!important}
+.categories{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;overflow:visible!important;padding:10px 12px!important}
+.categories button{display:flex!important;align-items:center;justify-content:center;min-height:47px!important;border-radius:14px!important;background:#f8edf8!important;color:#542078!important;border:1px solid #ecdaf0!important;box-shadow:none!important;font-weight:700!important}
+.categories button.active{background:linear-gradient(120deg,#64247e,#d83f98)!important;color:#fff!important}
+.categories.collapsed button:nth-child(n+7){display:none!important}
+.more-categories-btn{display:block!important;width:calc(100% - 24px)!important;margin:0 12px 12px!important;background:#fff!important;color:#762d91!important;border:1px solid #e8d5ef!important;border-radius:13px!important;box-shadow:none!important}
+.products{gap:12px!important}
+.product{border:1px solid #eee1f0!important;border-radius:17px!important;box-shadow:0 5px 16px rgba(84,32,120,.06)!important;background:#fff!important}
+.product img{object-fit:contain!important;background:#fff8fd!important}
+.product h3{color:#49205f!important}
+.product .product-actions button:first-child{background:linear-gradient(120deg,#7d3196,#d83f98)!important;border:0!important}
+.product .favorite-btn,.product .details-btn{border:1px solid #ead9f1!important;color:#64247e!important;background:#fff!important}
+#admin{max-width:900px!important}
+#admin>h2{padding:13px;background:#f7eafa;border-radius:15px}
+#controls>.panel,#controls>.product-form{margin:14px 0!important}
+#controls h2,#controls h3{color:#542078!important}
+#controls .panel p{border-color:#eee0f0!important;border-radius:13px!important}
+input,textarea,select{border-color:#eadcf0!important;border-radius:12px!important}
+button{border-radius:13px}
+footer{background:#f7eafa!important;color:#6d4a7b!important;border-top:1px solid #eadcf0!important}
+@media(max-width:600px){
+ body{padding-bottom:12px!important}
+ header{min-height:0!important;padding:25px 14px 28px!important;border-radius:0 0 22px 22px!important}
+ header h1{font-size:29px!important;padding-top:0!important}
+ header h1:before{display:none!important}
+ header:before,header:after{display:none!important}
+ nav{position:sticky!important;top:0!important;bottom:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important;border-radius:0 0 16px 16px!important}
+ nav:not(.expanded) button{display:none!important;min-height:42px!important;padding:7px 3px!important;font-size:11px!important}
+ nav:not(.expanded) button:nth-child(1),nav:not(.expanded) button:nth-child(2),nav:not(.expanded) button:nth-child(3),nav:not(.expanded) button:nth-child(4),nav:not(.expanded) button:nth-child(10){display:flex!important}
+ nav:not(.expanded) .nav-more-button{display:flex!important}
+ nav.expanded button{display:flex!important}
+ .nav-more-button{background:#542078!important;color:#fff!important}
+ .hero-promo{margin:12px 9px!important;padding:19px 15px!important;min-height:0!important}
+ .hero-promo h2{font-size:21px!important}
+ .hero-promo p{font-size:13px!important;max-width:100%!important}
+ .hero-promo button{width:100%;margin:5px 0!important}
+ .special-features{margin:12px 9px!important;padding:12px 9px!important}
+ .special-feature-card{min-height:105px!important}
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;padding:8px 10px!important}
+ .categories button{min-height:45px!important;font-size:12px!important;padding:7px 3px!important}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:8px!important}
+ .product{padding:8px!important}
+ .product img{max-height:175px!important;aspect-ratio:4/5!important}
+ .product .product-actions button{min-height:38px!important}
+ .panel,.feature-panel,.contact-strip{margin-inline:9px!important}
+}
+@media(min-width:700px){nav{max-width:1100px;margin:0 auto}.categories{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
