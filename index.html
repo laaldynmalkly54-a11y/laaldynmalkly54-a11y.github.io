@@ -791,19 +791,23 @@ footer{color:#827487!important;border-color:#eddfef!important}
   <section id="customerAccountPage" class="hidden">
     <div class="panel" style="max-width:620px;margin:18px auto;text-align:center">
       <h2>👤 حساب الزبونة – عالم المرأة</h2>
-      <p>ادخلي برقم هاتفك وكلمة المرور، أو جهّزي حسابك الجديد.</p>
+      <p>اطلبي رمز التفعيل المجاني، وبعد مراجعة الإدارة أدخليه مع رقمك وكلمة المرور لإنشاء الحساب.</p>
       <div id="customerAccountForm">
         <label for="customerPhone">رقم الهاتف السوداني</label>
         <input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx">
-        <label for="customerPassword">كلمة المرور</label>
-        <input id="customerPassword" type="password" autocomplete="current-password" placeholder="اكتبي كلمة المرور">
-        <button type="button" onclick="customerSignIn()">تسجيل الدخول</button>
-        <button type="button" onclick="customerSignUp()" style="background:#fff;color:#71304f;border:1px solid #e8cbd8;box-shadow:none">إنشاء حساب جديد</button>
+        <button type="button" onclick="customerRequestActivation()" style="background:#fff;color:#71304f;border:1px solid #e8cbd8;box-shadow:none">طلب رمز تفعيل مجاني من المتجر</button>
+        <label for="customerActivationCode">رمز التفعيل (12 رقماً)</label>
+        <input id="customerActivationCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="أدخلي الرمز الذي استلمتيه من المتجر">
+        <label for="customerPassword">كلمة المرور (8 أحرف على الأقل)</label>
+        <input id="customerPassword" type="password" autocomplete="new-password" placeholder="اختاري كلمة مرور خاصة بك">
+        <button type="button" onclick="customerSignUp()" style="background:#fff;color:#71304f;border:1px solid #e8cbd8;box-shadow:none">إنشاء الحساب بعد التفعيل</button>
+        <div style="height:1px;background:#f0dce6;margin:14px 0"></div>
+        <button type="button" onclick="customerSignIn()">تسجيل الدخول للحساب الموجود</button>
       </div>
       <div id="customerAccountStatus" role="status" aria-live="polite" style="margin:12px 0;color:#806f79"></div>
       <div id="customerAccountLoggedIn" class="hidden">
         <p id="customerAccountWelcome"></p>
-        <p style="font-size:13px;color:#806f79">حسابك جاهز. ربط الطلبات والنقاط السابقة سيظهر بعد إكمال التحقق الآمن من ملكية الرقم.</p>
+        <p style="font-size:13px;color:#806f79">حسابك جاهز. بيانات الطلبات والنقاط السابقة ستبقى محمية حتى نكمل ربطها الآمن.</p>
         <button type="button" onclick="customerSignOut()">تسجيل الخروج</button>
       </div>
       <p style="font-size:12px;color:#806f79">لا نطلب بريداً إلكترونياً أو رمز SMS في واجهة الحساب. لا تستخدمي كلمة مرور حساباتك الأخرى.</p>
@@ -889,6 +893,18 @@ footer{color:#827487!important;border-color:#eddfef!important}
       <p id="mfaError" role="status" aria-live="polite"></p>
     </div>
     <div id="controls" class="hidden">
+      <div class="panel" style="margin:12px 0">
+        <h3>🔐 تفعيل حسابات الزبائن</h3>
+        <p style="color:#806f79">راجعي صاحبة الرقم أولاً، ثم أصدري رمزاً لمرة واحدة وصالحاً لمدة 20 دقيقة. لا ترسلي الرمز إلا بعد التأكد من صاحبة الرقم.</p>
+        <button type="button" onclick="loadCustomerActivationRequests()">تحديث طلبات التفعيل</button>
+        <div id="customerActivationRequests" aria-live="polite" style="margin-top:10px"></div>
+        <div id="customerActivationIssued" class="hidden" style="background:#fff3f7;border:1px solid #e9c7d8;border-radius:12px;padding:12px;margin-top:10px">
+          <b>رمز التفعيل الصادر (يظهر مرة واحدة):</b>
+          <div id="customerActivationCodeDisplay" style="font-size:24px;letter-spacing:2px;font-weight:bold;margin:8px"></div>
+          <button type="button" onclick="copyCustomerActivationCode()">نسخ الرمز</button>
+          <p id="customerActivationIssuedNote" style="font-size:12px;color:#806f79"></p>
+        </div>
+      </div>
       <div style="text-align:left;margin:10px 0">
         <button type="button" onclick="logoutAdmin()" style="background:#777">تسجيل خروج المدير</button>
       </div>
@@ -1545,35 +1561,40 @@ footer{color:#827487!important;border-color:#eddfef!important}
       if (String(raw || "").trim().startsWith("+") && digits.length >= 10) return "+" + digits;
       return null;
     }
-    // Phone/password customer accounts. Signup remains locked until phone ownership policy is explicitly approved.
-    const CUSTOMER_PHONE_SIGNUP_ENABLED = false;
+    // Customer account activation: a manager verifies ownership offline and issues a one-time code.
+    const CUSTOMER_ACCOUNT_FUNCTION = "customer-account-activation";
+    let lastIssuedCustomerCode = "";
     function customerAccountMessage(message) {
       const box = document.getElementById("customerAccountStatus");
       if (box) box.textContent = message || "";
     }
     function customerPhoneValue() {
-      const raw = document.getElementById("customerPhone").value.trim();
-      return normalizeLoyaltyPhone(raw);
+      return normalizeLoyaltyPhone(document.getElementById("customerPhone").value.trim());
+    }
+    async function customerRequestActivation() {
+      const phone = customerPhoneValue();
+      if (!phone) return customerAccountMessage("أدخلي رقم هاتف سوداني صحيح، مثال 09xxxxxxxx.");
+      customerAccountMessage("جارٍ إرسال طلب التفعيل...");
+      const { data, error } = await db.functions.invoke(CUSTOMER_ACCOUNT_FUNCTION, { body: { action: "request", phone } });
+      if (error || data?.error) return customerAccountMessage(data?.error || "تعذر إرسال الطلب. حاولي لاحقاً.");
+      customerAccountMessage(data?.message || "وصل طلبك للإدارة. بعد التأكد من صاحبة الرقم ستستلمين رمز التفعيل من المتجر.");
     }
     async function customerSignUp() {
       const phone = customerPhoneValue();
       const password = document.getElementById("customerPassword").value;
-      if (!phone) return customerAccountMessage("أدخلي رقم هاتف سوداني صحيح، مثال 09xxxxxxxx.");
-      if (password.length < 8) return customerAccountMessage("كلمة المرور يجب أن تكون 8 أحرف أو أرقام على الأقل.");
-      if (!CUSTOMER_PHONE_SIGNUP_ENABLED) {
-        return customerAccountMessage("واجهة الحساب جاهزة، لكن إنشاء الحساب متوقف مؤقتاً لحماية أرقام الزبائن. يلزم أولاً اعتماد إعداد تأكيد ملكية الرقم؛ لن نرسل SMS أو نسمح بانتحال رقم زبونة.");
-      }
-      customerAccountMessage("جارٍ إنشاء الحساب...");
-      const { data, error } = await db.auth.signUp({ phone, password });
-      if (error) return customerAccountMessage("تعذر إنشاء الحساب: " + error.message);
-      if (!data.session || !data.user) {
-        return customerAccountMessage("لم يكتمل الدخول لأن إعداد Supabase يطلب تأكيد رقم الهاتف. لم نربط الحساب ببيانات أي زبونة.");
-      }
-      const { error: profileError } = await db.from("customer_accounts").insert({ user_id: data.user.id, phone });
-      if (profileError && !String(profileError.message || "").toLowerCase().includes("duplicate")) {
-        return customerAccountMessage("تم إنشاء بيانات الدخول، لكن تعذر حفظ ملف الحساب. تواصلي مع المتجر قبل إعادة التسجيل.");
-      }
+      const code = document.getElementById("customerActivationCode").value.trim();
+      if (!phone) return customerAccountMessage("أدخلي رقم هاتف سوداني صحيح.");
+      if (password.length < 8) return customerAccountMessage("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
+      if (!/^\\d{12}$/.test(code)) return customerAccountMessage("أدخلي رمز التفعيل المكوّن من 12 رقماً.");
+      customerAccountMessage("جارٍ التحقق من الرمز وتجهيز حسابك...");
+      const { data, error } = await db.functions.invoke(CUSTOMER_ACCOUNT_FUNCTION, {
+        body: { action: "register", phone, password, code }
+      });
+      if (error || data?.error) return customerAccountMessage(data?.error || "تعذر إنشاء الحساب. تأكدي من الرمز وحاولي مرة أخرى.");
+      const { error: loginError } = await db.auth.signInWithPassword({ phone, password });
+      if (loginError) return customerAccountMessage("تم إنشاء الحساب، لكن تعذر تسجيل الدخول تلقائياً. ادخلي برقمك وكلمة المرور.");
       document.getElementById("customerPassword").value = "";
+      document.getElementById("customerActivationCode").value = "";
       customerShowSignedIn(phone);
     }
     async function customerSignIn() {
@@ -1583,15 +1604,11 @@ footer{color:#827487!important;border-color:#eddfef!important}
       if (!password) return customerAccountMessage("اكتبي كلمة المرور.");
       customerAccountMessage("جارٍ التحقق من بيانات الدخول...");
       const { data, error } = await db.auth.signInWithPassword({ phone, password });
-      if (error) return customerAccountMessage("رقم الهاتف أو كلمة المرور غير صحيحة، أو أن تسجيل الهاتف غير مفعّل في إعدادات المتجر.");
+      if (error) return customerAccountMessage("رقم الهاتف أو كلمة المرور غير صحيحة.");
       const { data: profile, error: profileError } = await db.from("customer_accounts").select("phone").eq("user_id", data.user.id).maybeSingle();
-      if (profileError) return customerAccountMessage("تم الدخول، لكن تعذر تحميل ملف الحساب. حاولي لاحقاً.");
-      if (!profile) {
-        const { error: insertError } = await db.from("customer_accounts").insert({ user_id: data.user.id, phone });
-        if (insertError) return customerAccountMessage("تم الدخول لكن لم نتمكن من تجهيز ملف الحساب: " + insertError.message);
-      } else if (profile.phone !== phone) {
+      if (profileError || !profile || profile.phone !== phone) {
         await db.auth.signOut();
-        return customerAccountMessage("رقم الهاتف لا يطابق الرقم المسجل لهذا الحساب.");
+        return customerAccountMessage("تعذر مطابقة ملف الحساب. تواصلي مع إدارة المتجر.");
       }
       document.getElementById("customerPassword").value = "";
       customerShowSignedIn(phone);
@@ -1615,10 +1632,51 @@ footer{color:#827487!important;border-color:#eddfef!important}
         document.getElementById("customerAccountLoggedIn").classList.add("hidden");
         return;
       }
-      const phone = user.phone;
+      const { data: profile } = await db.from("customer_accounts").select("phone").eq("user_id", user.id).maybeSingle();
+      if (!profile || profile.phone !== user.phone) {
+        await db.auth.signOut();
+        return;
+      }
       document.getElementById("customerAccountForm").classList.add("hidden");
       document.getElementById("customerAccountLoggedIn").classList.remove("hidden");
-      document.getElementById("customerAccountWelcome").textContent = "أهلاً بيكِ 🌸 تم تسجيل الدخول بالرقم " + phone;
+      document.getElementById("customerAccountWelcome").textContent = "أهلاً بيكِ 🌸 تم تسجيل الدخول بالرقم " + user.phone;
+    }
+    async function loadCustomerActivationRequests() {
+      const box = document.getElementById("customerActivationRequests");
+      if (!box) return;
+      box.textContent = "جارٍ تحميل الطلبات...";
+      const { data, error } = await db.functions.invoke(CUSTOMER_ACCOUNT_FUNCTION, { body: { action: "admin_list" } });
+      if (error || data?.error) {
+        box.textContent = data?.error || "تعذر تحميل الطلبات. تأكدي من دخول المدير وإكمال التحقق بخطوتين.";
+        return;
+      }
+      const requests = data.requests || [];
+      box.innerHTML = requests.map(item => '<div class="panel" style="margin:8px 0;padding:10px;text-align:right"><b>' + escapeHtml(item.phone) + '</b><br><small>تاريخ الطلب: ' + new Date(item.requested_at).toLocaleString("ar") + '</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" onclick="issueCustomerActivationCode(\'' + item.id + '\')">إصدار رمز بعد التحقق</button><button type="button" style="background:#777" onclick="rejectCustomerActivationRequest(\'' + item.id + '\')">رفض الطلب</button></div></div>').join("") || '<p>لا توجد طلبات تفعيل معلّقة.</p>';
+    }
+    async function issueCustomerActivationCode(requestId) {
+      if (!confirm("هل تحققت بنفسك من صاحبة رقم الهاتف قبل إصدار الرمز؟")) return;
+      const { data, error } = await db.functions.invoke(CUSTOMER_ACCOUNT_FUNCTION, { body: { action: "admin_issue", requestId } });
+      if (error || data?.error) return alert(data?.error || "تعذر إصدار الرمز. تأكدي من التحقق بخطوتين.");
+      lastIssuedCustomerCode = data.code;
+      document.getElementById("customerActivationCodeDisplay").textContent = data.code;
+      document.getElementById("customerActivationIssuedNote").textContent = "للرقم " + data.phone + " — ينتهي الرمز في " + new Date(data.expiresAt).toLocaleTimeString("ar") + ". انسخيه وأرسليه لصاحبة الرقم بعد التحقق.";
+      document.getElementById("customerActivationIssued").classList.remove("hidden");
+      await loadCustomerActivationRequests();
+    }
+    async function rejectCustomerActivationRequest(requestId) {
+      if (!confirm("تأكيد رفض طلب التفعيل؟")) return;
+      const { data, error } = await db.functions.invoke(CUSTOMER_ACCOUNT_FUNCTION, { body: { action: "admin_reject", requestId } });
+      if (error || data?.error) return alert(data?.error || "تعذر رفض الطلب.");
+      loadCustomerActivationRequests();
+    }
+    async function copyCustomerActivationCode() {
+      if (!lastIssuedCustomerCode) return;
+      try {
+        await navigator.clipboard.writeText(lastIssuedCustomerCode);
+        alert("تم نسخ رمز التفعيل.");
+      } catch {
+        alert("انسخي الرمز الظاهر يدوياً: " + lastIssuedCustomerCode);
+      }
     }
 
     async function refreshLoyaltyAuthState() {
