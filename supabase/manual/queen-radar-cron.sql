@@ -1,0 +1,47 @@
+-- World Woman Store: schedule the background Queen Radar scan.
+-- STEP 1: Replace the placeholder below with the queen_push Secret API key
+-- from Supabase Dashboard > Project Settings > API Keys.
+-- Never paste that key into GitHub, browser code, or this chat.
+--
+-- Run this INSERT once. The fourth argument is the optional key id; NULL is valid.
+-- select vault.create_secret(
+--   'PASTE_QUEEN_PUSH_SECRET_API_KEY_HERE',
+--   'queen_push_cron_key',
+--   'مفتاح جدولة إشعارات رادار الملكة',
+--   null
+-- );
+
+-- STEP 2: After saving the secret, uncomment and run this scheduling block.
+-- It runs the protected scan every five minutes.
+--
+-- select cron.schedule(
+--   'queen-radar-scan',
+--   '*/5 * * * *',
+--   $$
+--   select net.http_post(
+--     url := 'https://xzcsbxvozkdzgdugfisj.supabase.co/functions/v1/queen-push',
+--     headers := jsonb_build_object(
+--       'Content-Type', 'application/json',
+--       'apikey', (
+--         select decrypted_secret
+--         from vault.decrypted_secrets
+--         where name = 'queen_push_cron_key'
+--         limit 1
+--       )
+--     ),
+--     body := '{"action":"scan"}'::jsonb,
+--     timeout_milliseconds := 10000
+--   );
+--   $$
+-- );
+
+-- STEP 3: Verify the job exists.
+-- select jobid, jobname, schedule
+-- from cron.job
+-- where jobname = 'queen-radar-scan';
+--
+-- After five minutes, inspect HTTP responses:
+-- select status_code, timed_out, error_msg, created
+-- from net._http_response
+-- order by created desc
+-- limit 5;
