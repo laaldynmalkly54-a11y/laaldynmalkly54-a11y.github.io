@@ -79,7 +79,7 @@ async function adminLogin(){
  msg.textContent="جارٍ التحقق من حساب المدير...";
  const {data,error}=await db.auth.signInWithPassword({email,password});
  if(error){msg.textContent="تعذر تسجيل الدخول. راجع بيانات الحساب.";return}
- const {data:isAdmin,error:adminErr}=await db.rpc("is_admin_account");
+ const {data:isAdmin,error:adminErr}=await db.rpc("is_store_admin");
  if(adminErr||isAdmin!==true){await db.auth.signOut();msg.textContent="هذا الحساب ليس ضمن مديري المتجر.";return}
  const {data:factors,error:factorErr}=await db.auth.mfa.listFactors();
  if(factorErr){await db.auth.signOut();msg.textContent="تعذر فحص التحقق بخطوتين.";return}
