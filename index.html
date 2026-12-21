@@ -756,6 +756,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     let items = [];
     let orders = get("wm6_orders", []);
     let selected = "الكل";
+    let adminStockFilter = "all";
 
     function save() {
       localStorage.setItem("wm6_products", JSON.stringify(products));
@@ -907,6 +908,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       window.open("https://wa.me/?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
     }
 
+    function setAdminStockFilter(filter) {
+      adminStockFilter = ["all", "out", "low", "healthy"].includes(filter) ? filter : "all";
+      render();
+    }
+
     function render() {
       const search = document.getElementById("search");
       const q = normalizeSearchText(search ? search.value : "");
@@ -951,15 +957,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
       const adminSearch = document.getElementById("adminProductSearch");
       const adminQuery = normalizeSearchText(adminSearch ? adminSearch.value : "");
-      const managedProducts = products.map((p, i) => ({p, i})).filter(({p}) =>
-        normalizeSearchText([p.name, p.cat].join(" ")).includes(adminQuery)
-      );
-      const lowStockProducts = products.filter(p => Number(p.qty) <= 3);
+      const lowStockProducts = products.filter(p => Number(p.qty) > 0 && Number(p.qty) <= 3);
       const outOfStockCount = products.filter(p => Number(p.qty) <= 0).length;
-      const lowStockCount = lowStockProducts.filter(p => Number(p.qty) > 0).length;
-      const stockAlert = lowStockProducts.length
-        ? `<div class="low-stock-alert" role="status"><b>تنبيه المخزون</b><br>تحتاج ${lowStockProducts.length.toLocaleString("ar")} منتجات إلى متابعة: ${outOfStockCount.toLocaleString("ar")} نفد مخزونها، و${lowStockCount.toLocaleString("ar")} منتجات بقي منها 3 قطع أو أقل.</div>`
-        : `<div class="panel" style="padding:12px;color:#16834b">المخزون جيد حالياً؛ لا توجد منتجات وصلت إلى 3 قطع أو أقل.</div>`;
+      const lowStockCount = lowStockProducts.length;
+      const healthyCount = products.filter(p => Number(p.qty) > 3).length;
+      const managedProducts = products.map((p, i) => ({p, i})).filter(({p}) => {
+        const matchesSearch = normalizeSearchText([p.name, p.cat].join(" ")).includes(adminQuery);
+        const qty = Number(p.qty || 0);
+        const matchesStock = adminStockFilter === "all" ||
+          (adminStockFilter === "out" && qty <= 0) ||
+          (adminStockFilter === "low" && qty > 0 && qty <= 3) ||
+          (adminStockFilter === "healthy" && qty > 3);
+        return matchesSearch && matchesStock;
+      });
+      const stockAlert = `
+        <div class="panel" style="padding:13px;margin:10px 0;border-color:#ecdbe2">
+          <b style="display:block;color:#59263f;font-size:17px;margin-bottom:10px">📦 ملخص المخزون</b>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <div style="background:#f8f0f4;border-radius:12px;padding:11px;text-align:center">
+              <small style="color:#786873">إجمالي المنتجات</small>
+              <strong style="display:block;font-size:23px;color:#59263f">${products.length.toLocaleString("ar")}</strong>
+            </div>
+            <div style="background:#fff0f1;border-radius:12px;padding:11px;text-align:center">
+              <small style="color:#a3263b">نفد المخزون</small>
+              <strong style="display:block;font-size:23px;color:#a3263b">${outOfStockCount.toLocaleString("ar")}</strong>
+            </div>
+            <div style="background:#fff4e5;border-radius:12px;padding:11px;text-align:center">
+              <small style="color:#8a5100">مخزون منخفض (1–3)</small>
+              <strong style="display:block;font-size:23px;color:#8a5100">${lowStockCount.toLocaleString("ar")}</strong>
+            </div>
+            <div style="background:#eaf6ee;border-radius:12px;padding:11px;text-align:center">
+              <small style="color:#287747">مخزون جيد</small>
+              <strong style="display:block;font-size:23px;color:#287747">${healthyCount.toLocaleString("ar")}</strong>
+            </div>
+          </div>
+          <p style="font-size:13px;color:#786873;margin:10px 0 5px">اختاري حالة المخزون لعرض المنتجات المطابقة فقط:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <button type="button" onclick="setAdminStockFilter('all')" style="margin:0;padding:8px 11px;font-size:12px">${adminStockFilter === "all" ? "✓ " : ""}الكل</button>
+            <button type="button" onclick="setAdminStockFilter('out')" style="margin:0;padding:8px 11px;font-size:12px;background:#a3263b">${adminStockFilter === "out" ? "✓ " : ""}نفد المخزون</button>
+            <button type="button" onclick="setAdminStockFilter('low')" style="margin:0;padding:8px 11px;font-size:12px;background:#9a6700">${adminStockFilter === "low" ? "✓ " : ""}منخفض</button>
+            <button type="button" onclick="setAdminStockFilter('healthy')" style="margin:0;padding:8px 11px;font-size:12px;background:#287747">${adminStockFilter === "healthy" ? "✓ " : ""}جيد</button>
+          </div>
+          ${lowStockCount + outOfStockCount > 0
+            ? `<div class="low-stock-alert" style="margin:10px 0 0">تنبيه: ${outOfStockCount.toLocaleString("ar")} منتجات نفدت، و${lowStockCount.toLocaleString("ar")} منتجات بقي منها 3 قطع أو أقل.</div>`
+            : `<p style="color:#16834b;font-size:13px;margin:10px 0 0">المخزون جيد حالياً؛ لا توجد منتجات تحتاج متابعة.</p>`}
+        </div>`;
       document.getElementById("manage").innerHTML = stockAlert + (managedProducts.map(({p, i}) => `
         <div class="panel admin-product-row" style="margin:10px 0;padding:12px;text-align:right">
           <b>${escapeHtml(p.name)}</b>
