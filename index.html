@@ -705,7 +705,8 @@ body{padding-bottom:78px!important;background:linear-gradient(180deg,#fff0fa,#ff
     <button onclick="page('shop');document.getElementById('categoriesTitle').scrollIntoView({behavior:'smooth'})"><span>▦</span>الأقسام</button>
     <button class="cart-nav-button" onclick="page('cartPage')"><span>🛒</span>السلة</button>
     <button class="favorites-nav-button" onclick="page('favoritesPage')"><span>♥</span>المفضلة</button>
-    <button onclick="page('trackPage')"><span>▤</span>طلباتي</button>
+    <button onclick="page('trackPage')"><span>📦</span>تتبع طلبي</button>
+    <button onclick="page('loyaltyPage')"><span>⭐</span>المكافآت</button>
   </nav>
 
   <section id="shop" class="ww-shop">
@@ -2722,3 +2723,8 @@ body{padding-bottom:78px!important;background:linear-gradient(180deg,#fff0fa,#ff
   </script>
 </body>
 </html>
+
+<style id="ww-bottom-nav-seven-items">
+@media(max-width:699px){nav.ww-bottom-nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}nav.ww-bottom-nav button{width:100%!important;min-width:0!important;font-size:9px!important;padding:3px 0!important}nav.ww-bottom-nav button span{font-size:19px!important}}
+@media(min-width:700px){nav.ww-bottom-nav{display:flex!important}nav.ww-bottom-nav button{flex:1 1 0!important}}
+</style>
