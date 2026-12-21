@@ -1283,7 +1283,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error) return alert("تعذر تسجيل الدخول: " + error.message);
       adminSession = data.session;
-      const { data: isAdmin, error: adminError } = await db.rpc("is_admin_account");
+      const { data: isAdmin, error: adminError } = await db.rpc("is_store_admin");
       if (adminError || isAdmin !== true) {
         await db.auth.signOut();
         adminSession = null;
