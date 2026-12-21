@@ -594,9 +594,9 @@ footer{background:#f7eafa!important;color:#6d4a7b!important;border-top:1px solid
  header h1:before{display:none!important}
  header:before,header:after{display:none!important}
  nav{position:sticky!important;top:0!important;bottom:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important;border-radius:0 0 16px 16px!important}
- nav button{display:none!important;min-height:42px!important;padding:7px 3px!important;font-size:11px!important}
- nav button:nth-child(1),nav button:nth-child(2),nav button:nth-child(3),nav button:nth-child(4),nav button:nth-child(10){display:flex!important}
- nav .nav-more-button{display:flex!important}
+ nav:not(.expanded) button{display:none!important;min-height:42px!important;padding:7px 3px!important;font-size:11px!important}
+ nav:not(.expanded) button:nth-child(1),nav:not(.expanded) button:nth-child(2),nav:not(.expanded) button:nth-child(3),nav:not(.expanded) button:nth-child(4),nav:not(.expanded) button:nth-child(10){display:flex!important}
+ nav:not(.expanded) .nav-more-button{display:flex!important}
  nav.expanded button{display:flex!important}
  .nav-more-button{background:#542078!important;color:#fff!important}
  .hero-promo{margin:12px 9px!important;padding:19px 15px!important;min-height:0!important}
